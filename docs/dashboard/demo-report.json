@@ -76,7 +76,7 @@
       "source": "github-actions",
       "title": "Untrusted pull request code runs with secrets (pwn request)",
       "severity": "critical",
-      "principal": "tests/fixtures/workflows/risky.yml#build step 1",
+      "principal": "example-app/.github/workflows/triage.yml#build step 1",
       "message": "pull_request_target job checks out the untrusted pull request head",
       "evidence": [
         "ref: ${{ github.event.pull_request.head.sha }}"
@@ -108,7 +108,7 @@
       "source": "github-actions",
       "title": "Uses an action compromised in a CISA-tracked supply-chain attack",
       "severity": "critical",
-      "principal": "tests/fixtures/workflows/risky.yml#scan",
+      "principal": "example-app/.github/workflows/triage.yml#scan",
       "message": "tj-actions/changed-files was compromised (CVE-2025-30066, March 2025): tags repointed to code that printed CI secrets into workflow logs",
       "evidence": [
         "tj-actions/changed-files@v45",
@@ -147,7 +147,7 @@
       "source": "github-actions",
       "title": "Uses an action compromised in a CISA-tracked supply-chain attack",
       "severity": "critical",
-      "principal": "tests/fixtures/workflows/risky.yml#scan",
+      "principal": "example-app/.github/workflows/triage.yml#scan",
       "message": "aquasecurity/trivy-action was compromised (CVE-2026-33634, 19-20 March 2026): 76 of 77 version tags force-pushed to credential-stealing commits",
       "evidence": [
         "aquasecurity/trivy-action@0.28.0",
@@ -297,7 +297,7 @@
       "source": "github-actions",
       "title": "Script injection from untrusted input",
       "severity": "high",
-      "principal": "tests/fixtures/workflows/risky.yml#build step 2 (Greet)",
+      "principal": "example-app/.github/workflows/triage.yml#build step 2 (Greet)",
       "message": "Untrusted value ${{ github.event.pull_request.title }} is interpolated into a script",
       "evidence": [
         "${{ github.event.pull_request.title }}"
@@ -326,7 +326,7 @@
       "source": "github-actions",
       "title": "Script injection from untrusted input",
       "severity": "high",
-      "principal": "tests/fixtures/workflows/risky.yml#build step 4",
+      "principal": "example-app/.github/workflows/triage.yml#build step 4",
       "message": "Untrusted value ${{ github.event.comment.body }} is interpolated into github-script",
       "evidence": [
         "${{ github.event.comment.body }}"
@@ -355,7 +355,7 @@
       "source": "github-actions",
       "title": "Excessive GITHUB_TOKEN permissions",
       "severity": "high",
-      "principal": "tests/fixtures/workflows/risky.yml",
+      "principal": "example-app/.github/workflows/triage.yml",
       "message": "Workflow-level token can write: write-all",
       "evidence": [
         "permissions: write-all"
@@ -384,7 +384,7 @@
       "source": "github-actions",
       "title": "Self-hosted runner exposed to pull requests",
       "severity": "high",
-      "principal": "tests/fixtures/workflows/risky.yml#build",
+      "principal": "example-app/.github/workflows/triage.yml#build",
       "message": "Job 'build' runs on a self-hosted runner and is triggered by pull_request_target",
       "evidence": [
         "runs-on: ['self-hosted', 'linux']"
@@ -812,7 +812,7 @@
       "source": "github-actions",
       "title": "Action not pinned to a commit SHA",
       "severity": "medium",
-      "principal": "tests/fixtures/workflows/risky.yml#build",
+      "principal": "example-app/.github/workflows/triage.yml#build",
       "message": "some-org/lint-action is referenced by mutable ref @main",
       "evidence": [
         "some-org/lint-action@main"
@@ -844,7 +844,7 @@
       "source": "github-actions",
       "title": "Action not pinned to a commit SHA",
       "severity": "medium",
-      "principal": "tests/fixtures/workflows/risky.yml#scan",
+      "principal": "example-app/.github/workflows/triage.yml#scan",
       "message": "tj-actions/changed-files is referenced by mutable ref @v45",
       "evidence": [
         "tj-actions/changed-files@v45"
@@ -876,7 +876,7 @@
       "source": "github-actions",
       "title": "Action not pinned to a commit SHA",
       "severity": "medium",
-      "principal": "tests/fixtures/workflows/risky.yml#scan",
+      "principal": "example-app/.github/workflows/triage.yml#scan",
       "message": "aquasecurity/trivy-action is referenced by mutable ref @0.28.0",
       "evidence": [
         "aquasecurity/trivy-action@0.28.0"
@@ -1034,8 +1034,9 @@
       "title": "Vulnerable open-source dependency (OSV)",
       "severity": "medium",
       "principal": "jinja2@2.10",
-      "message": "GHSA-462w-v97r-4m45 affects jinja2@2.10: Jinja2 sandbox escape via string formatting",
+      "message": "CVE-2019-10906 affects jinja2@2.10: Jinja2 sandbox escape via string formatting",
       "evidence": [
+        "cve: CVE-2019-10906",
         "advisory: GHSA-462w-v97r-4m45",
         "fixed in: 2.10.1"
       ],
@@ -1218,7 +1219,7 @@
       "source": "github-actions",
       "title": "Action not pinned to a commit SHA",
       "severity": "low",
-      "principal": "tests/fixtures/workflows/risky.yml#build",
+      "principal": "example-app/.github/workflows/triage.yml#build",
       "message": "actions/checkout is referenced by mutable ref @v4",
       "evidence": [
         "actions/checkout@v4"
@@ -1250,7 +1251,7 @@
       "source": "github-actions",
       "title": "Action not pinned to a commit SHA",
       "severity": "low",
-      "principal": "tests/fixtures/workflows/risky.yml#build",
+      "principal": "example-app/.github/workflows/triage.yml#build",
       "message": "actions/github-script is referenced by mutable ref @v7",
       "evidence": [
         "actions/github-script@v7"
@@ -1282,7 +1283,7 @@
       "source": "github-actions",
       "title": "Remote script piped to a shell",
       "severity": "low",
-      "principal": "tests/fixtures/workflows/risky.yml#build step 2 (Greet)",
+      "principal": "example-app/.github/workflows/triage.yml#build step 2 (Greet)",
       "message": "Script downloads and pipes code straight into a shell",
       "evidence": [
         "curl -sSL https://example.com/install.sh | bash"
@@ -1425,7 +1426,7 @@
     },
     "riskiest_subjects": [
       {
-        "subject": "tests/fixtures/workflows/risky.yml#scan",
+        "subject": "example-app/.github/workflows/triage.yml#scan",
         "risk_points": 24.0
       },
       {
@@ -1437,7 +1438,7 @@
         "risk_points": 14.0
       },
       {
-        "subject": "tests/fixtures/workflows/risky.yml#build step 1",
+        "subject": "example-app/.github/workflows/triage.yml#build step 1",
         "risk_points": 10.0
       },
       {
@@ -1453,7 +1454,7 @@
         "risk_points": 10.0
       },
       {
-        "subject": "tests/fixtures/workflows/risky.yml#build",
+        "subject": "example-app/.github/workflows/triage.yml#build",
         "risk_points": 8.0
       },
       {
@@ -1466,16 +1467,16 @@
       }
     ],
     "top_findings": [
-      "9b039fd319457ba6",
-      "a6f51a7b7bdf36bb",
-      "c6e36b1b755990da",
+      "3d56158e5d6db764",
+      "27ce99ad92c36b78",
+      "45fd9a8c49178685",
       "644b8894ef06fd5c",
       "17182c3c42f80752",
       "911af61c9ec81566",
-      "8bd0009365a59ec8",
-      "98389930623ce643",
-      "84e2559e56d29dfc",
-      "47c6f8919e4953e1"
+      "759b78e870a8c584",
+      "e8bd77c1c79b785e",
+      "be87df96cc5b9186",
+      "d3fd7530a3464c82"
     ]
   }
 }
