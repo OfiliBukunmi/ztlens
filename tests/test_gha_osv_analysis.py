@@ -81,3 +81,17 @@ def test_trend_new_and_resolved():
     assert [f["rule_id"] for f in t["latest_changes"]["resolved"]] == ["A"]
     assert t["latest_changes"]["persisting"] == 1
     assert fingerprint(old["findings"][1]) == fingerprint(new["findings"][0])
+
+
+def test_osv_groups_aliases_and_keeps_highest_severity():
+    from ztlens.osv import Package, to_vulns
+    adv = lambda i, sev, fix: {"id": i, "aliases": ["CVE-2024-0001"], "summary": "x",
+                               "affected": [{"ranges": [{"events": [{"fixed": fix}]}]}],
+                               "database_specific": {"severity": sev} if sev else {}}
+    p = Package("pkg:pypi/demo@1.0", [adv("PYSEC-1", "", "1.1"), adv("GHSA-aaaa", "HIGH", "1.2"),
+                                      adv("PYSEC-1", "", "1.1")])
+    vulns, meta = to_vulns([p])
+    assert [v.cve for v in vulns] == ["CVE-2024-0001"]
+    m = meta["CVE-2024-0001|demo|1.0"]
+    assert m["osv_severity"] == "HIGH" and m["fixed"] == ["1.1", "1.2"]
+    assert m["osv_ids"] == ["GHSA-aaaa", "PYSEC-1"]
