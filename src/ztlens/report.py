@@ -115,7 +115,16 @@ def to_markdown(findings: list[Finding], warnings: list[str], principals: int,
         for e in f.evidence:
             lines.append(f"  - {e}")
         d = f.to_dict()
+        ex = d.get("explanation") or {}
+        if ex.get("plain"):
+            lines.append(f"- **What this means:** {ex['plain']}")
+        if ex.get("impact"):
+            lines.append(f"- **Why it matters:** {ex['impact']}")
         lines.append(f"- Fix: {f.rule.remediation}")
+        for i, step in enumerate(ex.get("steps", []), 1):
+            lines.append(f"  {i}. {step}")
+        if ex.get("example"):
+            lines += ["", "  ```", *("  " + l for l in ex["example"].splitlines()), "  ```", ""]
         if d.get("incident_response"):
             lines.append(f"- Incident response: {d['incident_response']}")
         lines.append(f"- Mappings: NIST 800-207 tenets {', '.join(map(str, f.rule.tenets))}; "

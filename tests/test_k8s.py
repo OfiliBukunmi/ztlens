@@ -50,3 +50,20 @@ def test_cli_k8s_exit_code(tmp_path):
     assert main(["k8s", str(FX / "k8s-rbac.yaml"), "-o", str(tmp_path / "o.json")]) == 1
     assert main(["k8s", str(FX / "k8s-rbac.yaml"), "--fail-on", "none",
                  "-o", str(tmp_path / "o.json")]) == 0
+
+
+def test_custom_service_account_in_kube_system_is_reported(tmp_path):
+    p = tmp_path / "r.json"
+    p.write_text(json.dumps({"kind": "List", "items": [
+        {"kind": "ClusterRoleBinding", "metadata": {"name": "superadmin"},
+         "roleRef": {"kind": "ClusterRole", "name": "cluster-admin"},
+         "subjects": [{"kind": "ServiceAccount", "name": "superadmin", "namespace": "kube-system"}]},
+        {"kind": "ClusterRoleBinding", "metadata": {"name": "builtin"},
+         "roleRef": {"kind": "ClusterRole", "name": "system:controller:job-controller"},
+         "subjects": [{"kind": "ServiceAccount", "name": "job-controller", "namespace": "kube-system"}]},
+        {"kind": "ClusterRole", "metadata": {"name": "system:controller:job-controller"},
+         "rules": [{"apiGroups": ["*"], "resources": ["*"], "verbs": ["*"]}]}]}))
+    subjects, _ = load_rbac([p])
+    ids = {(f.rule.id, f.principal) for f in run_k8s(subjects)}
+    assert ("K8S001", "serviceaccount:kube-system:superadmin") in ids
+    assert not any(p.endswith("job-controller") for _, p in ids)

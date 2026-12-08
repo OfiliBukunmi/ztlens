@@ -132,7 +132,10 @@ def _load_docs(path: str | Path) -> list[dict]:
             import yaml  # optional dependency
         except ImportError as exc:  # pragma: no cover
             raise SystemExit("YAML input needs PyYAML: pip install ztlens[yaml]") from exc
-        docs = [d for d in yaml.safe_load_all(text) if d]
+        try:
+            docs = [d for d in yaml.safe_load_all(text) if d]
+        except yaml.YAMLError as exc:
+            raise ValueError(f"not valid YAML (templated or malformed): {exc.__class__.__name__}") from exc
     out: list[dict] = []
     for d in docs:
         if not isinstance(d, dict):
@@ -146,9 +149,12 @@ def _load_docs(path: str | Path) -> list[dict]:
 
 def load_rbac(paths: Iterable[str | Path]) -> tuple[dict[str, Subject], list[str]]:
     docs: list[dict] = []
-    for p in paths:
-        docs.extend(_load_docs(p))
     warnings: list[str] = []
+    for p in paths:
+        try:
+            docs.extend(_load_docs(p))
+        except ValueError as exc:
+            warnings.append(f"{p}: skipped, {exc}")
     roles: dict[tuple[str, str | None, str], list[dict]] = {}
     for d in docs:
         kind = d.get("kind")
@@ -197,8 +203,14 @@ def _f(rule: str, s: Subject, msg: str, grants: list[Grant], sev: Severity | Non
 
 
 def check_subject(s: Subject, include_system: bool = False) -> list[Finding]:
-    if s.is_system and s.name not in ANON_GROUPS and not include_system:
-        return []
+    if not include_system:
+        if s.name.startswith("system:") and s.name not in ANON_GROUPS:
+            return []
+        # Built-in roles (system:*) are maintained by Kubernetes itself; a custom
+        # subject in kube-system bound to cluster-admin is still reported.
+        builtin = [g for g in s.grants if g.via.rsplit("/", 1)[-1].startswith("system:")]
+        if builtin and s.name not in ANON_GROUPS:
+            s = Subject(s.kind, s.name, s.namespace, [g for g in s.grants if g not in builtin])
     out: list[Finding] = []
     name = s.id
 

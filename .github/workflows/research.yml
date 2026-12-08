@@ -23,7 +23,11 @@ jobs:
           tar xzf helm.tgz && sudo mv linux-amd64/helm /usr/local/bin/helm && helm version
       - env:
           LIMIT: ${{ inputs.limit }}
-        run: python research/helm_rbac_study.py --limit "$LIMIT"
+        run: |
+          python research/helm_rbac_study.py --limit "$LIMIT"
+          echo "=== helm_summary.md ==="; cat research/out/helm_summary.md
+          echo "=== helm_charts.csv ==="; cat research/out/helm_charts.csv
+          echo "=== end ==="
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
         with:
           name: helm-rbac-study
