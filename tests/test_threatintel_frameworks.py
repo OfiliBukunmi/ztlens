@@ -48,3 +48,10 @@ def test_json_report_carries_framework_fields(tmp_path):
     f = next(x for x in r["findings"] if x["rule_id"] == "GHA007")
     assert f["nist_csf_2"] and "incident_response" in f
     assert r["summary"]["by_nist_csf_function"]["Respond"] >= 1
+
+
+def test_every_rule_has_plain_language_explanation():
+    from ztlens.explain import EXPLAIN
+    for rid in RULES:
+        e = EXPLAIN.get(rid)
+        assert e and e["plain"] and e["impact"] and e["steps"], rid

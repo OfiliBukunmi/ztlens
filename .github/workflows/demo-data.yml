@@ -1,0 +1,32 @@
+name: demo-data
+on:
+  schedule:
+    - cron: "0 7 * * 1"   # weekly refresh so KEV/EPSS/OSV results stay current
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: demo-data
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write   # commits docs/dashboard/demo-report.json
+      actions: write    # starts the dashboard deploy
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7
+        with:
+          python-version: "3.12"
+      - run: pip install -e .[yaml]
+      - run: scripts/build_demo.sh
+      - name: Commit refreshed demo data
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          git config user.name "ztlens-demo-data"
+          git config user.email "actions@users.noreply.github.com"
+          git add docs/dashboard/demo-report.json
+          git commit -m "demo: refresh from public projects and live KEV/EPSS/OSV" || exit 0
+          git push
+          gh workflow run pages.yml --ref main

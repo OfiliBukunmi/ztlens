@@ -60,6 +60,8 @@ def annotate(d: dict) -> dict:
     d["policy_context"] = list(POLICY.get(d.get("source", ""), ()))
     if rid in INCIDENT:
         d["incident_response"] = SP800_61R3_NOTE
+    from .explain import explanation
+    d["explanation"] = explanation(rid)
     return d
 
 

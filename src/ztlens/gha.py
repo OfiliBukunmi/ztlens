@@ -172,6 +172,7 @@ def check_workflow(wf: Workflow, compromised: dict | None = None) -> list[Findin
                                Severity.HIGH, ["permissions: write-all"]))
         uses_job = job.get("uses")
         refs = [uses_job] if isinstance(uses_job, str) else []
+        unpinned: list[tuple[str, str]] = []
         for i, step in enumerate(_steps(job)):
             sref = f"{where} step {i + 1}" + (f" ({step['name']})" if step.get("name") else "")
             uses = step.get("uses")
@@ -215,10 +216,15 @@ def check_workflow(wf: Workflow, compromised: dict | None = None) -> list[Findin
                                    + (["pinned to a SHA: verify it predates the compromise"] if pinned else
                                       ["mutable reference: may resolve to a malicious commit"])))
             if not SHA.match(version):
-                trusted = action.startswith(TRUSTED_OWNERS)
-                out.append(Finding(RULES["GHA003"], where,
-                                   f"{action} is referenced by mutable ref @{version}",
-                                   Severity.LOW if trusted else Severity.MEDIUM, [ref]))
+                unpinned.append((action, version))
+        if unpinned:
+            third = sorted({f"{a}@{v}" for a, v in unpinned if not a.startswith(TRUSTED_OWNERS)})
+            first = sorted({f"{a}@{v}" for a, v in unpinned if a.startswith(TRUSTED_OWNERS)})
+            n = len(third) + len(first)
+            out.append(Finding(RULES["GHA003"], where,
+                               f"{n} action reference(s) use mutable tags instead of commit SHAs"
+                               + (f", including {len(third)} third-party" if third else ""),
+                               Severity.MEDIUM if third else Severity.LOW, third + first))
     return out
 
 
