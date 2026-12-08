@@ -119,8 +119,11 @@ function render(){
   const byCsf=cnt(x=>[...new Set((x.nist_csf_2||[]).map(c=>CSFN[c.slice(0,2)]))]);
   const sbs=report.subjects_by_source||{};
   const subjects=sr?(sbs[sr]||new Set(all.filter(x=>x.source===sr).map(x=>x.principal)).size):report.principals_analyzed;
-  const points=f.reduce((a,x)=>a+W8[x.severity],0);
-  const score=Math.round(1000*Math.max(0,1-points/(10*Math.max(subjects,1))))/10;
+  const sc=(pts,n)=>Math.round(1000*Math.max(0,1-pts/(10*Math.max(n,1))))/10;
+  const srcList=sr?[sr]:Object.keys(sbs);
+  let score;
+  if(srcList.length>1){const per=srcList.map(k=>sc(f.filter(x=>x.source===k).reduce((a,x)=>a+W8[x.severity],0),sbs[k]));score=Math.round(10*per.reduce((a,b)=>a+b,0)/per.length)/10}
+  else{score=sc(f.reduce((a,x)=>a+W8[x.severity],0),subjects)}
   $("tiles").innerHTML=[
     [score+"<small>/100</small>",filtered?"posture score (filtered)":"posture score"],
     [subjects,sr?"subjects in source":"subjects analyzed"],

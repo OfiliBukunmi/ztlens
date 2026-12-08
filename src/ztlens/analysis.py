@@ -6,7 +6,10 @@ Score (0-100, higher is better) is a transparent heuristic, not a standard:
                   (critical 10, high 5, medium 2, low 0.5, info 0)
     score       = 100 * max(0, 1 - risk points / (10 * subjects analyzed))
 
-i.e. an environment averaging one critical finding per subject scores 0. The same
+i.e. an environment averaging one critical finding per subject scores 0. When a report
+covers several sources, each source is scored on its own subjects and the overall score is
+the average of the source scores, so a large dependency tree cannot dilute a critical
+Kubernetes or CI/CD problem. The same
 formula is applied per source and per NIST SP 800-207 tenet so teams can see where
 posture is weakest. ``trend`` compares successive reports by finding fingerprint to
 list new, resolved and persisting findings.
@@ -39,12 +42,17 @@ def posture(report: dict) -> dict:
         by_source[f.get("source", "aws")] += WEIGHTS[f["severity"]]
         for t in f["nist_800_207_tenets"]:
             by_tenet[str(t)] += WEIGHTS[f["severity"]]
+    sbs = report.get("subjects_by_source") or {}
+    source_scores = {src: _score(by_source.get(src, 0.0), n) for src, n in sbs.items()}
+    overall = (round(sum(source_scores.values()) / len(source_scores), 1)
+               if len(source_scores) > 1 else _score(points, subjects))
     top = sorted(findings, key=lambda f: -WEIGHTS[f["severity"]])
     hot: dict[str, float] = defaultdict(float)
     for f in findings:
         hot[f["principal"]] += WEIGHTS[f["severity"]]
     return {
-        "score": _score(points, subjects),
+        "score": overall,
+        "score_by_source": source_scores,
         "risk_points": points,
         "subjects": subjects,
         "risk_points_by_source": dict(by_source),
