@@ -60,7 +60,7 @@ details ol{padding-left:20px}
     <select id="sevFilter" aria-label="Filter by severity"><option value="">All severities</option></select>
     <input id="q" type="search" placeholder="Filter principal, rule or text" aria-label="Filter findings">
   </div>
-  <p class="banner" id="demoNote" hidden><b>Sample scan</b> of public open-source projects. Click <b>Open report…</b> and choose a JSON file produced by <code>ztlens k8s | gha | deps | vulns | merge</code>: every number and chart on this page is recalculated from your file, in your browser.</p>
+  <p class="banner" id="demoNote" hidden><b>Sample scan</b> of public open-source projects. Click <b>Open report…</b> and choose a JSON file produced by <code>ztlens k8s | gha | deps | vulns | aws | merge</code>: every number and chart on this page is recalculated from your file, in your browser.</p>
   <p class="banner" id="filterNote"></p>
   <div class="tiles" id="tiles"></div>
   <div class="cards">
@@ -103,12 +103,12 @@ function render(){
   $("sub").innerHTML="Sources in this report: <b>"+esc(srcOrder(report.sources||["aws"]).map(k=>SRC[k]||k).join(", "))+"</b>. Files are read in your browser and never uploaded.";
   $("demoNote").hidden=!isDemo;
   if(isDemo&&report.demo_sources){const D=report.demo_sources;
-    $("demoNote").innerHTML=`<b>Sample scan of public open-source projects, generated ${esc(D.generated)}.</b> ${esc(D.summary||"")}<ul>${D.inputs.map(i=>`<li><b>${esc(SRC[i.source]||i.source)}:</b> ${esc(i.project)}${i.commit?` (commit ${esc(i.commit)})`:""}, ${esc(i.note)}</li>`).join("")}</ul>Click <b>Open report…</b> and choose a JSON file produced by <code>ztlens k8s | gha | deps | vulns | merge</code>: every number and chart on this page is recalculated from your file, in your browser.`}
+    $("demoNote").innerHTML=`<b>Sample scan of public open-source projects, generated ${esc(D.generated)}.</b> ${esc(D.summary||"")}<ul>${D.inputs.map(i=>`<li><b>${esc(SRC[i.source]||i.source)}:</b> ${esc(i.project)}${i.commit?` (commit ${esc(i.commit)})`:""}, ${esc(i.note)}</li>`).join("")}</ul>Click <b>Open report…</b> and choose a JSON file produced by <code>ztlens k8s | gha | deps | vulns | aws | merge</code>: every number and chart on this page is recalculated from your file, in your browser.`}
   const present=new Set([...(report.sources||[]),...all.map(x=>x.source)]);
   const srcs=srcOrder([...present]);
   const opt=srcOrder(Object.keys(SRC).filter(k=>k!=="vulnerability"||present.has(k)).concat([...present].filter(k=>!SRC[k])));
   const cur=$("srcFilter").value;
-  $("srcFilter").innerHTML='<option value="">All sources</option>'+[...new Set(opt)].map(k=>`<option value="${k}"${k===cur?" selected":""}>${esc(SRC[k]||k)}${present.has(k)?"":" (not in this report)"}</option>`).join("");
+  $("srcFilter").innerHTML='<option value="">All sources</option>'+[...new Set(opt)].map(k=>`<option value="${k}"${k===cur?" selected":""}>${esc(SRC[k]||k)}${present.has(k)?"":" – not in this report"}</option>`).join("");
   const sv=$("sevFilter").value,sr=$("srcFilter").value,q=$("q").value.toLowerCase();
   const filtered=!!(sv||sr||q);
   const f=all.filter(x=>(!sv||x.severity===sv)&&(!sr||x.source===sr)&&(!q||JSON.stringify(x).toLowerCase().includes(q)));
