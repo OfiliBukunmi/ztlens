@@ -6,6 +6,7 @@ import json
 from collections import Counter
 
 from . import __version__
+from .frameworks import CSF, csf_function_counts
 from .rules import RULES, TENETS, Finding, Severity
 
 _SARIF_LEVEL = {
@@ -28,6 +29,7 @@ def summary_dicts(findings: list[dict]) -> dict:
         "by_source": dict(Counter(f.get("source", "aws") for f in findings)),
         "by_rule": dict(Counter(f["rule_id"] for f in findings)),
         "by_nist_800_207_tenet": {str(k): by_tenet[k] for k in sorted(by_tenet)},
+        "by_nist_csf_function": csf_function_counts(findings),
     }
 
 
@@ -60,7 +62,8 @@ def to_sarif(findings: list[Finding], source_file: str = "iam-authorization-deta
         "help": {"text": r.remediation},
         "properties": {
             "tags": ["security", r.source, "zero-trust"]
-            + [f"NIST-800-207-T{t}" for t in r.tenets] + [f"NIST-800-53-{c}" for c in r.nist_800_53],
+            + [f"NIST-800-207-T{t}" for t in r.tenets] + [f"NIST-800-53-{c}" for c in r.nist_800_53]
+            + [f"NIST-CSF-{c}" for c in CSF.get(r.id, ())],
             "security-severity": _SECURITY_SCORE[r.severity],
         },
     } for r in RULES.values()]
@@ -101,6 +104,8 @@ def to_markdown(findings: list[Finding], warnings: list[str], principals: int,
     lines += ["", "## Findings by NIST SP 800-207 tenet", ""]
     for t, n in s["by_nist_800_207_tenet"].items():
         lines.append(f"- Tenet {t} ({TENETS[int(t)]}): {n}")
+    lines += ["", "## Findings by NIST CSF 2.0 function", ""]
+    lines += [f"- {k}: {v}" for k, v in s["by_nist_csf_function"].items() if v]
     lines += ["", "## Findings", ""]
     for f in findings:
         lines.append(f"### [{f.severity.value.upper()}] {f.rule.id} {f.rule.title}")
@@ -108,7 +113,13 @@ def to_markdown(findings: list[Finding], warnings: list[str], principals: int,
         lines.append(f"- {f.message}")
         for e in f.evidence:
             lines.append(f"  - {e}")
+        d = f.to_dict()
         lines.append(f"- Fix: {f.rule.remediation}")
+        if d.get("incident_response"):
+            lines.append(f"- Incident response: {d['incident_response']}")
+        lines.append(f"- Mappings: NIST 800-207 tenets {', '.join(map(str, f.rule.tenets))}; "
+                     f"CSF 2.0 {', '.join(d['nist_csf_2'])}; 800-53 {', '.join(f.rule.nist_800_53)}"
+                     + ("; SP 800-207A workload identity" if d["nist_800_207a"] else ""))
         lines.append("")
     if warnings:
         lines += ["## Warnings", ""] + [f"- {w}" for w in warnings]

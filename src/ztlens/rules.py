@@ -60,7 +60,8 @@ class Finding:
     evidence: list[str] = field(default_factory=list)
 
     def to_dict(self) -> dict:
-        return {
+        from .frameworks import annotate
+        return annotate({
             "rule_id": self.rule.id,
             "source": self.rule.source,
             "title": self.rule.title,
@@ -72,7 +73,7 @@ class Finding:
             "nist_800_53": list(self.rule.nist_800_53),
             "remediation": self.rule.remediation,
             "references": list(self.rule.references),
-        }
+        })
 
 
 RULES: dict[str, Rule] = {}

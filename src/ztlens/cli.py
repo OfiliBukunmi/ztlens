@@ -68,7 +68,12 @@ def cmd_k8s(args) -> int:
 def cmd_gha(args) -> int:
     from .gha import load_workflows, run_gha
     workflows, warnings = load_workflows(args.inputs)
-    findings = run_gha(workflows)
+    extra = {}
+    if args.kev:
+        from .threatintel import actions_from_kev
+        from .vuln import load_kev
+        extra = actions_from_kev(load_kev(args.kev))
+    findings = run_gha(workflows, extra)
     return _emit(args, findings, warnings, len(workflows), args.inputs[0], ["github-actions"])
 
 
@@ -257,6 +262,7 @@ def build_parser() -> argparse.ArgumentParser:
 
     g = sub.add_parser("gha", help="GitHub Actions workflow security")
     g.add_argument("inputs", nargs="+", help="workflow files, a workflows folder or a repo root")
+    g.add_argument("--kev", help="KEV catalog JSON: also flag any GitHub Action it lists")
     common(g)
     g.set_defaults(func=cmd_gha)
 

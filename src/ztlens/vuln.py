@@ -222,7 +222,10 @@ def prioritize(vulns: list[Vuln], epss_threshold: float = 0.1) -> list[Finding]:
         if v.cwe:
             ev.append("CWE: " + ", ".join(v.cwe))
         if v.kev:
+            import datetime as _dt
+            from .threatintel import kev_context
             k = v.kev
+            ev += kev_context(k, _dt.date.today().isoformat())
             ev += [f"KEV added {k.get('dateAdded')}, due {k.get('dueDate')}",
                    f"ransomware use: {k.get('knownRansomwareCampaignUse', 'Unknown')}",
                    f"required action: {k.get('requiredAction', '')}"]
