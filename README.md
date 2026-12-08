@@ -93,9 +93,11 @@ standard. See [docs/analysis.md](docs/analysis.md).
 
 ## Dashboard
 
-**Live demo: https://ofilibukunmi.github.io/ztlens/** – the demo report is rebuilt weekly from real,
-intentionally vulnerable open-source training projects (GitHub Actions Goat, Kubernetes Goat, OWASP PyGoat,
-OWASP Juice Shop) with live OSV, KEV and EPSS data. Open any ztlens JSON report to analyze your own; it is
+**Live dashboard: https://ofilibukunmi.github.io/ztlens/** – opens with a sample scan of real public
+inputs only, rebuilt weekly: the RBAC of 20 of the most-starred Helm charts on Artifact Hub, the CI
+workflows of 10 widely used projects (NetBox, Sentry, Jitsi Meet, Argo CD, Prometheus, Grafana, Helm,
+Apache Airflow, Home Assistant, Django) and the dependency lockfiles of three of them, all pinned to
+exact versions, checked against live OSV, KEV and EPSS data. Open any ztlens JSON report to analyze your own; it is
 read in the browser and never uploaded. Every finding explains what it means, why it matters and how to
 fix it, step by step. Shows the posture score, findings by source, severity and tenet,
 riskiest subjects and, when history is merged in, the score over time.

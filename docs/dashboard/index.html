@@ -52,15 +52,15 @@ details ol{padding-left:20px}
 <body class="viz-root">
 <main>
   <h1>ztlens Zero Trust dashboard</h1>
-  <p class="sub" id="sub">Open a report from <code>ztlens aws|k8s|vulns|merge</code> (JSON). The file is read in your browser and never uploaded.</p>
+  <p class="sub" id="sub">Open a report from <code>ztlens k8s|gha|deps|vulns|aws|merge</code> (JSON). The file is read in your browser and never uploaded.</p>
   <div class="bar-row">
     <label class="file">Open report… <input id="file" type="file" accept=".json,application/json" hidden></label>
-    <button id="demo">Load demo report</button>
+    <button id="demo">Load sample scan</button>
     <select id="srcFilter" aria-label="Filter by source"><option value="">All sources</option></select>
     <select id="sevFilter" aria-label="Filter by severity"><option value="">All severities</option></select>
     <input id="q" type="search" placeholder="Filter principal, rule or text" aria-label="Filter findings">
   </div>
-  <p class="banner" id="demoNote" hidden><b>You are viewing demo data</b> from deliberately insecure sample Kubernetes RBAC, GitHub workflows and AWS IAM, sample dependency advisories in OSV format, a real CISA KEV extract and illustrative EPSS scores. Click <b>Open report…</b> and choose a JSON file produced by <code>ztlens k8s | gha | deps | vulns | merge</code>: every number and chart on this page is recalculated from your file, in your browser.</p>
+  <p class="banner" id="demoNote" hidden><b>Sample scan</b> of public open-source projects. Click <b>Open report…</b> and choose a JSON file produced by <code>ztlens k8s | gha | deps | vulns | merge</code>: every number and chart on this page is recalculated from your file, in your browser.</p>
   <p class="banner" id="filterNote"></p>
   <div class="tiles" id="tiles"></div>
   <div class="cards">
@@ -103,14 +103,17 @@ function render(){
   $("sub").innerHTML="Sources in this report: <b>"+esc(srcOrder(report.sources||["aws"]).map(k=>SRC[k]||k).join(", "))+"</b>. Files are read in your browser and never uploaded.";
   $("demoNote").hidden=!isDemo;
   if(isDemo&&report.demo_sources){const D=report.demo_sources;
-    $("demoNote").innerHTML=`<b>Demo report, generated ${esc(D.generated)} from real public inputs:</b><ul>${D.inputs.map(i=>`<li><b>${esc(SRC[i.source]||i.source)}:</b> ${esc(i.project)}${i.commit?` (commit ${esc(i.commit)})`:""}, ${esc(i.note)}</li>`).join("")}</ul>Click <b>Open report…</b> and choose a JSON file produced by <code>ztlens k8s | gha | deps | vulns | merge</code>: every number and chart on this page is recalculated from your file, in your browser.`}
-  const srcs=srcOrder([...new Set(all.map(x=>x.source))]);
+    $("demoNote").innerHTML=`<b>Sample scan of public open-source projects, generated ${esc(D.generated)}.</b> ${esc(D.summary||"")}<ul>${D.inputs.map(i=>`<li><b>${esc(SRC[i.source]||i.source)}:</b> ${esc(i.project)}${i.commit?` (commit ${esc(i.commit)})`:""}, ${esc(i.note)}</li>`).join("")}</ul>Click <b>Open report…</b> and choose a JSON file produced by <code>ztlens k8s | gha | deps | vulns | merge</code>: every number and chart on this page is recalculated from your file, in your browser.`}
+  const present=new Set([...(report.sources||[]),...all.map(x=>x.source)]);
+  const srcs=srcOrder([...present]);
+  const opt=srcOrder(Object.keys(SRC).filter(k=>k!=="vulnerability"||present.has(k)).concat([...present].filter(k=>!SRC[k])));
   const cur=$("srcFilter").value;
-  $("srcFilter").innerHTML='<option value="">All sources</option>'+srcs.map(k=>`<option value="${k}"${k===cur?" selected":""}>${esc(SRC[k]||k)}</option>`).join("");
+  $("srcFilter").innerHTML='<option value="">All sources</option>'+[...new Set(opt)].map(k=>`<option value="${k}"${k===cur?" selected":""}>${esc(SRC[k]||k)}${present.has(k)?"":" (not in this report)"}</option>`).join("");
   const sv=$("sevFilter").value,sr=$("srcFilter").value,q=$("q").value.toLowerCase();
   const filtered=!!(sv||sr||q);
   const f=all.filter(x=>(!sv||x.severity===sv)&&(!sr||x.source===sr)&&(!q||JSON.stringify(x).toLowerCase().includes(q)));
-  $("filterNote").innerHTML=filtered?`Filtered view: every number and chart below reflects <b>${f.length} of ${all.length}</b> findings. <button id="reset">Clear filters</button>`:"";
+  const absent=sr&&!present.has(sr)?(sr==="aws"?` This report has no AWS IAM data. AWS is an optional add-on: run <code>ztlens aws --iam your-export.json</code> on your own account's <code>get-account-authorization-details</code> output and open the result here.`:` This report has no ${esc(SRC[sr]||sr)} data.`):"";
+  $("filterNote").innerHTML=filtered?`Filtered view: every number and chart below reflects <b>${f.length} of ${all.length}</b> findings.${absent} <button id="reset">Clear filters</button>`:"";
   if(filtered)$("reset").onclick=()=>{$("sevFilter").value="";$("srcFilter").value="";$("q").value="";render()};
   // counts from the filtered findings
   const cnt=(key)=>{const o={};f.forEach(x=>{(Array.isArray(key(x))?key(x):[key(x)]).forEach(k=>o[k]=(o[k]||0)+1)});return o};
@@ -124,6 +127,7 @@ function render(){
   let score;
   if(srcList.length>1){const per=srcList.map(k=>sc(f.filter(x=>x.source===k).reduce((a,x)=>a+W8[x.severity],0),sbs[k]));score=Math.round(10*per.reduce((a,b)=>a+b,0)/per.length)/10}
   else{score=sc(f.reduce((a,x)=>a+W8[x.severity],0),subjects)}
+  if(sr&&!present.has(sr))score="–";
   $("tiles").innerHTML=[
     [score+"<small>/100</small>",filtered?"posture score (filtered)":"posture score"],
     [subjects,sr?"subjects in source":"subjects analyzed"],
