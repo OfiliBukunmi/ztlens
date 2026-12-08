@@ -9,8 +9,8 @@ jobs:
       matrix:
         python: ["3.10", "3.11", "3.12", "3.13"]
     steps:
-      - uses: actions/checkout@v7
-      - uses: actions/setup-python@v7
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7
         with:
           python-version: ${{ matrix.python }}
       - run: pip install -e .[dev]
@@ -20,4 +20,7 @@ jobs:
           ztlens aws --iam tests/fixtures/iam.json --org tests/fixtures/org.json --fail-on none -o aws.json
           ztlens k8s tests/fixtures/k8s-rbac.yaml --fail-on none -o k8s.json
           ztlens vulns tests/fixtures/trivy-sample.json --kev tests/fixtures/kev-sample.json --epss tests/fixtures/epss-sample.json --offline --fail-on none -o vulns.json
-          ztlens merge aws.json k8s.json vulns.json -o all.json
+          ztlens deps tests/fixtures/requirements.txt --osv-cache tests/fixtures/osv-cache.json --kev tests/fixtures/kev-sample.json --epss tests/fixtures/epss-sample.json --offline --fail-on none -o deps.json
+          ztlens merge aws.json k8s.json vulns.json deps.json -o all.json
+      - name: ztlens checks its own workflows
+        run: ztlens gha . --fail-on low --format markdown

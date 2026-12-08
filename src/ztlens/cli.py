@@ -2,8 +2,11 @@
 
   ztlens aws      --iam auth.json [--org org.json] [--requirements req.json]   (alias: scan)
   ztlens k8s      rbac.json|manifests.yaml [...]
+  ztlens gha      .github/workflows/ | repo-root | workflow.yml [...]
+  ztlens deps     sbom.cdx.json|requirements.txt|package-lock.json [--osv-cache F]
   ztlens vulns    trivy.json|grype.json|sbom.cdx.json|cves.txt [--kev F] [--epss F] [--nvd]
-  ztlens merge    report1.json report2.json ...   (one combined report for the dashboard)
+  ztlens merge    report1.json report2.json ... [--history old.json ...]
+  ztlens trend    old.json ... new.json   (posture score, new and resolved findings)
   ztlens explain  --iam auth.json [--org org.json] --principal NAME --action svc:Action
   ztlens org-diff --iam auth.json --before old.json --after new.json [--requirements ...]
 """
@@ -62,6 +65,13 @@ def cmd_k8s(args) -> int:
     return _emit(args, findings, warnings, len(subjects), args.inputs[0], ["kubernetes"])
 
 
+def cmd_gha(args) -> int:
+    from .gha import load_workflows, run_gha
+    workflows, warnings = load_workflows(args.inputs)
+    findings = run_gha(workflows)
+    return _emit(args, findings, warnings, len(workflows), args.inputs[0], ["github-actions"])
+
+
 def cmd_vulns(args) -> int:
     from .vuln import enrich, fetch_epss, load_epss_file, load_kev, parse_scan, prioritize
     vulns = []
@@ -85,6 +95,78 @@ def cmd_vulns(args) -> int:
     return _emit(args, findings, warnings, len(vulns), args.inputs[0], ["vulnerability"])
 
 
+def _kev_epss(args, cves, warnings):
+    from .vuln import fetch_epss, load_epss_file, load_kev
+    kev = load_kev(args.kev, offline=args.offline)
+    if args.epss:
+        return kev, load_epss_file(args.epss)
+    if args.offline:
+        warnings.append("EPSS skipped (--offline without --epss)")
+        return kev, {}
+    try:
+        return kev, fetch_epss(sorted(cves))
+    except Exception as exc:
+        warnings.append(f"EPSS lookup failed: {exc}")
+        return kev, {}
+
+
+def cmd_deps(args) -> int:
+    from .osv import parse_dependencies, query_osv, remaining_findings, to_vulns
+    from .vuln import enrich, prioritize
+    packages = []
+    for path in args.inputs:
+        packages += parse_dependencies(path)
+    warnings: list[str] = []
+    if args.osv_cache:
+        cached = load_json(args.osv_cache)
+        for p in packages:
+            p.advisories = cached.get(p.purl, [])
+    elif args.offline:
+        raise SystemExit("--offline needs --osv-cache FILE for dependency advisories")
+    else:
+        query_osv(packages)
+    vulns, meta = to_vulns(packages)
+    kev, epss = _kev_epss(args, {v.cve for v in vulns if v.cve.startswith("CVE-")}, warnings)
+    enrich(vulns, kev, epss)
+    findings = prioritize(vulns, args.epss_threshold)
+    for f in findings:
+        cve = f.evidence[0].split(": ", 1)[1]
+        name, _, ver = f.principal.rpartition("@")
+        m = meta.get(f"{cve}|{name}|{ver}", {})
+        if m.get("osv_id"):
+            f.evidence.insert(1, f"advisory: {m['osv_id']}")
+        if m.get("fixed"):
+            f.evidence.append("fixed in: " + ", ".join(m["fixed"]))
+    done = {(f.evidence[0].split(": ", 1)[1], f.principal) for f in findings}
+    findings += remaining_findings(vulns, meta, done)
+    findings.sort(key=lambda f: (-f.severity.rank, f.rule.id, f.principal))
+    return _emit(args, findings, warnings, len(packages), args.inputs[0], ["dependencies"])
+
+
+def cmd_trend(args) -> int:
+    from .analysis import trend
+    reports = [(p, load_json(p)) for p in args.inputs]
+    t = trend(reports)
+    if args.format == "markdown":
+        lines = ["# ztlens posture trend", "", "| Report | Score | Risk points | Findings |",
+                 "|---|---|---|---|"]
+        lines += [f"| {r['label']} | {r['score']} | {r['risk_points']} | {r['findings']} |"
+                  for r in t["timeline"]]
+        ch = t["latest_changes"]
+        if ch:
+            lines += ["", f"Since the previous report: **{len(ch['new'])}** new, "
+                      f"**{len(ch['resolved'])}** resolved, **{ch['persisting']}** persisting.", ""]
+            for title, key in (("New", "new"), ("Resolved", "resolved")):
+                if ch[key]:
+                    lines += [f"## {title}", ""] + [
+                        f"- [{f['severity']}] {f['rule_id']} `{f['principal']}`: {f['message']}"
+                        for f in ch[key]] + [""]
+        _write("\n".join(lines), args.output)
+    else:
+        _write(json.dumps(t, indent=2), args.output)
+    return 0
+
+
 def cmd_merge(args) -> int:
     reports = [load_json(p) for p in args.inputs]
     findings = [f for r in reports for f in r.get("findings", [])]
@@ -99,6 +181,11 @@ def cmd_merge(args) -> int:
         "findings": findings,
         "warnings": [w for r in reports for w in r.get("warnings", [])],
     }
+    from .analysis import posture, trend
+    merged["posture"] = posture(merged)
+    if args.history:
+        hist = [(p, load_json(p)) for p in args.history] + [("current", merged)]
+        merged["trend"] = trend(hist)["timeline"]
     _write(json.dumps(merged, indent=2), args.output)
     return 0
 
@@ -168,6 +255,11 @@ def build_parser() -> argparse.ArgumentParser:
     common(k)
     k.set_defaults(func=cmd_k8s)
 
+    g = sub.add_parser("gha", help="GitHub Actions workflow security")
+    g.add_argument("inputs", nargs="+", help="workflow files, a workflows folder or a repo root")
+    common(g)
+    g.set_defaults(func=cmd_gha)
+
     v = sub.add_parser("vulns", help="Prioritize CVEs with CISA KEV, FIRST EPSS and NVD")
     v.add_argument("inputs", nargs="+", help="Trivy/Grype JSON, CycloneDX SBOM or CVE list")
     v.add_argument("--kev", help="local KEV catalog JSON (default: download and cache)")
@@ -178,9 +270,26 @@ def build_parser() -> argparse.ArgumentParser:
     common(v)
     v.set_defaults(func=cmd_vulns)
 
+    dp = sub.add_parser("deps", help="Open-source dependency advisories from OSV.dev + KEV/EPSS")
+    dp.add_argument("inputs", nargs="+", help="CycloneDX/SPDX SBOM, requirements.txt, package-lock.json")
+    dp.add_argument("--osv-cache", help="JSON map of purl -> OSV advisories (offline/reproducible runs)")
+    dp.add_argument("--kev")
+    dp.add_argument("--epss")
+    dp.add_argument("--epss-threshold", type=float, default=0.1)
+    dp.add_argument("--offline", action="store_true")
+    common(dp)
+    dp.set_defaults(func=cmd_deps)
+
     m = sub.add_parser("merge", help="Combine JSON reports from several sources")
     m.add_argument("inputs", nargs="+")
+    m.add_argument("--history", nargs="*", help="earlier merged reports, oldest first")
     m.add_argument("--output", "-o")
+
+    t = sub.add_parser("trend", help="Score and compare reports over time")
+    t.add_argument("inputs", nargs="+", help="reports, oldest first")
+    t.add_argument("--format", choices=["json", "markdown"], default="markdown")
+    t.add_argument("--output", "-o")
+    t.set_defaults(func=cmd_trend)
     m.set_defaults(func=cmd_merge)
 
     e = sub.add_parser("explain", help="Explain one access decision")

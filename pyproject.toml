@@ -4,13 +4,13 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "ztlens"
-version = "0.2.0"
-description = "Zero Trust analysis of AWS IAM, Kubernetes RBAC and public vulnerability data (CISA KEV, FIRST EPSS, NVD), mapped to NIST SP 800-207."
+version = "0.3.0"
+description = "Zero Trust posture analysis for Kubernetes RBAC, GitHub Actions, open-source dependencies (OSV) and vulnerabilities (CISA KEV, FIRST EPSS, NVD), mapped to NIST SP 800-207."
 readme = "README.md"
 requires-python = ">=3.10"
 license = "Apache-2.0"
 authors = [{ name = "Bukunmi Ofili" }]
-keywords = ["zero-trust", "iam", "aws", "kubernetes", "rbac", "cisa-kev", "epss", "nvd", "vulnerability-management", "cloud-security", "scp", "nist-800-207", "least-privilege", "sarif"]
+keywords = ["zero-trust", "github-actions", "osv", "supply-chain", "sbom", "iam", "aws", "kubernetes", "rbac", "cisa-kev", "epss", "nvd", "vulnerability-management", "cloud-security", "scp", "nist-800-207", "least-privilege", "sarif"]
 classifiers = [
   "Programming Language :: Python :: 3",
   "Topic :: Security",

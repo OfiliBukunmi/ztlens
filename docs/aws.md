@@ -1,4 +1,12 @@
-# Evaluation model
+# AWS IAM add-on
+
+`ztlens aws` (alias `scan`), `ztlens org-diff` and `ztlens explain` analyze an
+`aws iam get-account-authorization-details` export together with SCP/RCP layers. Rules ZTL001-ZTL008:
+effective administrator, privilege-escalation paths (23 public techniques), service-wide wildcards,
+NotAction/NotResource allows, open role trust policies, long-lived IAM users, declared access blocked by
+a guardrail, and principals that can disable security telemetry.
+
+## Evaluation model
 
 ztlens follows the public "Policy evaluation logic" page of the AWS IAM User Guide for requests
 within a single account.

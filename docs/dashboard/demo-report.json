@@ -3,54 +3,89 @@
   "version": "0.2.0",
   "sources": [
     "aws",
+    "dependencies",
+    "github-actions",
     "kubernetes",
     "vulnerability"
   ],
-  "principals_analyzed": 18,
+  "principals_analyzed": 23,
   "summary": {
-    "total": 26,
+    "total": 38,
     "by_severity": {
-      "critical": 3,
-      "high": 12,
-      "medium": 9,
-      "low": 2,
+      "critical": 4,
+      "high": 17,
+      "medium": 11,
+      "low": 6,
       "info": 0
     },
     "by_source": {
-      "vulnerability": 4,
+      "github-actions": 9,
+      "vulnerability": 5,
       "aws": 13,
-      "kubernetes": 9
+      "kubernetes": 9,
+      "dependencies": 2
     },
     "by_rule": {
+      "GHA001": 1,
       "VUL001": 2,
       "ZTL005": 2,
+      "GHA002": 2,
+      "GHA004": 1,
+      "GHA005": 1,
       "K8S001": 1,
       "K8S002": 2,
       "K8S003": 1,
       "K8S005": 1,
       "K8S007": 1,
-      "VUL002": 1,
+      "VUL002": 2,
       "ZTL001": 1,
       "ZTL002": 3,
       "ZTL007": 1,
+      "GHA003": 3,
       "K8S004": 2,
       "K8S006": 1,
       "VUL003": 1,
+      "VUL004": 2,
       "ZTL003": 1,
       "ZTL004": 1,
       "ZTL008": 2,
+      "GHA006": 1,
       "ZTL006": 2
     },
     "by_nist_800_207_tenet": {
-      "1": 1,
-      "3": 14,
+      "1": 2,
+      "3": 15,
       "4": 3,
-      "5": 6,
-      "6": 16,
-      "7": 5
+      "5": 13,
+      "6": 20,
+      "7": 6
     }
   },
   "findings": [
+    {
+      "rule_id": "GHA001",
+      "source": "github-actions",
+      "title": "Untrusted pull request code runs with secrets (pwn request)",
+      "severity": "critical",
+      "principal": "tests/fixtures/workflows/risky.yml#build step 1",
+      "message": "pull_request_target job checks out the untrusted pull request head",
+      "evidence": [
+        "ref: ${{ github.event.pull_request.head.sha }}"
+      ],
+      "nist_800_207_tenets": [
+        6
+      ],
+      "nist_800_53": [
+        "SR-11",
+        "CM-7",
+        "AC-6"
+      ],
+      "remediation": "Do not check out the pull request head in pull_request_target or workflow_run jobs; split into an unprivileged pull_request workflow plus a privileged follow-up that only consumes artifacts.",
+      "references": [
+        "https://securitylab.github.com/resources/github-actions-preventing-pwn-requests/",
+        "https://github.com/ossf/scorecard/blob/main/docs/checks.md"
+      ]
+    },
     {
       "rule_id": "VUL001",
       "source": "vulnerability",
@@ -129,6 +164,95 @@
       ],
       "remediation": "Restrict Principal to specific accounts or roles and add aws:PrincipalOrgID, sts:ExternalId or aws:SourceArn conditions.",
       "references": []
+    },
+    {
+      "rule_id": "GHA002",
+      "source": "github-actions",
+      "title": "Script injection from untrusted input",
+      "severity": "high",
+      "principal": "tests/fixtures/workflows/risky.yml#build step 2 (Greet)",
+      "message": "Untrusted value ${{ github.event.pull_request.title }} is interpolated into a script",
+      "evidence": [
+        "${{ github.event.pull_request.title }}"
+      ],
+      "nist_800_207_tenets": [
+        6
+      ],
+      "nist_800_53": [
+        "SI-10",
+        "SR-11"
+      ],
+      "remediation": "Pass the value through an environment variable (env: TITLE: ${{ ... }}) and quote \"$TITLE\" in the script instead of interpolating it into run:.",
+      "references": [
+        "https://securitylab.github.com/resources/github-actions-untrusted-input/"
+      ]
+    },
+    {
+      "rule_id": "GHA002",
+      "source": "github-actions",
+      "title": "Script injection from untrusted input",
+      "severity": "high",
+      "principal": "tests/fixtures/workflows/risky.yml#build step 4",
+      "message": "Untrusted value ${{ github.event.comment.body }} is interpolated into github-script",
+      "evidence": [
+        "${{ github.event.comment.body }}"
+      ],
+      "nist_800_207_tenets": [
+        6
+      ],
+      "nist_800_53": [
+        "SI-10",
+        "SR-11"
+      ],
+      "remediation": "Pass the value through an environment variable (env: TITLE: ${{ ... }}) and quote \"$TITLE\" in the script instead of interpolating it into run:.",
+      "references": [
+        "https://securitylab.github.com/resources/github-actions-untrusted-input/"
+      ]
+    },
+    {
+      "rule_id": "GHA004",
+      "source": "github-actions",
+      "title": "Excessive GITHUB_TOKEN permissions",
+      "severity": "high",
+      "principal": "tests/fixtures/workflows/risky.yml",
+      "message": "Workflow-level token can write: write-all",
+      "evidence": [
+        "permissions: write-all"
+      ],
+      "nist_800_207_tenets": [
+        3
+      ],
+      "nist_800_53": [
+        "AC-6"
+      ],
+      "remediation": "Declare permissions: at workflow level with contents: read and grant writes per job only where needed.",
+      "references": [
+        "https://docs.github.com/en/actions/security-for-github-actions/security-guides/security-hardening-for-github-actions",
+        "https://github.com/ossf/scorecard/blob/main/docs/checks.md"
+      ]
+    },
+    {
+      "rule_id": "GHA005",
+      "source": "github-actions",
+      "title": "Self-hosted runner exposed to pull requests",
+      "severity": "high",
+      "principal": "tests/fixtures/workflows/risky.yml#build",
+      "message": "Job 'build' runs on a self-hosted runner and is triggered by pull_request_target",
+      "evidence": [
+        "runs-on: ['self-hosted', 'linux']"
+      ],
+      "nist_800_207_tenets": [
+        1,
+        6
+      ],
+      "nist_800_53": [
+        "CM-7",
+        "SC-7"
+      ],
+      "remediation": "Use GitHub-hosted or ephemeral, isolated runners for workflows that fork pull requests can trigger.",
+      "references": [
+        "https://docs.github.com/en/actions/security-for-github-actions/security-guides/security-hardening-for-github-actions"
+      ]
     },
     {
       "rule_id": "K8S001",
@@ -294,6 +418,32 @@
       ]
     },
     {
+      "rule_id": "VUL002",
+      "source": "vulnerability",
+      "title": "High exploitation likelihood (EPSS)",
+      "severity": "high",
+      "principal": "pyyaml@5.3",
+      "message": "CVE-2020-1747 in pyyaml@5.3 has a 12% chance of exploitation activity in the next 30 days",
+      "evidence": [
+        "cve: CVE-2020-1747",
+        "advisory: GHSA-8q59-q68h-6hv4",
+        "EPSS: 0.120 (percentile 0.95)",
+        "fixed in: 5.3.1"
+      ],
+      "nist_800_207_tenets": [
+        5,
+        7
+      ],
+      "nist_800_53": [
+        "RA-5",
+        "SI-2"
+      ],
+      "remediation": "Schedule in the next patch cycle; EPSS at or above the threshold means exploitation activity is likely within 30 days.",
+      "references": [
+        "https://www.first.org/epss/"
+      ]
+    },
+    {
       "rule_id": "ZTL001",
       "source": "aws",
       "title": "Effective full administrator access",
@@ -405,6 +555,30 @@
       "references": []
     },
     {
+      "rule_id": "GHA003",
+      "source": "github-actions",
+      "title": "Action not pinned to a commit SHA",
+      "severity": "medium",
+      "principal": "tests/fixtures/workflows/risky.yml#build",
+      "message": "some-org/lint-action is referenced by mutable ref @main",
+      "evidence": [
+        "some-org/lint-action@main"
+      ],
+      "nist_800_207_tenets": [
+        5
+      ],
+      "nist_800_53": [
+        "SR-3",
+        "SR-11",
+        "SI-7"
+      ],
+      "remediation": "Pin third-party actions to a full 40-character commit SHA and let Dependabot or Renovate update it; tags can be moved by whoever controls the action.",
+      "references": [
+        "https://docs.github.com/en/actions/security-for-github-actions/security-guides/security-hardening-for-github-actions",
+        "https://github.com/ossf/scorecard/blob/main/docs/checks.md"
+      ]
+    },
+    {
       "rule_id": "K8S004",
       "source": "kubernetes",
       "title": "Can execute into or create workloads",
@@ -496,6 +670,30 @@
       "remediation": "Patch on the normal cadence; monitor KEV and EPSS for changes.",
       "references": [
         "https://nvd.nist.gov/vuln-metrics/cvss"
+      ]
+    },
+    {
+      "rule_id": "VUL004",
+      "source": "dependencies",
+      "title": "Vulnerable open-source dependency (OSV)",
+      "severity": "medium",
+      "principal": "jinja2@2.10",
+      "message": "GHSA-462w-v97r-4m45 affects jinja2@2.10: Jinja2 sandbox escape via string formatting",
+      "evidence": [
+        "advisory: GHSA-462w-v97r-4m45",
+        "fixed in: 2.10.1"
+      ],
+      "nist_800_207_tenets": [
+        5
+      ],
+      "nist_800_53": [
+        "RA-5",
+        "SI-2",
+        "SR-3"
+      ],
+      "remediation": "Upgrade to a fixed version listed in the advisory, or remove the dependency.",
+      "references": [
+        "https://osv.dev"
       ]
     },
     {
@@ -613,6 +811,100 @@
       "references": []
     },
     {
+      "rule_id": "GHA003",
+      "source": "github-actions",
+      "title": "Action not pinned to a commit SHA",
+      "severity": "low",
+      "principal": "tests/fixtures/workflows/risky.yml#build",
+      "message": "actions/checkout is referenced by mutable ref @v4",
+      "evidence": [
+        "actions/checkout@v4"
+      ],
+      "nist_800_207_tenets": [
+        5
+      ],
+      "nist_800_53": [
+        "SR-3",
+        "SR-11",
+        "SI-7"
+      ],
+      "remediation": "Pin third-party actions to a full 40-character commit SHA and let Dependabot or Renovate update it; tags can be moved by whoever controls the action.",
+      "references": [
+        "https://docs.github.com/en/actions/security-for-github-actions/security-guides/security-hardening-for-github-actions",
+        "https://github.com/ossf/scorecard/blob/main/docs/checks.md"
+      ]
+    },
+    {
+      "rule_id": "GHA003",
+      "source": "github-actions",
+      "title": "Action not pinned to a commit SHA",
+      "severity": "low",
+      "principal": "tests/fixtures/workflows/risky.yml#build",
+      "message": "actions/github-script is referenced by mutable ref @v7",
+      "evidence": [
+        "actions/github-script@v7"
+      ],
+      "nist_800_207_tenets": [
+        5
+      ],
+      "nist_800_53": [
+        "SR-3",
+        "SR-11",
+        "SI-7"
+      ],
+      "remediation": "Pin third-party actions to a full 40-character commit SHA and let Dependabot or Renovate update it; tags can be moved by whoever controls the action.",
+      "references": [
+        "https://docs.github.com/en/actions/security-for-github-actions/security-guides/security-hardening-for-github-actions",
+        "https://github.com/ossf/scorecard/blob/main/docs/checks.md"
+      ]
+    },
+    {
+      "rule_id": "GHA006",
+      "source": "github-actions",
+      "title": "Remote script piped to a shell",
+      "severity": "low",
+      "principal": "tests/fixtures/workflows/risky.yml#build step 2 (Greet)",
+      "message": "Script downloads and pipes code straight into a shell",
+      "evidence": [
+        "curl -sSL https://example.com/install.sh | bash"
+      ],
+      "nist_800_207_tenets": [
+        5
+      ],
+      "nist_800_53": [
+        "SI-7",
+        "SR-11"
+      ],
+      "remediation": "Download to a file, verify a checksum or signature, then execute.",
+      "references": [
+        "https://github.com/ossf/scorecard/blob/main/docs/checks.md"
+      ]
+    },
+    {
+      "rule_id": "VUL004",
+      "source": "dependencies",
+      "title": "Vulnerable open-source dependency (OSV)",
+      "severity": "low",
+      "principal": "pyyaml@5.3",
+      "message": "PYSEC-0000-TEST affects pyyaml@5.3: Test advisory without a CVE alias",
+      "evidence": [
+        "advisory: PYSEC-0000-TEST",
+        "fixed in: 5.4"
+      ],
+      "nist_800_207_tenets": [
+        5
+      ],
+      "nist_800_53": [
+        "RA-5",
+        "SI-2",
+        "SR-3"
+      ],
+      "remediation": "Upgrade to a fixed version listed in the advisory, or remove the dependency.",
+      "references": [
+        "https://osv.dev"
+      ]
+    },
+    {
       "rule_id": "ZTL006",
       "source": "aws",
       "title": "Long-lived IAM user with permissions",
@@ -659,5 +951,79 @@
       "references": []
     }
   ],
-  "warnings": []
+  "warnings": [],
+  "posture": {
+    "score": 34.8,
+    "risk_points": 150.0,
+    "subjects": 23,
+    "risk_points_by_source": {
+      "github-actions": 33.5,
+      "vulnerability": 32.0,
+      "aws": 46.0,
+      "kubernetes": 36.0,
+      "dependencies": 2.5
+    },
+    "risk_points_by_tenet": {
+      "1": 10.0,
+      "3": 54.0,
+      "4": 9.0,
+      "5": 42.0,
+      "6": 92.0,
+      "7": 34.0
+    },
+    "riskiest_subjects": [
+      {
+        "subject": "serviceaccount:operators:example-operator",
+        "risk_points": 20.0
+      },
+      {
+        "subject": "arn:aws:iam::111122223333:role/ci-deployer",
+        "risk_points": 14.0
+      },
+      {
+        "subject": "tests/fixtures/workflows/risky.yml#build step 1",
+        "risk_points": 10.0
+      },
+      {
+        "subject": "org.apache.logging.log4j:log4j-core@2.14.1",
+        "risk_points": 10.0
+      },
+      {
+        "subject": "org.springframework:spring-beans@5.3.17",
+        "risk_points": 10.0
+      },
+      {
+        "subject": "arn:aws:iam::111122223333:role/open-role",
+        "risk_points": 10.0
+      },
+      {
+        "subject": "tests/fixtures/workflows/risky.yml#build",
+        "risk_points": 8.0
+      },
+      {
+        "subject": "arn:aws:iam::111122223333:user/alice",
+        "risk_points": 7.5
+      },
+      {
+        "subject": "arn:aws:iam::111122223333:user/bob",
+        "risk_points": 7.5
+      },
+      {
+        "subject": "tests/fixtures/workflows/risky.yml#build step 2 (Greet)",
+        "risk_points": 5.5
+      }
+    ],
+    "top_findings": [
+      "9b039fd319457ba6",
+      "644b8894ef06fd5c",
+      "17182c3c42f80752",
+      "911af61c9ec81566",
+      "8bd0009365a59ec8",
+      "98389930623ce643",
+      "84e2559e56d29dfc",
+      "47c6f8919e4953e1",
+      "a673721492084714",
+      "9e44789c3ac4ce1c"
+    ]
+  }
 }
