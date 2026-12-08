@@ -23,6 +23,7 @@ input[type=search]{cursor:text;min-width:220px}
 .tile .v{font-size:30px;font-weight:600}
 .tile .k{color:var(--text-secondary)}
 .tile small{font-size:14px;color:var(--text-secondary);font-weight:400}
+#hot .hbar{grid-template-columns:minmax(200px,380px) 1fr 40px}
 .trend svg{width:100%;height:160px;display:block}
 .trend text{fill:var(--text-secondary);font-size:11px}
 .cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:12px;margin-bottom:16px}
@@ -75,6 +76,7 @@ const SEVVAR={critical:"--critical",high:"--serious",medium:"--warning",low:"--l
 const SRC={kubernetes:"Kubernetes RBAC","github-actions":"GitHub Actions",dependencies:"Dependencies (OSV)",vulnerability:"Vulnerabilities (KEV/EPSS/NVD)",aws:"AWS IAM (add-on)"};
 const TENETS={1:"All resources",2:"Secure communication",3:"Per-session access",4:"Dynamic policy",5:"Posture monitoring",6:"Strict authn/authz",7:"Collect and improve"};
 let report=null;
+const srcOrder=a=>[...a].sort((x,y)=>{const k=Object.keys(SRC);const i=v=>k.indexOf(v)<0?99:k.indexOf(v);return i(x)-i(y)});
 const $=id=>document.getElementById(id);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 SEV.forEach(s=>$("sevFilter").insertAdjacentHTML("beforeend",`<option value="${s}">${s}</option>`));
@@ -88,8 +90,8 @@ function bars(el,entries,colorFor){
 function render(){
   if(!report)return;
   const s=report.summary, f=report.findings.map(x=>({source:"aws",...x}));
-  $("sub").innerHTML="Sources in this report: <b>"+esc((report.sources||["aws"]).map(k=>SRC[k]||k).join(", "))+"</b>. Files are read in your browser and never uploaded."+(isDemo?" <b>Demo data:</b> deliberately insecure sample Kubernetes RBAC, GitHub workflows and AWS IAM, sample dependency advisories in OSV format, a real CISA KEV extract and illustrative EPSS scores.":"");
-  const srcs=[...new Set(f.map(x=>x.source))];
+  $("sub").innerHTML="Sources in this report: <b>"+esc(srcOrder(report.sources||["aws"]).map(k=>SRC[k]||k).join(", "))+"</b>. Files are read in your browser and never uploaded."+(isDemo?" <b>Demo data:</b> deliberately insecure sample Kubernetes RBAC, GitHub workflows and AWS IAM, sample dependency advisories in OSV format, a real CISA KEV extract and illustrative EPSS scores.":"");
+  const srcs=srcOrder([...new Set(f.map(x=>x.source))]);
   const cur=$("srcFilter").value;
   $("srcFilter").innerHTML='<option value="">All sources</option>'+srcs.map(k=>`<option value="${k}"${k===cur?" selected":""}>${esc(SRC[k]||k)}</option>`).join("");
   const principals=new Set(f.map(x=>x.principal)).size;
