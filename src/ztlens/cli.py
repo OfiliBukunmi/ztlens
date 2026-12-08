@@ -1,6 +1,9 @@
-"""Command line interface.
+"""ztlens: Zero Trust analysis across cloud IAM, Kubernetes RBAC and public vulnerability data.
 
-  ztlens scan     --iam auth.json [--org org.json] [--requirements req.json] [--format ...]
+  ztlens aws      --iam auth.json [--org org.json] [--requirements req.json]   (alias: scan)
+  ztlens k8s      rbac.json|manifests.yaml [...]
+  ztlens vulns    trivy.json|grype.json|sbom.cdx.json|cves.txt [--kev F] [--epss F] [--nvd]
+  ztlens merge    report1.json report2.json ...   (one combined report for the dashboard)
   ztlens explain  --iam auth.json [--org org.json] --principal NAME --action svc:Action
   ztlens org-diff --iam auth.json --before old.json --after new.json [--requirements ...]
 """
@@ -31,21 +34,73 @@ def _write(text: str, out: str | None) -> None:
         sys.stdout.write(text if text.endswith("\n") else text + "\n")
 
 
-def cmd_scan(args) -> int:
-    inv = load_inventory(load_json(args.iam), _opt_json(args.org))
-    findings = run_all(inv, _opt_json(args.requirements), set(args.disable or []))
-    n = len(inv.principals)
+def _emit(args, findings, warnings, n, source_file, sources) -> int:
+    findings = [f for f in findings if f.rule.id not in set(args.disable or [])]
     if args.format == "sarif":
-        text = to_sarif(findings, args.iam)
+        text = to_sarif(findings, source_file)
     elif args.format == "markdown":
-        text = to_markdown(findings, inv.warnings, n)
+        text = to_markdown(findings, warnings, n, sources)
     else:
-        text = to_json(findings, inv.warnings, n)
+        text = to_json(findings, warnings, n, sources)
     _write(text, args.output)
-    for w in inv.warnings:
+    for w in warnings:
         print(f"warning: {w}", file=sys.stderr)
     threshold = Severity(args.fail_on).rank if args.fail_on != "none" else 99
     return 1 if any(f.severity.rank >= threshold for f in findings) else 0
+
+
+def cmd_scan(args) -> int:
+    inv = load_inventory(load_json(args.iam), _opt_json(args.org))
+    findings = run_all(inv, _opt_json(args.requirements))
+    return _emit(args, findings, inv.warnings, len(inv.principals), args.iam, ["aws"])
+
+
+def cmd_k8s(args) -> int:
+    from .k8s import load_rbac, run_k8s
+    subjects, warnings = load_rbac(args.inputs)
+    findings = run_k8s(subjects, args.include_system)
+    return _emit(args, findings, warnings, len(subjects), args.inputs[0], ["kubernetes"])
+
+
+def cmd_vulns(args) -> int:
+    from .vuln import enrich, fetch_epss, load_epss_file, load_kev, parse_scan, prioritize
+    vulns = []
+    for path in args.inputs:
+        vulns += parse_scan(path)
+    kev = load_kev(args.kev, offline=args.offline)
+    warnings: list[str] = []
+    if args.epss:
+        epss = load_epss_file(args.epss)
+    elif args.offline:
+        epss = {}
+        warnings.append("EPSS skipped (--offline without --epss)")
+    else:
+        try:
+            epss = fetch_epss(sorted({v.cve for v in vulns}))
+        except Exception as exc:
+            epss = {}
+            warnings.append(f"EPSS lookup failed: {exc}")
+    enrich(vulns, kev, epss, use_nvd=args.nvd and not args.offline)
+    findings = prioritize(vulns, args.epss_threshold)
+    return _emit(args, findings, warnings, len(vulns), args.inputs[0], ["vulnerability"])
+
+
+def cmd_merge(args) -> int:
+    reports = [load_json(p) for p in args.inputs]
+    findings = [f for r in reports for f in r.get("findings", [])]
+    order = ["critical", "high", "medium", "low", "info"]
+    findings.sort(key=lambda f: (order.index(f["severity"]), f["rule_id"], f["principal"]))
+    from .report import summary_dicts
+    merged = {
+        "tool": "ztlens", "version": __version__,
+        "sources": sorted({s for r in reports for s in r.get("sources", ["aws"])}),
+        "principals_analyzed": sum(r.get("principals_analyzed", 0) for r in reports),
+        "summary": summary_dicts(findings),
+        "findings": findings,
+        "warnings": [w for r in reports for w in r.get("warnings", [])],
+    }
+    _write(json.dumps(merged, indent=2), args.output)
+    return 0
 
 
 def cmd_explain(args) -> int:
@@ -92,16 +147,41 @@ def build_parser() -> argparse.ArgumentParser:
     ap.add_argument("--version", action="version", version=f"ztlens {__version__}")
     sub = ap.add_subparsers(dest="command", required=True)
 
-    s = sub.add_parser("scan", help="Run Zero Trust checks on effective permissions")
+    def common(p):
+        p.add_argument("--format", choices=["json", "sarif", "markdown"], default="json")
+        p.add_argument("--output", "-o")
+        p.add_argument("--disable", action="append", help="rule id to skip (repeatable)")
+        p.add_argument("--fail-on", default="high",
+                       choices=["critical", "high", "medium", "low", "info", "none"])
+
+    s = sub.add_parser("aws", aliases=["scan"], help="AWS IAM + SCP effective-permission checks")
     s.add_argument("--iam", required=True, help="output of aws iam get-account-authorization-details")
     s.add_argument("--org", help="SCP/RCP layers file (ztlens format)")
     s.add_argument("--requirements", help="workload required-access file")
-    s.add_argument("--format", choices=["json", "sarif", "markdown"], default="json")
-    s.add_argument("--output", "-o")
-    s.add_argument("--disable", action="append", help="rule id to skip (repeatable)")
-    s.add_argument("--fail-on", default="high",
-                   choices=["critical", "high", "medium", "low", "info", "none"])
+    common(s)
     s.set_defaults(func=cmd_scan)
+
+    k = sub.add_parser("k8s", help="Kubernetes RBAC checks")
+    k.add_argument("inputs", nargs="+", help="kubectl -o json export or RBAC manifests")
+    k.add_argument("--include-system", action="store_true",
+                   help="also report built-in system: subjects and kube-* namespaces")
+    common(k)
+    k.set_defaults(func=cmd_k8s)
+
+    v = sub.add_parser("vulns", help="Prioritize CVEs with CISA KEV, FIRST EPSS and NVD")
+    v.add_argument("inputs", nargs="+", help="Trivy/Grype JSON, CycloneDX SBOM or CVE list")
+    v.add_argument("--kev", help="local KEV catalog JSON (default: download and cache)")
+    v.add_argument("--epss", help="local EPSS file (API JSON or CSV[.gz]); default: API")
+    v.add_argument("--epss-threshold", type=float, default=0.1)
+    v.add_argument("--nvd", action="store_true", help="look up missing CVSS scores in NVD")
+    v.add_argument("--offline", action="store_true", help="never use the network")
+    common(v)
+    v.set_defaults(func=cmd_vulns)
+
+    m = sub.add_parser("merge", help="Combine JSON reports from several sources")
+    m.add_argument("inputs", nargs="+")
+    m.add_argument("--output", "-o")
+    m.set_defaults(func=cmd_merge)
 
     e = sub.add_parser("explain", help="Explain one access decision")
     e.add_argument("--iam", required=True)

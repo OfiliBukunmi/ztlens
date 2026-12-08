@@ -1,62 +1,80 @@
 # ztlens
 
-**Offline Zero Trust analysis of AWS IAM, SCP and permissions-boundary policies, mapped to NIST SP 800-207.**
+**Zero Trust analysis across cloud IAM, Kubernetes RBAC and public vulnerability intelligence, mapped to NIST SP 800-207.**
 
-Most IAM linters read one policy at a time. Real access is decided by several layers at once:
-identity policies, group policies, permissions boundaries, and every Service Control Policy from the
-organization root down to the account. ztlens models those layers together, using the publicly
-documented AWS policy evaluation logic, and answers three questions practitioners keep asking:
+Zero Trust asks two questions about every resource: *who can reach it*, and *how exposed is it*.
+Teams usually answer them with separate tools that each look at one layer. ztlens answers both from
+the data you already have and from free public sources, and puts the results in one report:
 
-1. **Who can effectively do too much?** Administrators, privilege-escalation paths, service-wide
-   wildcards, and principals that can switch off security telemetry, *after* guardrails are applied.
-2. **Will this guardrail change break production?** `ztlens org-diff` shows every access path a
-   proposed SCP removes or adds, and highlights the ones a workload has declared it needs.
-3. **Why was this request denied?** `ztlens explain` names the exact layer that blocks an action.
+| Source | Input | What ztlens finds |
+|---|---|---|
+| **AWS IAM** | `aws iam get-account-authorization-details` export + SCP layers | Effective administrators, privilege-escalation paths, wildcard grants, open role trust policies, principals that can disable logging, and what a proposed SCP change would break. Identity policies, permissions boundaries and every SCP layer are evaluated together. |
+| **Kubernetes RBAC** | `kubectl get roles,clusterroles,rolebindings,clusterrolebindings -A -o json`, or RBAC manifests (JSON/YAML, e.g. from a Helm chart) | Cluster-admin and wildcard bindings, escalation verbs (escalate, bind, impersonate, token minting, CSR approval), Secret readers, exec/workload creation, nodes/proxy, anonymous or all-authenticated grants, and permissions on default service accounts. |
+| **Vulnerabilities** | Trivy JSON, Grype JSON, CycloneDX SBOM, or a list of CVE IDs | Risk-based priority using the **CISA Known Exploited Vulnerabilities** catalog, **FIRST EPSS** exploit-likelihood scores and **NIST NVD** CVSS/CWE data, so exploited and likely-exploited issues are fixed first. |
 
-ztlens runs entirely on JSON you export yourself. It needs no cloud credentials and makes no network calls.
+Configuration analysis runs offline on files you export; ztlens needs no cloud or cluster credentials.
+The vulnerability module downloads only public feeds (or uses local copies with `--offline`).
 
 ## Install
 
 ```bash
-pip install ztlens          # once published; until then:
-pip install git+https://github.com/OfiliBukunmi/ztlens
+pip install "git+https://github.com/OfiliBukunmi/ztlens#egg=ztlens[yaml]"
 ```
 
 ## Quick start
 
 ```bash
-aws iam get-account-authorization-details --output json > iam.json
-ztlens scan --iam iam.json --org org.json --format markdown
-ztlens explain --iam iam.json --org org.json --principal app-role --action s3:PutObject
+# AWS
+ztlens aws --iam iam.json --org org.json --format markdown
 ztlens org-diff --iam iam.json --before org.json --after org-proposed.json --requirements req.json
+ztlens explain --iam iam.json --org org.json --principal app-role --action s3:PutObject
+
+# Kubernetes
+kubectl get roles,clusterroles,rolebindings,clusterrolebindings -A -o json > rbac.json
+ztlens k8s rbac.json --format markdown
+helm template my-release some/chart | ztlens k8s /dev/stdin     # check a chart before installing
+
+# Vulnerabilities
+trivy image -f json -o trivy.json myimage:tag
+ztlens vulns trivy.json --nvd --format markdown
+
+# One combined report for the dashboard
+ztlens merge aws.json k8s.json vulns.json -o report.json
 ```
 
-Try it on the synthetic fixtures in `tests/fixtures/`. See [docs/input-formats.md](docs/input-formats.md)
-for the `org.json` and requirements formats.
+Every command can write `json`, `markdown` or `sarif` (GitHub code scanning) and exits non-zero
+when findings reach `--fail-on` (default `high`), so it can gate CI.
 
 ## Checks
 
-| Rule | Finding | NIST SP 800-207 tenets | NIST SP 800-53 |
-|---|---|---|---|
-| ZTL001 | Effective full administrator access | 3, 6 | AC-6, AC-6(5) |
-| ZTL002 | Potential privilege escalation path (23 public techniques) | 3, 6 | AC-6, AC-6(10), AC-3 |
-| ZTL003 | Service-wide wildcard on all resources | 3, 4 | AC-6 |
-| ZTL004 | Allow with NotAction or NotResource | 4 | AC-6, AC-3 |
-| ZTL005 | Role trust policy open to anyone or to other accounts without conditions | 6 | AC-3, IA-2, AC-17 |
-| ZTL006 | Long-lived IAM user with standing permissions | 3, 6 | IA-2, IA-5, AC-2 |
-| ZTL007 | Declared workload access blocked by a guardrail | 4, 6 | CM-3, CM-4, AC-3 |
-| ZTL008 | Security telemetry (CloudTrail, GuardDuty, Config, Security Hub) can be disabled | 5, 7 | AU-9, AU-6, SI-4 |
+| Rule | Source | Finding | NIST 800-207 tenets | NIST 800-53 |
+|---|---|---|---|---|
+| ZTL001 | AWS | Effective full administrator | 3, 6 | AC-6, AC-6(5) |
+| ZTL002 | AWS | Privilege-escalation path (23 public techniques) | 3, 6 | AC-6, AC-6(10), AC-3 |
+| ZTL003 | AWS | Service-wide wildcard on all resources | 3, 4 | AC-6 |
+| ZTL004 | AWS | Allow with NotAction/NotResource | 4 | AC-6, AC-3 |
+| ZTL005 | AWS | Role trust policy open to anyone, or cross-account without conditions | 6 | AC-3, IA-2, AC-17 |
+| ZTL006 | AWS | Long-lived IAM user with standing permissions | 3, 6 | IA-2, IA-5, AC-2 |
+| ZTL007 | AWS | Declared workload access blocked by a guardrail | 4, 6 | CM-3, CM-4, AC-3 |
+| ZTL008 | AWS | Security telemetry can be disabled | 5, 7 | AU-9, AU-6, SI-4 |
+| K8S001 | Kubernetes | Cluster-wide wildcard or cluster-admin | 3, 6 | AC-6, AC-6(5) |
+| K8S002 | Kubernetes | RBAC escalation verb | 3, 6 | AC-6, AC-6(10) |
+| K8S003 | Kubernetes | Can read Secrets | 1, 3 | AC-6, SC-28 |
+| K8S004 | Kubernetes | Can exec into or create workloads | 3, 6 | AC-6, CM-7 |
+| K8S005 | Kubernetes | Anonymous or all-authenticated access | 6 | AC-3, IA-2, AC-14 |
+| K8S006 | Kubernetes | Default service account has permissions | 3 | AC-6, IA-9 |
+| K8S007 | Kubernetes | nodes/proxy (kubelet) access | 6 | AC-6, AC-3 |
+| VUL001 | Vulnerabilities | Known exploited (CISA KEV) | 5, 7 | RA-5, SI-2, RA-3 |
+| VUL002 | Vulnerabilities | High exploitation likelihood (EPSS ≥ threshold) | 5, 7 | RA-5, SI-2 |
+| VUL003 | Vulnerabilities | Critical CVSS, no observed exploitation | 5 | RA-5, SI-2 |
 
-Outputs: JSON, Markdown, and SARIF 2.1.0 for GitHub code scanning.
-
-## In CI
+## GitHub Action
 
 ```yaml
-- uses: OfiliBukunmi/ztlens@v0.1.0
+- uses: OfiliBukunmi/ztlens@v0.2.0
   with:
-    iam: exports/iam.json
-    org: exports/org.json
-    fail-on: high
+    command: k8s
+    args: deploy/rbac.yaml
 - uses: github/codeql-action/upload-sarif@v3
   with:
     sarif_file: ztlens.sarif
@@ -64,31 +82,30 @@ Outputs: JSON, Markdown, and SARIF 2.1.0 for GitHub code scanning.
 
 ## Dashboard
 
-`docs/dashboard/` is a static page (published with GitHub Pages) that visualizes a ztlens JSON
-report in the browser. Reports are read locally and never uploaded.
+`docs/dashboard/` is a static page (published with GitHub Pages) that shows any ztlens JSON report,
+filterable by source, severity and text. Reports are read in the browser and never uploaded.
 
-## How the evaluation works
+## Documentation
 
-See [docs/evaluation-model.md](docs/evaluation-model.md). In short: explicit Deny anywhere wins;
-every SCP/RCP layer, the permissions boundary and session policies must each allow; then an identity
-policy must allow. Statements with Conditions produce a `conditional` result rather than a guess.
+- [Input formats](docs/input-formats.md)
+- [AWS evaluation model](docs/evaluation-model.md)
+- [Data sources and how they are used](docs/data-sources.md)
+- [Roadmap](docs/roadmap.md)
 
-## Limitations (v0.1)
+## Limitations
 
-- AWS only. Resource-based policy grants and condition-key resolution are not modelled yet.
-- Wildcard actions are probed against a fixed set of sensitive actions rather than a full action catalog.
-- Results are an analysis aid, not a guarantee; confirm critical findings with the IAM policy simulator.
+- AWS: resource-based policy grants and condition-key values are not evaluated yet (conditions make a result `conditional`).
+- Kubernetes: RBAC only; admission policies and NetworkPolicies are on the roadmap.
+- Vulnerabilities: only CVE identifiers are enriched; EPSS and KEV change daily, so re-run regularly.
+- ztlens is an analysis aid. Confirm critical findings with the platform's own tools.
 
 ## Background
 
-ztlens implements ideas from the author's published research on Zero Trust architecture and
-policy verification for cloud environments. It is an independent personal project and is not
-affiliated with or endorsed by any employer or cloud provider.
+ztlens implements ideas from the author's published research on Zero Trust architecture, compliance
+automation and cloud incident response. It is an independent personal project, built only from public
+documentation and public data, and is not affiliated with or endorsed by any employer, cloud provider,
+CISA, FIRST or NIST.
 
 ## Citing
 
-See [CITATION.cff](CITATION.cff).
-
-## License
-
-Apache-2.0
+See [CITATION.cff](CITATION.cff). License: Apache-2.0.

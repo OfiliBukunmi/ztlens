@@ -42,3 +42,16 @@ changes that would remove one.
   {"principal": "app-role", "actions": ["dynamodb:PutItem"], "resources": ["arn:aws:dynamodb:us-east-1:111122223333:table/orders"]}
 ]}
 ```
+
+## Kubernetes (`ztlens k8s FILE...`)
+
+Any mix of: a `kubectl ... -o json` List, single objects, or multi-document YAML manifests
+(YAML needs `pip install ztlens[yaml]`). Non-RBAC documents are ignored, so the full output of
+`helm template` can be passed directly. Built-in `system:` subjects and `kube-*` namespaces are
+skipped unless `--include-system` is set; anonymous and all-authenticated groups are always checked.
+
+## Vulnerabilities (`ztlens vulns FILE...`)
+
+Accepted: Trivy JSON (`trivy ... -f json`), Grype JSON (`grype ... -o json`), CycloneDX JSON with a
+`vulnerabilities` array, or any text containing CVE identifiers. Only CVE IDs are enriched.
+Use `--kev` and `--epss` with local copies for reproducible or air-gapped runs.

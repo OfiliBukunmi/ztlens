@@ -47,6 +47,8 @@ class Rule:
     nist_800_53: tuple[str, ...]
     remediation: str
     description: str
+    source: str = "aws"
+    references: tuple[str, ...] = ()
 
 
 @dataclass
@@ -60,6 +62,7 @@ class Finding:
     def to_dict(self) -> dict:
         return {
             "rule_id": self.rule.id,
+            "source": self.rule.source,
             "title": self.rule.title,
             "severity": self.severity.value,
             "principal": self.principal,
@@ -68,10 +71,19 @@ class Finding:
             "nist_800_207_tenets": list(self.rule.tenets),
             "nist_800_53": list(self.rule.nist_800_53),
             "remediation": self.rule.remediation,
+            "references": list(self.rule.references),
         }
 
 
-RULES: dict[str, Rule] = {r.id: r for r in [
+RULES: dict[str, Rule] = {}
+
+
+def register(*rules: Rule) -> None:
+    for r in rules:
+        RULES[r.id] = r
+
+
+register(*[
     Rule("ZTL001", "Effective full administrator access", Severity.HIGH, (3, 6),
          ("AC-6", "AC-6(5)"),
          "Replace Action '*' / Resource '*' grants with task-scoped policies; reserve "
@@ -111,7 +123,7 @@ RULES: dict[str, Rule] = {r.id: r for r in [
          ("AU-9", "AU-6", "SI-4"),
          "Deny these actions in an SCP for all principals except a dedicated security role.",
          "Principal can stop or delete logging and detection services."),
-]}
+])
 
 # Publicly documented escalation paths (Rhino Security Labs, "AWS IAM Privilege
 # Escalation - Methods and Mitigation", and subsequent community research).

@@ -16,23 +16,30 @@ _SECURITY_SCORE = {Severity.CRITICAL: "9.5", Severity.HIGH: "8.0", Severity.MEDI
                    Severity.LOW: "3.0", Severity.INFO: "0.0"}
 
 
-def summary(findings: list[Finding]) -> dict:
-    by_sev = Counter(f.severity.value for f in findings)
+def summary_dicts(findings: list[dict]) -> dict:
+    by_sev = Counter(f["severity"] for f in findings)
     by_tenet: Counter = Counter()
     for f in findings:
-        for t in f.rule.tenets:
+        for t in f["nist_800_207_tenets"]:
             by_tenet[t] += 1
     return {
         "total": len(findings),
         "by_severity": {s.value: by_sev.get(s.value, 0) for s in Severity},
-        "by_rule": dict(Counter(f.rule.id for f in findings)),
+        "by_source": dict(Counter(f.get("source", "aws") for f in findings)),
+        "by_rule": dict(Counter(f["rule_id"] for f in findings)),
         "by_nist_800_207_tenet": {str(k): by_tenet[k] for k in sorted(by_tenet)},
     }
 
 
-def to_json(findings: list[Finding], warnings: list[str], principals: int) -> str:
+def summary(findings: list[Finding]) -> dict:
+    return summary_dicts([f.to_dict() for f in findings])
+
+
+def to_json(findings: list[Finding], warnings: list[str], principals: int,
+            sources: list[str] | None = None) -> str:
     return json.dumps({
         "tool": "ztlens", "version": __version__,
+        "sources": sources or ["aws"],
         "principals_analyzed": principals,
         "summary": summary(findings),
         "findings": [f.to_dict() for f in findings],
@@ -41,6 +48,7 @@ def to_json(findings: list[Finding], warnings: list[str], principals: int) -> st
 
 
 def to_sarif(findings: list[Finding], source_file: str = "iam-authorization-details.json") -> str:
+    from . import k8s, vuln  # noqa: F401  (register every rule in the SARIF driver)
     rules = [{
         "id": r.id,
         "name": r.title.replace(" ", ""),
@@ -48,7 +56,7 @@ def to_sarif(findings: list[Finding], source_file: str = "iam-authorization-deta
         "fullDescription": {"text": r.description},
         "help": {"text": r.remediation},
         "properties": {
-            "tags": ["security", "iam", "zero-trust"]
+            "tags": ["security", r.source, "zero-trust"]
             + [f"NIST-800-207-T{t}" for t in r.tenets] + [f"NIST-800-53-{c}" for c in r.nist_800_53],
             "security-severity": _SECURITY_SCORE[r.severity],
         },
@@ -60,7 +68,7 @@ def to_sarif(findings: list[Finding], source_file: str = "iam-authorization-deta
         "locations": [{
             "physicalLocation": {"artifactLocation": {"uri": source_file},
                                  "region": {"startLine": 1}},
-            "logicalLocations": [{"fullyQualifiedName": f.principal, "kind": "principal"}],
+            "logicalLocations": [{"fullyQualifiedName": f.principal, "kind": "principal" if f.rule.source != "vulnerability" else "component"}],
         }],
         "partialFingerprints": {"ztlens/v1": f"{f.rule.id}:{f.principal}:{f.message}"},
         "properties": {"security-severity": _SECURITY_SCORE[f.severity]},
@@ -79,10 +87,12 @@ def to_sarif(findings: list[Finding], source_file: str = "iam-authorization-deta
     }, indent=2)
 
 
-def to_markdown(findings: list[Finding], warnings: list[str], principals: int) -> str:
+def to_markdown(findings: list[Finding], warnings: list[str], principals: int,
+                sources: list[str] | None = None) -> str:
     s = summary(findings)
-    lines = ["# ztlens Zero Trust IAM report", "",
-             f"Principals analyzed: **{principals}**. Findings: **{s['total']}**.", "",
+    lines = ["# ztlens Zero Trust report", "",
+             f"Sources: {', '.join(sources or ['aws'])}. Subjects analyzed: **{principals}**. "
+             f"Findings: **{s['total']}**.", "",
              "| Severity | Count |", "|---|---|"]
     lines += [f"| {k} | {v} |" for k, v in s["by_severity"].items() if v]
     lines += ["", "## Findings by NIST SP 800-207 tenet", ""]

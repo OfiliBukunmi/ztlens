@@ -1,10 +1,7 @@
 # Roadmap
 
-- **v0.1 (now):** layered evaluation, eight Zero Trust checks, org-diff, explain, SARIF, GitHub Action, dashboard.
-- **v0.2:** resource-based policies (S3, KMS, SQS, Lambda) and cross-account reachability; full action
-  catalog from the public AWS Service Authorization Reference for exact wildcard expansion.
-- **v0.3:** condition-key evaluation for common keys (aws:PrincipalOrgID, aws:SourceIp, aws:RequestedRegion,
-  aws:MultiFactorAuthPresent); CISA Zero Trust Maturity Model identity-pillar scoring.
-- **v0.4:** policy drift over time from successive exports; OSCAL assessment-results output.
-- **Research:** a published evaluation of detection accuracy against a labelled corpus of synthetic
-  misconfigurations.
+- **v0.2 (now):** AWS IAM + SCP evaluation, Kubernetes RBAC, KEV/EPSS/NVD vulnerability prioritization, combined report and dashboard, SARIF, GitHub Action.
+- **v0.3:** Kubernetes NetworkPolicy and Pod Security checks; reachability to link exposed workloads with their vulnerabilities.
+- **v0.4:** Azure RBAC and Google Cloud IAM exports; AWS resource-based policies and common condition keys.
+- **v0.5:** OSCAL assessment-results output for compliance evidence; drift tracking across successive exports.
+- **Research:** an empirical study of RBAC over-privilege in public Helm charts using `ztlens k8s`.
