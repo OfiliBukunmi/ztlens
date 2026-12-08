@@ -19,6 +19,10 @@ jobs:
         with:
           python-version: "3.12"
       - run: pip install -e .[yaml]
+      - name: Install Helm
+        run: |
+          curl -fsSLo helm.tgz https://get.helm.sh/helm-v3.16.4-linux-amd64.tar.gz
+          tar xzf helm.tgz && sudo mv linux-amd64/helm /usr/local/bin/helm && helm version
       - run: scripts/build_demo.sh
       - name: Commit refreshed demo data
         env:
@@ -27,7 +31,7 @@ jobs:
           git config user.name "ztlens-demo-data"
           git config user.email "actions@users.noreply.github.com"
           git add docs/dashboard/demo-report.json
-          git commit -m "demo: refresh from public projects and live KEV/EPSS/OSV" || exit 0
+          git commit -m "sample scan: refresh from public projects and live KEV/EPSS/OSV" || exit 0
           git pull --rebase origin main
           git push
           gh workflow run pages.yml --ref main
