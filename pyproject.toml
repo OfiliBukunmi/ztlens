@@ -1,0 +1,36 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "ztlens"
+version = "0.1.0"
+description = "Offline Zero Trust analysis of AWS IAM, SCP and permissions-boundary policies, mapped to NIST SP 800-207."
+readme = "README.md"
+requires-python = ">=3.10"
+license = "Apache-2.0"
+authors = [{ name = "Bukunmi Ofili" }]
+keywords = ["zero-trust", "iam", "aws", "cloud-security", "scp", "nist-800-207", "least-privilege", "sarif"]
+classifiers = [
+  "Programming Language :: Python :: 3",
+  "Topic :: Security",
+  "Intended Audience :: System Administrators",
+  "Intended Audience :: Information Technology",
+]
+dependencies = []
+
+[project.optional-dependencies]
+dev = ["pytest>=8"]
+
+[project.scripts]
+ztlens = "ztlens.cli:main"
+
+[project.urls]
+Homepage = "https://github.com/OWNER/ztlens"
+Issues = "https://github.com/OWNER/ztlens/issues"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+pythonpath = ["src"]

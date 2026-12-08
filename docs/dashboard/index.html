@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ztlens dashboard</title>
+<style>
+.viz-root{color-scheme:light;--page:#f9f9f9;--surface-1:#fff;--text-primary:#191919;--text-secondary:#666;--grid:#e7e7e7;--seq:#257de0;
+ --critical:#dc3c3d;--serious:#f18a59;--warning:#fbb315;--low:#84b9f3;--info:#cfcfcf}
+@media (prefers-color-scheme:dark){:root:where(:not([data-theme="light"])) .viz-root{color-scheme:dark;--page:#0b0b0b;--surface-1:#191919;--text-primary:#efefef;--text-secondary:#9c9c9c;--grid:#303030;--seq:#338ced;--low:#1b64be;--info:#555}}
+:root[data-theme="dark"] .viz-root{color-scheme:dark;--page:#0b0b0b;--surface-1:#191919;--text-primary:#efefef;--text-secondary:#9c9c9c;--grid:#303030;--seq:#338ced;--low:#1b64be;--info:#555}
+*{box-sizing:border-box}
+body{margin:0}
+.viz-root{background:var(--page);color:var(--text-primary);font:14px/1.45 system-ui,-apple-system,Segoe UI,sans-serif;min-height:100vh;padding:24px}
+main{max-width:1100px;margin:0 auto}
+h1{font-size:22px;margin:0 0 4px}
+.sub{color:var(--text-secondary);margin:0 0 20px}
+.bar-row{display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin-bottom:20px}
+button,label.file,select,input{font:inherit;padding:6px 12px;border-radius:6px;border:1px solid var(--grid);background:var(--surface-1);color:var(--text-primary);cursor:pointer}
+input[type=search]{cursor:text;min-width:220px}
+.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px;margin-bottom:16px}
+.tile,.card{background:var(--surface-1);border:1px solid var(--grid);border-radius:10px;padding:16px}
+.tile .v{font-size:30px;font-weight:600}
+.tile .k{color:var(--text-secondary)}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:12px;margin-bottom:16px}
+.card h2{font-size:15px;margin:0 0 12px}
+.hbar{display:grid;grid-template-columns:190px 1fr 36px;align-items:center;gap:8px;margin:6px 0}
+.hbar .lbl{color:var(--text-secondary);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.track{height:14px}
+.fill{height:14px;border-radius:0 4px 4px 0;min-width:2px}
+.hbar .n{text-align:right;font-variant-numeric:tabular-nums}
+table{width:100%;border-collapse:collapse}
+th,td{text-align:left;padding:8px;border-bottom:1px solid var(--grid);vertical-align:top}
+th{color:var(--text-secondary);font-weight:500}
+.sev{display:inline-flex;align-items:center;gap:6px;white-space:nowrap}
+.dot{width:10px;height:10px;border-radius:50%}
+code{font-size:12px;word-break:break-all}
+details summary{cursor:pointer;color:var(--text-secondary)}
+.note{color:var(--text-secondary);font-size:12px;margin-top:16px}
+</style>
+</head>
+<body class="viz-root">
+<main>
+  <h1>ztlens Zero Trust IAM dashboard</h1>
+  <p class="sub">Open a report from <code>ztlens scan --format json</code>. The file is read in your browser and never uploaded.</p>
+  <div class="bar-row">
+    <label class="file">Open report… <input id="file" type="file" accept=".json,application/json" hidden></label>
+    <button id="demo">Load demo report</button>
+    <select id="sevFilter" aria-label="Filter by severity"><option value="">All severities</option></select>
+    <input id="q" type="search" placeholder="Filter principal, rule or text" aria-label="Filter findings">
+  </div>
+  <div class="tiles" id="tiles"></div>
+  <div class="cards">
+    <div class="card"><h2>Findings by severity</h2><div id="bySev"></div></div>
+    <div class="card"><h2>Findings by NIST SP 800-207 tenet</h2><div id="byTenet"></div></div>
+  </div>
+  <div class="card"><h2 id="tblTitle">Findings</h2>
+    <table><thead><tr><th>Severity</th><th>Rule</th><th>Principal</th><th>Finding</th></tr></thead><tbody id="rows"></tbody></table>
+  </div>
+  <p class="note" id="warn"></p>
+</main>
+<script>
+const SEV=["critical","high","medium","low","info"];
+const SEVVAR={critical:"--critical",high:"--serious",medium:"--warning",low:"--low",info:"--info"};
+const TENETS={1:"All resources",2:"Secure communication",3:"Per-session access",4:"Dynamic policy",5:"Posture monitoring",6:"Strict authn/authz",7:"Collect and improve"};
+let report=null;
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+SEV.forEach(s=>$("sevFilter").insertAdjacentHTML("beforeend",`<option value="${s}">${s}</option>`));
+function bars(el,entries,colorFor){
+  const max=Math.max(1,...entries.map(e=>e[1]));
+  el.innerHTML=entries.map(([k,v,label])=>`<div class="hbar" title="${esc(label||k)}: ${v}">
+    <span class="lbl">${esc(label||k)}</span>
+    <div class="track"><div class="fill" style="width:${v/max*100}%;background:var(${colorFor(k)})"></div></div>
+    <span class="n">${v}</span></div>`).join("");
+}
+function render(){
+  if(!report)return;
+  const s=report.summary, f=report.findings;
+  const principals=new Set(f.map(x=>x.principal)).size;
+  $("tiles").innerHTML=[
+    [report.principals_analyzed,"principals analyzed"],
+    [s.total,"findings"],
+    [(s.by_severity.critical||0)+(s.by_severity.high||0),"critical + high"],
+    [principals,"principals with findings"]].map(([v,k])=>`<div class="tile"><div class="v">${v}</div><div class="k">${k}</div></div>`).join("");
+  bars($("bySev"),SEV.map(k=>[k,s.by_severity[k]||0]),k=>SEVVAR[k]);
+  bars($("byTenet"),Object.keys(TENETS).map(t=>[t,s.by_nist_800_207_tenet[t]||0,`T${t} ${TENETS[t]}`]),()=>"--seq");
+  const sv=$("sevFilter").value,q=$("q").value.toLowerCase();
+  const rows=f.filter(x=>(!sv||x.severity===sv)&&(!q||JSON.stringify(x).toLowerCase().includes(q)));
+  $("tblTitle").textContent=`Findings (${rows.length} of ${f.length})`;
+  $("rows").innerHTML=rows.map(x=>`<tr>
+    <td><span class="sev"><span class="dot" style="background:var(${SEVVAR[x.severity]})"></span>${x.severity}</span></td>
+    <td>${esc(x.rule_id)}<br><small>${esc(x.title)}</small></td>
+    <td><code>${esc(x.principal)}</code></td>
+    <td>${esc(x.message)}<details><summary>Evidence and fix</summary><ul>${x.evidence.map(e=>`<li>${esc(e)}</li>`).join("")}</ul>
+      <p>${esc(x.remediation)}</p><small>NIST 800-207 tenets ${x.nist_800_207_tenets.join(", ")} · 800-53 ${x.nist_800_53.join(", ")}</small></details></td></tr>`).join("");
+  $("warn").textContent=report.warnings.length?`Warnings: ${report.warnings.join(" · ")}`:"";
+}
+function load(obj){if(!obj||!obj.findings||!obj.summary){$("warn").textContent="Not a ztlens JSON report";return}report=obj;render()}
+$("file").addEventListener("change",e=>{const r=new FileReader();r.onload=()=>{try{load(JSON.parse(r.result))}catch(err){$("warn").textContent="Could not parse file: "+err.message}};r.readAsText(e.target.files[0])});
+$("demo").addEventListener("click",()=>fetch("demo-report.json").then(r=>r.json()).then(load));
+$("sevFilter").addEventListener("change",render);$("q").addEventListener("input",render);
+fetch("demo-report.json").then(r=>r.json()).then(load).catch(()=>{});
+</script>
+</body>
+</html>

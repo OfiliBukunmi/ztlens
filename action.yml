@@ -1,0 +1,42 @@
+name: "ztlens Zero Trust IAM check"
+description: "Analyze IAM, SCP and permissions-boundary exports for Zero Trust gaps and upload SARIF to code scanning."
+branding:
+  icon: shield
+  color: blue
+inputs:
+  iam:
+    description: "Path to aws iam get-account-authorization-details JSON"
+    required: true
+  org:
+    description: "Path to SCP/RCP layers file (ztlens format)"
+    required: false
+    default: ""
+  requirements:
+    description: "Path to workload requirements file"
+    required: false
+    default: ""
+  fail-on:
+    description: "Minimum severity that fails the job (critical|high|medium|low|info|none)"
+    required: false
+    default: "high"
+  sarif:
+    description: "Where to write the SARIF report"
+    required: false
+    default: "ztlens.sarif"
+runs:
+  using: composite
+  steps:
+    - shell: bash
+      run: pip install "${{ github.action_path }}"
+    - shell: bash
+      env:
+        ZT_IAM: ${{ inputs.iam }}
+        ZT_ORG: ${{ inputs.org }}
+        ZT_REQ: ${{ inputs.requirements }}
+        ZT_FAIL: ${{ inputs.fail-on }}
+        ZT_OUT: ${{ inputs.sarif }}
+      run: |
+        args=(scan --iam "$ZT_IAM" --format sarif -o "$ZT_OUT" --fail-on "$ZT_FAIL")
+        [ -n "$ZT_ORG" ] && args+=(--org "$ZT_ORG")
+        [ -n "$ZT_REQ" ] && args+=(--requirements "$ZT_REQ")
+        ztlens "${args[@]}"
