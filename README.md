@@ -18,7 +18,7 @@ The vulnerability module downloads only public feeds (or uses local copies with 
 ## Install
 
 ```bash
-pip install "git+https://github.com/OfiliBukunmi/ztlens#egg=ztlens[yaml]"
+pip install "ztlens[yaml]"
 ```
 
 ## Quick start
