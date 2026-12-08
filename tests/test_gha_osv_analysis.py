@@ -98,9 +98,9 @@ def test_osv_groups_aliases_and_keeps_highest_severity():
 
 
 def test_multi_source_score_is_average_of_sources():
-    r = {"principals_analyzed": 102, "subjects_by_source": {"kubernetes": 2, "dependencies": 100},
+    r = {"principals_analyzed": 12, "subjects_by_source": {"kubernetes": 2, "dependencies": 10},
          "findings": [dict(_f("critical", who="sa"), source="kubernetes"),
-                      dict(_f("low", who="pkg"), source="dependencies")]}
+                      dict(_f("high", who="pkg"), source="dependencies")]}
     p = posture(r)
-    assert p["score_by_source"] == {"kubernetes": 50.0, "dependencies": 99.9}
-    assert p["score"] == 75.0
+    assert p["score_by_source"] == {"kubernetes": 50.0, "dependencies": 95.0}
+    assert p["score"] == 72.5
