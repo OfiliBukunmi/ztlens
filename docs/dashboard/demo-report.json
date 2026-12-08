@@ -9,6 +9,13 @@
     "vulnerability"
   ],
   "principals_analyzed": 23,
+  "subjects_by_source": {
+    "kubernetes": 6,
+    "github-actions": 2,
+    "dependencies": 3,
+    "vulnerability": 5,
+    "aws": 7
+  },
   "summary": {
     "total": 42,
     "by_severity": {

@@ -40,6 +40,9 @@ th{color:var(--text-secondary);font-weight:500}
 .dot{width:10px;height:10px;border-radius:50%}
 code{font-size:12px;word-break:break-all}
 details summary{cursor:pointer;color:var(--text-secondary)}
+.banner{margin:0 0 12px;padding:10px 14px;border-radius:8px;background:var(--surface-1);border:1px solid var(--grid)}
+.banner:empty{display:none}
+.banner button{margin-left:8px;padding:2px 10px}
 .note{color:var(--text-secondary);font-size:12px;margin-top:16px}
 </style>
 </head>
@@ -54,6 +57,8 @@ details summary{cursor:pointer;color:var(--text-secondary)}
     <select id="sevFilter" aria-label="Filter by severity"><option value="">All severities</option></select>
     <input id="q" type="search" placeholder="Filter principal, rule or text" aria-label="Filter findings">
   </div>
+  <p class="banner" id="demoNote" hidden><b>You are viewing demo data</b> from deliberately insecure sample Kubernetes RBAC, GitHub workflows and AWS IAM, sample dependency advisories in OSV format, a real CISA KEV extract and illustrative EPSS scores. Click <b>Open report…</b> and choose a JSON file produced by <code>ztlens k8s | gha | deps | vulns | merge</code>: every number and chart on this page is recalculated from your file, in your browser.</p>
+  <p class="banner" id="filterNote"></p>
   <div class="tiles" id="tiles"></div>
   <div class="cards">
     <div class="card"><h2>Findings by severity</h2><div id="bySev"></div></div>
@@ -87,29 +92,42 @@ function bars(el,entries,colorFor){
     <div class="track"><div class="fill" style="width:${v/max*100}%;background:var(${colorFor(k)})"></div></div>
     <span class="n">${v}</span></div>`).join("");
 }
+const W8={critical:10,high:5,medium:2,low:0.5,info:0};
 function render(){
   if(!report)return;
-  const s=report.summary, f=report.findings.map(x=>({source:"aws",...x}));
-  $("sub").innerHTML="Sources in this report: <b>"+esc(srcOrder(report.sources||["aws"]).map(k=>SRC[k]||k).join(", "))+"</b>. Files are read in your browser and never uploaded."+(isDemo?" <b>Demo data:</b> deliberately insecure sample Kubernetes RBAC, GitHub workflows and AWS IAM, sample dependency advisories in OSV format, a real CISA KEV extract and illustrative EPSS scores.":"");
-  const srcs=srcOrder([...new Set(f.map(x=>x.source))]);
+  const all=report.findings.map(x=>({source:"aws",...x}));
+  $("sub").innerHTML="Sources in this report: <b>"+esc(srcOrder(report.sources||["aws"]).map(k=>SRC[k]||k).join(", "))+"</b>. Files are read in your browser and never uploaded.";
+  $("demoNote").hidden=!isDemo;
+  const srcs=srcOrder([...new Set(all.map(x=>x.source))]);
   const cur=$("srcFilter").value;
   $("srcFilter").innerHTML='<option value="">All sources</option>'+srcs.map(k=>`<option value="${k}"${k===cur?" selected":""}>${esc(SRC[k]||k)}</option>`).join("");
-  const principals=new Set(f.map(x=>x.principal)).size;
+  const sv=$("sevFilter").value,sr=$("srcFilter").value,q=$("q").value.toLowerCase();
+  const filtered=!!(sv||sr||q);
+  const f=all.filter(x=>(!sv||x.severity===sv)&&(!sr||x.source===sr)&&(!q||JSON.stringify(x).toLowerCase().includes(q)));
+  $("filterNote").innerHTML=filtered?`Filtered view: every number and chart below reflects <b>${f.length} of ${all.length}</b> findings. <button id="reset">Clear filters</button>`:"";
+  if(filtered)$("reset").onclick=()=>{$("sevFilter").value="";$("srcFilter").value="";$("q").value="";render()};
+  // counts from the filtered findings
+  const cnt=(key)=>{const o={};f.forEach(x=>{(Array.isArray(key(x))?key(x):[key(x)]).forEach(k=>o[k]=(o[k]||0)+1)});return o};
+  const bySev=cnt(x=>x.severity), bySrc=cnt(x=>x.source), byTen=cnt(x=>x.nist_800_207_tenets.map(String));
+  const CSFN={GV:"Govern",ID:"Identify",PR:"Protect",DE:"Detect",RS:"Respond",RC:"Recover"};
+  const byCsf=cnt(x=>[...new Set((x.nist_csf_2||[]).map(c=>CSFN[c.slice(0,2)]))]);
+  const sbs=report.subjects_by_source||{};
+  const subjects=sr?(sbs[sr]||new Set(all.filter(x=>x.source===sr).map(x=>x.principal)).size):report.principals_analyzed;
+  const points=f.reduce((a,x)=>a+W8[x.severity],0);
+  const score=Math.round(1000*Math.max(0,1-points/(10*Math.max(subjects,1))))/10;
   $("tiles").innerHTML=[
-    [report.posture?Number(report.posture.score)+"<small>/100</small>":"–","posture score"],
-    [report.principals_analyzed,"subjects analyzed"],
-    [s.total,"findings"],
-    [(s.by_severity.critical||0)+(s.by_severity.high||0),"critical + high"],
-    [principals,"subjects with findings"]].map(([v,k])=>`<div class="tile"><div class="v">${v}</div><div class="k">${k}</div></div>`).join("");
-  bars($("bySev"),SEV.map(k=>[k,s.by_severity[k]||0]),k=>SEVVAR[k]);
-  const bySrc={};f.forEach(x=>bySrc[x.source]=(bySrc[x.source]||0)+1);
-  bars($("bySrc"),srcs.map(k=>[k,bySrc[k],SRC[k]||k]),()=>"--seq");
-  const csf=s.by_nist_csf_function||{};
-  bars($("byCsf"),["Govern","Identify","Protect","Detect","Respond","Recover"].map(k=>[k,csf[k]||0]),()=>"--seq");
-  bars($("byTenet"),Object.keys(TENETS).map(t=>[t,s.by_nist_800_207_tenet[t]||0,`T${t} ${TENETS[t]}`]),()=>"--seq");
-  const P=report.posture;
-  if(P){bars($("hot"),P.riskiest_subjects.map(h=>[h.subject,h.risk_points,h.subject]),()=>"--seq")}
-  else{$("hot").textContent="Re-run ztlens 0.3+ to include posture data."}
+    [score+"<small>/100</small>",filtered?"posture score (filtered)":"posture score"],
+    [subjects,sr?"subjects in source":"subjects analyzed"],
+    [f.length,"findings"],
+    [(bySev.critical||0)+(bySev.high||0),"critical + high"],
+    [new Set(f.map(x=>x.principal)).size,"subjects with findings"]].map(([v,k])=>`<div class="tile"><div class="v">${v}</div><div class="k">${k}</div></div>`).join("");
+  bars($("bySev"),SEV.map(k=>[k,bySev[k]||0]),k=>SEVVAR[k]);
+  bars($("bySrc"),srcs.map(k=>[k,bySrc[k]||0,SRC[k]||k]),()=>"--seq");
+  bars($("byCsf"),Object.values(CSFN).map(k=>[k,byCsf[k]||0]),()=>"--seq");
+  bars($("byTenet"),Object.keys(TENETS).map(t=>[t,byTen[t]||0,`T${t} ${TENETS[t]}`]),()=>"--seq");
+  const hot={};f.forEach(x=>hot[x.principal]=(hot[x.principal]||0)+W8[x.severity]);
+  const top=Object.entries(hot).sort((a,b)=>b[1]-a[1]).slice(0,10);
+  if(top.length)bars($("hot"),top.map(([k,v])=>[k,v,k]),()=>"--seq");else $("hot").textContent="No findings in this view.";
   const T=report.trend;
   if(T&&T.length>1){
     $("trendCard").hidden=false;
@@ -122,9 +140,8 @@ function render(){
       ${T.map((t,i)=>`<circle cx="${x(i)}" cy="${y(t.score)}" r="5" fill="var(--seq)" stroke="var(--surface-1)" stroke-width="2"><title>${esc(t.label)}: ${t.score}</title></circle>`).join("")}
       <text x="${x(n-1)-10}" y="${y(T[n-1].score)-10}">${T[n-1].score}</text></svg>`;
   } else {$("trendCard").hidden=true}
-  const sv=$("sevFilter").value,sr=$("srcFilter").value,q=$("q").value.toLowerCase();
-  const rows=f.filter(x=>(!sv||x.severity===sv)&&(!sr||x.source===sr)&&(!q||JSON.stringify(x).toLowerCase().includes(q)));
-  $("tblTitle").textContent=`Findings (${rows.length} of ${f.length})`;
+  const rows=f;
+  $("tblTitle").textContent=`Findings (${rows.length} of ${all.length})`;
   $("rows").innerHTML=rows.map(x=>`<tr>
     <td><span class="sev"><span class="dot" style="background:var(${SEVVAR[x.severity]})"></span>${x.severity}</span></td>
     <td>${esc(SRC[x.source]||x.source)}</td>
@@ -135,7 +152,10 @@ function render(){
   $("warn").textContent=report.warnings.length?`Warnings: ${report.warnings.join(" · ")}`:"";
 }
 let isDemo=false;
-function load(obj,demo=false){isDemo=demo;if(!obj||!obj.findings||!obj.summary){$("warn").textContent="Not a ztlens JSON report";return}report=obj;render()}
+const P0=new URLSearchParams(location.search);
+function load(obj,demo=false){isDemo=demo;if(!obj||!obj.findings||!obj.summary){$("warn").textContent="Not a ztlens JSON report";return}report=obj;
+  render();
+  if(P0.get("source")||P0.get("severity")||P0.get("q")){$("srcFilter").value=P0.get("source")||"";$("sevFilter").value=P0.get("severity")||"";$("q").value=P0.get("q")||"";P0.delete("source");P0.delete("severity");P0.delete("q");render()}}
 $("file").addEventListener("change",e=>{const r=new FileReader();r.onload=()=>{try{load(JSON.parse(r.result))}catch(err){$("warn").textContent="Could not parse file: "+err.message}};r.readAsText(e.target.files[0])});
 $("demo").addEventListener("click",()=>fetch("demo-report.json").then(r=>r.json()).then(o=>load(o,true)));
 $("sevFilter").addEventListener("change",render);$("srcFilter").addEventListener("change",render);$("q").addEventListener("input",render);
