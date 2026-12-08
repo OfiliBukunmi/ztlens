@@ -1,6 +1,6 @@
 """Append a dated snapshot of public adoption metrics to metrics/adoption.csv.
 
-Usage: GITHUB_TOKEN=... python scripts/adoption_metrics.py OWNER/ztlens
+Usage: GITHUB_TOKEN=... python scripts/adoption_metrics.py OfiliBukunmi/ztlens
 Collects GitHub stars, forks, watchers, open issues, contributors, 14-day traffic
 (clones/views need a token with push access) and PyPI downloads (pypistats.org).
 Run it on a schedule (see .github/workflows/metrics.yml) so a dated history exists.

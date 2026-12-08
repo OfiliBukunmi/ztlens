@@ -71,7 +71,7 @@ def to_sarif(findings: list[Finding], source_file: str = "iam-authorization-deta
         "runs": [{
             "tool": {"driver": {
                 "name": "ztlens", "version": __version__,
-                "informationUri": "https://github.com/OWNER/ztlens",
+                "informationUri": "https://github.com/OfiliBukunmi/ztlens",
                 "rules": rules,
             }},
             "results": results,
