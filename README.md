@@ -82,6 +82,8 @@ when findings reach `--fail-on` (default `high`), so it can gate CI.
 
 ## Dashboard
 
+**Live demo: https://ofilibukunmi.github.io/ztlens/**
+
 `docs/dashboard/` is a static page (published with GitHub Pages) that shows any ztlens JSON report,
 filterable by source, severity and text. Reports are read in the browser and never uploaded.
 
