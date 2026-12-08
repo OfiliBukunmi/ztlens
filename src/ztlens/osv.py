@@ -100,6 +100,7 @@ def to_vulns(packages: list[Package]) -> tuple[list[Vuln], dict[str, dict]]:
     meta: dict[str, dict] = {}
     for pkg in packages:
         name, _, version = pkg.name.rpartition("@")
+        name = name.replace("%40", "@")
         for adv in pkg.advisories:
             cves = sorted(a for a in adv.get("aliases", []) + [adv["id"]] if a.startswith("CVE-"))
             key = cves[0] if cves else adv["id"]

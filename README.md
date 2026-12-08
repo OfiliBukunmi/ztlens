@@ -93,8 +93,11 @@ standard. See [docs/analysis.md](docs/analysis.md).
 
 ## Dashboard
 
-**Live demo: https://ofilibukunmi.github.io/ztlens/** – open any ztlens JSON report; it is read in
-the browser and never uploaded. Shows the posture score, findings by source, severity and tenet,
+**Live demo: https://ofilibukunmi.github.io/ztlens/** – the demo report is rebuilt weekly from real,
+intentionally vulnerable open-source training projects (GitHub Actions Goat, Kubernetes Goat, OWASP PyGoat,
+OWASP Juice Shop) with live OSV, KEV and EPSS data. Open any ztlens JSON report to analyze your own; it is
+read in the browser and never uploaded. Every finding explains what it means, why it matters and how to
+fix it, step by step. Shows the posture score, findings by source, severity and tenet,
 riskiest subjects and, when history is merged in, the score over time.
 
 ## Research

@@ -95,3 +95,12 @@ def test_osv_groups_aliases_and_keeps_highest_severity():
     m = meta["CVE-2024-0001|demo|1.0"]
     assert m["osv_severity"] == "HIGH" and m["fixed"] == ["1.1", "1.2"]
     assert m["osv_ids"] == ["GHSA-aaaa", "PYSEC-1"]
+
+
+def test_multi_source_score_is_average_of_sources():
+    r = {"principals_analyzed": 102, "subjects_by_source": {"kubernetes": 2, "dependencies": 100},
+         "findings": [dict(_f("critical", who="sa"), source="kubernetes"),
+                      dict(_f("low", who="pkg"), source="dependencies")]}
+    p = posture(r)
+    assert p["score_by_source"] == {"kubernetes": 50.0, "dependencies": 99.9}
+    assert p["score"] == 75.0
