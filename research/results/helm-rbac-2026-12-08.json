@@ -1,0 +1,23 @@
+{
+  "charts_sampled": 300,
+  "charts_rendered": 186,
+  "charts_with_rbac": 113,
+  "pct_with_rbac_having_any_finding": 77.9,
+  "pct_with_rbac_by_rule": {
+    "K8S001": 9.7,
+    "K8S002": 25.7,
+    "K8S003": 64.6,
+    "K8S004": 46.0,
+    "K8S005": 0.0,
+    "K8S006": 0.9,
+    "K8S007": 19.5
+  },
+  "median_score_with_rbac": 60.0,
+  "render_errors": {
+    "Error": 86,
+    "Use --debug flag to render out invalid YAML": 26,
+    "- policy": 1,
+    "- env.DRONE_SERVER_HOST": 1
+  },
+  "generated": "2026-12-08"
+}
