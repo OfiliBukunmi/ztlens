@@ -4,13 +4,15 @@ on:
     - cron: "0 6 * * 1"   # weekly, Monday 06:00 UTC
   workflow_dispatch:
 permissions:
-  contents: write
+  contents: read
 jobs:
   snapshot:
     runs-on: ubuntu-latest
+    permissions:
+      contents: write   # commits metrics/adoption.csv
     steps:
-      - uses: actions/checkout@v7
-      - uses: actions/setup-python@v7
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7
         with:
           python-version: "3.12"
       - run: python scripts/adoption_metrics.py "${{ github.repository }}"

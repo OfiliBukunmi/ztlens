@@ -1,10 +1,10 @@
 cff-version: 1.2.0
 message: "If you use ztlens in research or practice, please cite it as below."
-title: "ztlens: Zero Trust analysis across cloud IAM, Kubernetes RBAC and public vulnerability intelligence"
+title: "ztlens: Zero Trust posture analysis for cloud-native systems"
 authors:
   - family-names: Ofili
     given-names: Bukunmi Temiloluwa
-version: 0.2.0
+version: 0.3.0
 date-released: 2026-12-08
 license: Apache-2.0
 repository-code: "https://github.com/OfiliBukunmi/ztlens"

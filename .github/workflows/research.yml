@@ -1,0 +1,42 @@
+name: research
+on:
+  workflow_dispatch:
+    inputs:
+      limit:
+        description: "Number of Helm charts to sample"
+        default: "300"
+permissions:
+  contents: read
+jobs:
+  helm-rbac:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7
+        with:
+          python-version: "3.12"
+      - run: pip install -e .[yaml]
+      - name: Install Helm
+        run: |
+          curl -fsSLo helm.tgz https://get.helm.sh/helm-v3.16.4-linux-amd64.tar.gz
+          tar xzf helm.tgz && sudo mv linux-amd64/helm /usr/local/bin/helm && helm version
+      - env:
+          LIMIT: ${{ inputs.limit }}
+        run: python research/helm_rbac_study.py --limit "$LIMIT"
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
+        with:
+          name: helm-rbac-study
+          path: research/out/*.*
+  live-feeds:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7
+        with:
+          python-version: "3.12"
+      - run: pip install -e .[yaml]
+      - name: Live OSV + KEV + EPSS end-to-end check
+        run: |
+          ztlens deps tests/fixtures/requirements.txt --fail-on none --format markdown
+          ztlens vulns tests/fixtures/trivy-sample.json --nvd --fail-on none --format markdown

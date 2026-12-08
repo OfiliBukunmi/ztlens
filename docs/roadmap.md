@@ -1,7 +1,9 @@
 # Roadmap
 
-- **v0.2 (now):** AWS IAM + SCP evaluation, Kubernetes RBAC, KEV/EPSS/NVD vulnerability prioritization, combined report and dashboard, SARIF, GitHub Action.
-- **v0.3:** Kubernetes NetworkPolicy and Pod Security checks; reachability to link exposed workloads with their vulnerabilities.
-- **v0.4:** Azure RBAC and Google Cloud IAM exports; AWS resource-based policies and common condition keys.
-- **v0.5:** OSCAL assessment-results output for compliance evidence; drift tracking across successive exports.
-- **Research:** an empirical study of RBAC over-privilege in public Helm charts using `ztlens k8s`.
+- **v0.3 (now):** Kubernetes RBAC, GitHub Actions workflow security, OSV dependency advisories, KEV/EPSS/NVD
+  prioritization, posture score and trends, AWS IAM as an optional add-on, Helm chart RBAC study.
+- **v0.4:** Kubernetes NetworkPolicy and Pod Security Standards; Terraform plan analysis (public storage,
+  open network rules, wildcard IAM on any cloud).
+- **v0.5:** Azure RBAC / Entra ID and Google Cloud IAM exports; OSCAL assessment-results output.
+- **Research:** publish the Helm chart RBAC dataset and a write-up; extend the study to GitHub Actions
+  workflows in popular open-source repositories.

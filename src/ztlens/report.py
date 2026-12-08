@@ -37,18 +37,21 @@ def summary(findings: list[Finding]) -> dict:
 
 def to_json(findings: list[Finding], warnings: list[str], principals: int,
             sources: list[str] | None = None) -> str:
-    return json.dumps({
+    from .analysis import posture
+    out = {
         "tool": "ztlens", "version": __version__,
         "sources": sources or ["aws"],
         "principals_analyzed": principals,
         "summary": summary(findings),
         "findings": [f.to_dict() for f in findings],
         "warnings": warnings,
-    }, indent=2)
+    }
+    out["posture"] = posture(out)
+    return json.dumps(out, indent=2)
 
 
 def to_sarif(findings: list[Finding], source_file: str = "iam-authorization-details.json") -> str:
-    from . import k8s, vuln  # noqa: F401  (register every rule in the SARIF driver)
+    from . import gha, k8s, osv, vuln  # noqa: F401  (register every rule in the SARIF driver)
     rules = [{
         "id": r.id,
         "name": r.title.replace(" ", ""),

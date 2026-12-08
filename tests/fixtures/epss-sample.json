@@ -1,10 +1,46 @@
-{"_comment": "Illustrative values in the FIRST EPSS API format, for tests only. Live runs fetch current scores from api.first.org.",
- "status": "OK", "data": [
-  {"cve": "CVE-2021-44228", "epss": "0.94400", "percentile": "0.99990"},
-  {"cve": "CVE-2023-44487", "epss": "0.81000", "percentile": "0.99100"},
-  {"cve": "CVE-2022-42889", "epss": "0.93000", "percentile": "0.99800"},
-  {"cve": "CVE-2022-22965", "epss": "0.94300", "percentile": "0.99950"},
-  {"cve": "CVE-2020-8203", "epss": "0.02100", "percentile": "0.83000"},
-  {"cve": "CVE-2022-1471", "epss": "0.00800", "percentile": "0.75000"},
-  {"cve": "CVE-2024-99999", "epss": "0.00040", "percentile": "0.10000"}
-]}
+{
+ "_comment": "Illustrative values in the FIRST EPSS API format, for tests only. Live runs fetch current scores from api.first.org.",
+ "status": "OK",
+ "data": [
+  {
+   "cve": "CVE-2021-44228",
+   "epss": "0.94400",
+   "percentile": "0.99990"
+  },
+  {
+   "cve": "CVE-2023-44487",
+   "epss": "0.81000",
+   "percentile": "0.99100"
+  },
+  {
+   "cve": "CVE-2022-42889",
+   "epss": "0.93000",
+   "percentile": "0.99800"
+  },
+  {
+   "cve": "CVE-2022-22965",
+   "epss": "0.94300",
+   "percentile": "0.99950"
+  },
+  {
+   "cve": "CVE-2020-8203",
+   "epss": "0.02100",
+   "percentile": "0.83000"
+  },
+  {
+   "cve": "CVE-2022-1471",
+   "epss": "0.00800",
+   "percentile": "0.75000"
+  },
+  {
+   "cve": "CVE-2024-99999",
+   "epss": "0.00040",
+   "percentile": "0.10000"
+  },
+  {
+   "cve": "CVE-2020-1747",
+   "epss": "0.12000",
+   "percentile": "0.95000"
+  }
+ ]
+}

@@ -118,11 +118,13 @@ def _cache_dir() -> Path:
     return d
 
 
-def _http(url: str, timeout: int = 60) -> bytes:
+def _http(url: str, timeout: int = 60, body: bytes | None = None) -> bytes:
     headers = {"User-Agent": "ztlens (open-source security tool)"}
+    if body is not None:
+        headers["Content-Type"] = "application/json"
     if "nvd.nist.gov" in url and os.environ.get("NVD_API_KEY"):
         headers["apiKey"] = os.environ["NVD_API_KEY"]
-    req = urllib.request.Request(url, headers=headers)
+    req = urllib.request.Request(url, data=body, headers=headers)
     with urllib.request.urlopen(req, timeout=timeout) as resp:
         return resp.read()
 

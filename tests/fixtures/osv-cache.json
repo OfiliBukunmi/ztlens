@@ -1,0 +1,16 @@
+{
+  "_comment": "Advisories in OSV schema shape for offline tests; abbreviated. Live runs query api.osv.dev.",
+  "pkg:pypi/jinja2@2.10": [
+    {"id": "GHSA-462w-v97r-4m45", "aliases": ["CVE-2019-10906"], "summary": "Jinja2 sandbox escape via string formatting",
+     "affected": [{"package": {"ecosystem": "PyPI", "name": "jinja2"}, "ranges": [{"type": "ECOSYSTEM", "events": [{"introduced": "0"}, {"fixed": "2.10.1"}]}]}],
+     "database_specific": {"severity": "HIGH"}}
+  ],
+  "pkg:pypi/pyyaml@5.3": [
+    {"id": "GHSA-8q59-q68h-6hv4", "aliases": ["CVE-2020-1747"], "summary": "Improper input validation in PyYAML",
+     "affected": [{"package": {"ecosystem": "PyPI", "name": "pyyaml"}, "ranges": [{"type": "ECOSYSTEM", "events": [{"introduced": "0"}, {"fixed": "5.3.1"}]}]}],
+     "database_specific": {"severity": "CRITICAL"}},
+    {"id": "PYSEC-0000-TEST", "aliases": [], "summary": "Test advisory without a CVE alias",
+     "affected": [{"package": {"ecosystem": "PyPI", "name": "pyyaml"}, "ranges": [{"type": "ECOSYSTEM", "events": [{"introduced": "0"}, {"fixed": "5.4"}]}]}],
+     "database_specific": {"severity": "MODERATE"}}
+  ]
+}

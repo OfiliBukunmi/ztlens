@@ -1,11 +1,11 @@
 name: "ztlens Zero Trust check"
-description: "Zero Trust checks for AWS IAM, Kubernetes RBAC and vulnerability reports (CISA KEV, FIRST EPSS, NVD); writes SARIF for code scanning."
+description: "Zero Trust checks for Kubernetes RBAC, GitHub Actions, dependencies (OSV) and vulnerabilities (KEV, EPSS, NVD); AWS IAM add-on. Writes SARIF."
 branding:
   icon: shield
   color: blue
 inputs:
   command:
-    description: "aws | k8s | vulns"
+    description: "k8s | gha | deps | vulns | aws"
     required: true
   args:
     description: "Arguments for the command, e.g. '--iam exports/iam.json --org exports/org.json' or 'k8s/rbac.yaml'"
@@ -30,6 +30,6 @@ runs:
         ZT_FAIL: ${{ inputs.fail-on }}
         ZT_OUT: ${{ inputs.sarif }}
       run: |
-        case "$ZT_CMD" in aws|k8s|vulns) ;; *) echo "unknown command: $ZT_CMD"; exit 2;; esac
+        case "$ZT_CMD" in aws|k8s|gha|deps|vulns) ;; *) echo "unknown command: $ZT_CMD"; exit 2;; esac
         read -ra extra <<< "$ZT_ARGS"
         ztlens "$ZT_CMD" "${extra[@]}" --format sarif -o "$ZT_OUT" --fail-on "$ZT_FAIL"
