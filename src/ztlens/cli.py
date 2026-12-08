@@ -172,6 +172,16 @@ def cmd_trend(args) -> int:
     return 0
 
 
+def _subjects_by_source(reports: list[dict]) -> dict[str, int]:
+    out: dict[str, int] = {}
+    for r in reports:
+        by = r.get("subjects_by_source") or (
+            {r["sources"][0]: r.get("principals_analyzed", 0)} if len(r.get("sources", [])) == 1 else {})
+        for k, v in by.items():
+            out[k] = out.get(k, 0) + v
+    return out
+
+
 def cmd_merge(args) -> int:
     reports = [load_json(p) for p in args.inputs]
     findings = [f for r in reports for f in r.get("findings", [])]
@@ -182,6 +192,7 @@ def cmd_merge(args) -> int:
         "tool": "ztlens", "version": __version__,
         "sources": sorted({s for r in reports for s in r.get("sources", ["aws"])}),
         "principals_analyzed": sum(r.get("principals_analyzed", 0) for r in reports),
+        "subjects_by_source": _subjects_by_source(reports),
         "summary": summary_dicts(findings),
         "findings": findings,
         "warnings": [w for r in reports for w in r.get("warnings", [])],

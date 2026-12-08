@@ -43,6 +43,7 @@ def to_json(findings: list[Finding], warnings: list[str], principals: int,
     out = {
         "tool": "ztlens", "version": __version__,
         "sources": sources or ["aws"],
+        "subjects_by_source": {(sources or ["aws"])[0]: principals} if len(sources or ["aws"]) == 1 else {},
         "principals_analyzed": principals,
         "summary": summary(findings),
         "findings": [f.to_dict() for f in findings],
