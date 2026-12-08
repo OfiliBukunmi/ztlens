@@ -2,7 +2,7 @@ name: dashboard
 on:
   push:
     branches: [main]
-    paths: ["docs/dashboard/**"]
+    paths: ["docs/dashboard/**", ".github/workflows/pages.yml"]
   workflow_dispatch:
 permissions:
   contents: read
@@ -10,12 +10,14 @@ permissions:
   id-token: write
 jobs:
   deploy:
+    # GitHub Pages is not available for private repositories on the free plan.
+    if: ${{ !github.event.repository.private }}
     runs-on: ubuntu-latest
     environment:
       name: github-pages
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/upload-pages-artifact@v3
+      - uses: actions/checkout@v7
+      - uses: actions/upload-pages-artifact@v5
         with:
           path: docs/dashboard
-      - uses: actions/deploy-pages@v4
+      - uses: actions/deploy-pages@v5
