@@ -89,22 +89,38 @@ def query_osv(packages: list[Package], fetch=_http) -> list[Package]:
 
 
 def to_vulns(packages: list[Package]) -> tuple[list[Vuln], dict[str, dict]]:
-    """One Vuln per advisory; CVE alias preferred so KEV/EPSS can match."""
+    """One Vuln per distinct issue per package.
+
+    OSV often holds several advisories for one issue (e.g. PYSEC and GHSA records sharing a
+    CVE alias). They are grouped by CVE when there is one, keeping the highest severity,
+    every advisory id and the union of fixed versions.
+    """
+    order = ["", "LOW", "MODERATE", "MEDIUM", "HIGH", "CRITICAL"]
     vulns: list[Vuln] = []
     meta: dict[str, dict] = {}
     for pkg in packages:
         name, _, version = pkg.name.rpartition("@")
         for adv in pkg.advisories:
-            cves = [a for a in adv.get("aliases", []) + [adv["id"]] if a.startswith("CVE-")]
+            cves = sorted(a for a in adv.get("aliases", []) + [adv["id"]] if a.startswith("CVE-"))
             key = cves[0] if cves else adv["id"]
-            fixed = sorted({e["fixed"] for a in adv.get("affected", [])
-                            for r in a.get("ranges", []) for e in r.get("events", []) if "fixed" in e})
-            v = Vuln(key, name, version)
-            vulns.append(v)
-            meta[f"{key}|{name}|{version}"] = {
-                "osv_id": adv["id"], "summary": adv.get("summary", ""), "fixed": fixed,
-                "osv_severity": (adv.get("database_specific") or {}).get("severity", ""),
-            }
+            fixed = {e["fixed"] for a in adv.get("affected", [])
+                     for r in a.get("ranges", []) for e in r.get("events", []) if "fixed" in e}
+            sev = ((adv.get("database_specific") or {}).get("severity") or "").upper()
+            mkey = f"{key}|{name}|{version}"
+            if mkey not in meta:
+                vulns.append(Vuln(key, name, version))
+                meta[mkey] = {"osv_ids": [], "summary": "", "fixed": set(), "osv_severity": ""}
+            m = meta[mkey]
+            if adv["id"] not in m["osv_ids"]:
+                m["osv_ids"].append(adv["id"])
+            m["summary"] = m["summary"] or adv.get("summary", "")
+            m["fixed"] |= fixed
+            if order.index(sev if sev in order else "") > order.index(m["osv_severity"]):
+                m["osv_severity"] = sev
+    for m in meta.values():
+        m["fixed"] = sorted(m["fixed"])
+        m["osv_ids"].sort(key=lambda i: (not i.startswith("GHSA"), i))
+        m["osv_id"] = ", ".join(m["osv_ids"])
     return vulns, meta
 
 
@@ -123,12 +139,14 @@ def remaining_findings(vulns: list[Vuln], meta: dict[str, dict],
             continue
         m = meta.get(f"{v.cve}|{v.component}|{v.version}", {})
         sev = _OSV_SEV.get(m.get("osv_severity", "").upper(), Severity.LOW)
-        ev = [f"advisory: {m.get('osv_id', v.cve)}"]
+        ev = [f"cve: {v.cve}"] if v.cve.startswith("CVE-") else []
+        ev.append(f"advisory: {m.get('osv_id', v.cve)}")
         if m.get("fixed"):
             ev.append("fixed in: " + ", ".join(m["fixed"]))
         if v.epss is not None:
             ev.append(f"EPSS: {v.epss:.3f}")
+        label = v.cve if v.cve.startswith("CVE-") else m.get("osv_ids", [v.cve])[0]
         out.append(Finding(RULES["VUL004"], subject,
-                           f"{m.get('osv_id', v.cve)} affects {subject}: {m.get('summary', '')}".rstrip(": "),
+                           f"{label} affects {subject}: {m.get('summary', '')}".rstrip(": "),
                            sev, ev))
     return out
