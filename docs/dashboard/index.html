@@ -58,6 +58,7 @@ details summary{cursor:pointer;color:var(--text-secondary)}
     <div class="card"><h2>Findings by severity</h2><div id="bySev"></div></div>
     <div class="card"><h2>Findings by source</h2><div id="bySrc"></div></div>
     <div class="card"><h2>Findings by NIST SP 800-207 tenet</h2><div id="byTenet"></div></div>
+    <div class="card"><h2>Findings by NIST CSF 2.0 function</h2><div id="byCsf"></div></div>
   </div>
   <div class="cards">
     <div class="card"><h2>Riskiest subjects (risk points)</h2><div id="hot"></div></div>
@@ -101,6 +102,8 @@ function render(){
   bars($("bySev"),SEV.map(k=>[k,s.by_severity[k]||0]),k=>SEVVAR[k]);
   const bySrc={};f.forEach(x=>bySrc[x.source]=(bySrc[x.source]||0)+1);
   bars($("bySrc"),srcs.map(k=>[k,bySrc[k],SRC[k]||k]),()=>"--seq");
+  const csf=s.by_nist_csf_function||{};
+  bars($("byCsf"),["Govern","Identify","Protect","Detect","Respond","Recover"].map(k=>[k,csf[k]||0]),()=>"--seq");
   bars($("byTenet"),Object.keys(TENETS).map(t=>[t,s.by_nist_800_207_tenet[t]||0,`T${t} ${TENETS[t]}`]),()=>"--seq");
   const P=report.posture;
   if(P){bars($("hot"),P.riskiest_subjects.map(h=>[h.subject,h.risk_points,h.subject]),()=>"--seq")}
@@ -126,7 +129,7 @@ function render(){
     <td>${esc(x.rule_id)}<br><small>${esc(x.title)}</small></td>
     <td><code>${esc(x.principal)}</code></td>
     <td>${esc(x.message)}<details><summary>Evidence and fix</summary><ul>${x.evidence.map(e=>`<li>${esc(e)}</li>`).join("")}</ul>${(x.references||[]).filter(r=>/^https:\/\//.test(r)).map(r=>`<a href="${esc(r)}" target="_blank" rel="noopener">reference</a> `).join("")}
-      <p>${esc(x.remediation)}</p><small>NIST 800-207 tenets ${x.nist_800_207_tenets.join(", ")} · 800-53 ${x.nist_800_53.join(", ")}</small></details></td></tr>`).join("");
+      <p>${esc(x.remediation)}</p>${x.incident_response?`<p><b>Incident response:</b> ${esc(x.incident_response)}</p>`:""}<small>NIST 800-207 tenets ${x.nist_800_207_tenets.join(", ")}${x.nist_800_207a?" · SP 800-207A workload identity":""} · CSF 2.0 ${esc((x.nist_csf_2||[]).join(", "))} · 800-53 ${esc(x.nist_800_53.join(", "))}${(x.policy_context||[]).length?" · "+esc(x.policy_context.join("; ")):""}</small></details></td></tr>`).join("");
   $("warn").textContent=report.warnings.length?`Warnings: ${report.warnings.join(" · ")}`:"";
 }
 let isDemo=false;

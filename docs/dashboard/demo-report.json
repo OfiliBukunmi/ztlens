@@ -1,6 +1,6 @@
 {
   "tool": "ztlens",
-  "version": "0.2.0",
+  "version": "0.3.0",
   "sources": [
     "aws",
     "dependencies",
@@ -10,16 +10,16 @@
   ],
   "principals_analyzed": 23,
   "summary": {
-    "total": 38,
+    "total": 42,
     "by_severity": {
-      "critical": 4,
+      "critical": 6,
       "high": 17,
-      "medium": 11,
+      "medium": 13,
       "low": 6,
       "info": 0
     },
     "by_source": {
-      "github-actions": 9,
+      "github-actions": 13,
       "vulnerability": 5,
       "aws": 13,
       "kubernetes": 9,
@@ -27,6 +27,7 @@
     },
     "by_rule": {
       "GHA001": 1,
+      "GHA007": 2,
       "VUL001": 2,
       "ZTL005": 2,
       "GHA002": 2,
@@ -41,7 +42,7 @@
       "ZTL001": 1,
       "ZTL002": 3,
       "ZTL007": 1,
-      "GHA003": 3,
+      "GHA003": 5,
       "K8S004": 2,
       "K8S006": 1,
       "VUL003": 1,
@@ -56,9 +57,17 @@
       "1": 2,
       "3": 15,
       "4": 3,
-      "5": 13,
+      "5": 17,
       "6": 20,
-      "7": 6
+      "7": 8
+    },
+    "by_nist_csf_function": {
+      "Govern": 11,
+      "Identify": 9,
+      "Protect": 37,
+      "Detect": 4,
+      "Respond": 2,
+      "Recover": 0
     }
   },
   "findings": [
@@ -84,7 +93,93 @@
       "references": [
         "https://securitylab.github.com/resources/github-actions-preventing-pwn-requests/",
         "https://github.com/ossf/scorecard/blob/main/docs/checks.md"
+      ],
+      "nist_csf_2": [
+        "PR.PS-06",
+        "GV.SC-07"
+      ],
+      "nist_800_207a": true,
+      "policy_context": [
+        "EO 14028 Sec. 4 (software supply chain security)"
       ]
+    },
+    {
+      "rule_id": "GHA007",
+      "source": "github-actions",
+      "title": "Uses an action compromised in a CISA-tracked supply-chain attack",
+      "severity": "critical",
+      "principal": "tests/fixtures/workflows/risky.yml#scan",
+      "message": "tj-actions/changed-files was compromised (CVE-2025-30066, March 2025): tags repointed to code that printed CI secrets into workflow logs",
+      "evidence": [
+        "tj-actions/changed-files@v45",
+        "KEV: CVE-2025-30066",
+        "advisory: https://www.cisa.gov/news-events/alerts/2025/03/18/supply-chain-compromise-third-party-tj-actionschanged-files-cve-2025-30066-and-reviewdogaction",
+        "mutable reference: may resolve to a malicious commit"
+      ],
+      "nist_800_207_tenets": [
+        5,
+        7
+      ],
+      "nist_800_53": [
+        "SR-3",
+        "SR-11",
+        "SI-7",
+        "IR-4"
+      ],
+      "remediation": "Remove or replace the action, or pin to a verified safe commit SHA; check runs during the compromise window and rotate every secret those workflows could read.",
+      "references": [
+        "https://www.cisa.gov/known-exploited-vulnerabilities-catalog"
+      ],
+      "nist_csf_2": [
+        "GV.SC-07",
+        "ID.RA-02",
+        "RS.MA-01",
+        "DE.AE-02"
+      ],
+      "nist_800_207a": false,
+      "policy_context": [
+        "EO 14028 Sec. 4 (software supply chain security)"
+      ],
+      "incident_response": "Treat as a potential incident (NIST SP 800-61r3): scope exposure, review logs for the affected window, rotate any credentials the component could reach, and record lessons learned."
+    },
+    {
+      "rule_id": "GHA007",
+      "source": "github-actions",
+      "title": "Uses an action compromised in a CISA-tracked supply-chain attack",
+      "severity": "critical",
+      "principal": "tests/fixtures/workflows/risky.yml#scan",
+      "message": "aquasecurity/trivy-action was compromised (CVE-2026-33634, 19-20 March 2026): 76 of 77 version tags force-pushed to credential-stealing commits",
+      "evidence": [
+        "aquasecurity/trivy-action@0.28.0",
+        "KEV: CVE-2026-33634",
+        "advisory: https://github.com/aquasecurity/trivy/security/advisories/GHSA-69fq-xp46-6x23",
+        "mutable reference: may resolve to a malicious commit"
+      ],
+      "nist_800_207_tenets": [
+        5,
+        7
+      ],
+      "nist_800_53": [
+        "SR-3",
+        "SR-11",
+        "SI-7",
+        "IR-4"
+      ],
+      "remediation": "Remove or replace the action, or pin to a verified safe commit SHA; check runs during the compromise window and rotate every secret those workflows could read.",
+      "references": [
+        "https://www.cisa.gov/known-exploited-vulnerabilities-catalog"
+      ],
+      "nist_csf_2": [
+        "GV.SC-07",
+        "ID.RA-02",
+        "RS.MA-01",
+        "DE.AE-02"
+      ],
+      "nist_800_207a": false,
+      "policy_context": [
+        "EO 14028 Sec. 4 (software supply chain security)"
+      ],
+      "incident_response": "Treat as a potential incident (NIST SP 800-61r3): scope exposure, review logs for the affected window, rotate any credentials the component could reach, and record lessons learned."
     },
     {
       "rule_id": "VUL001",
@@ -97,6 +192,7 @@
         "cve: CVE-2021-44228",
         "EPSS: 0.944 (percentile 1.00)",
         "CVSS: 10.0",
+        "past the federal remediation due date (2021-12-24, BOD 22-01)",
         "KEV added 2021-12-10, due 2021-12-24",
         "ransomware use: Known",
         "required action: For all affected software assets for which updates exist, the only acceptable remediation actions are: 1) Apply updates; OR 2) remove affected assets from agency networks. Temporary mitigations using one of the measures provided at https://www.cisa.gov/uscert/ed-22-02-apache-log4j-recommended-mitigation-measures are only acceptable until updates are available."
@@ -113,7 +209,18 @@
       "remediation": "Patch or mitigate first, by the KEV due date if you follow BOD 22-01; apply the vendor's required action from the catalog.",
       "references": [
         "https://www.cisa.gov/known-exploited-vulnerabilities-catalog"
-      ]
+      ],
+      "nist_csf_2": [
+        "ID.RA-01",
+        "ID.RA-02",
+        "ID.RA-05",
+        "PR.PS-02"
+      ],
+      "nist_800_207a": false,
+      "policy_context": [
+        "CISA BOD 22-01 (Known Exploited Vulnerabilities)"
+      ],
+      "incident_response": "Treat as a potential incident (NIST SP 800-61r3): scope exposure, review logs for the affected window, rotate any credentials the component could reach, and record lessons learned."
     },
     {
       "rule_id": "VUL001",
@@ -126,6 +233,7 @@
         "cve: CVE-2022-22965",
         "EPSS: 0.943 (percentile 1.00)",
         "CVSS: 9.8",
+        "past the federal remediation due date (2022-04-25, BOD 22-01)",
         "KEV added 2022-04-04, due 2022-04-25",
         "ransomware use: Unknown",
         "required action: Apply updates per vendor instructions."
@@ -142,7 +250,18 @@
       "remediation": "Patch or mitigate first, by the KEV due date if you follow BOD 22-01; apply the vendor's required action from the catalog.",
       "references": [
         "https://www.cisa.gov/known-exploited-vulnerabilities-catalog"
-      ]
+      ],
+      "nist_csf_2": [
+        "ID.RA-01",
+        "ID.RA-02",
+        "ID.RA-05",
+        "PR.PS-02"
+      ],
+      "nist_800_207a": false,
+      "policy_context": [
+        "CISA BOD 22-01 (Known Exploited Vulnerabilities)"
+      ],
+      "incident_response": "Treat as a potential incident (NIST SP 800-61r3): scope exposure, review logs for the affected window, rotate any credentials the component could reach, and record lessons learned."
     },
     {
       "rule_id": "ZTL005",
@@ -163,7 +282,15 @@
         "AC-17"
       ],
       "remediation": "Restrict Principal to specific accounts or roles and add aws:PrincipalOrgID, sts:ExternalId or aws:SourceArn conditions.",
-      "references": []
+      "references": [],
+      "nist_csf_2": [
+        "PR.AA-03",
+        "PR.AA-05"
+      ],
+      "nist_800_207a": true,
+      "policy_context": [
+        "OMB M-22-09 (federal Zero Trust strategy)"
+      ]
     },
     {
       "rule_id": "GHA002",
@@ -185,6 +312,13 @@
       "remediation": "Pass the value through an environment variable (env: TITLE: ${{ ... }}) and quote \"$TITLE\" in the script instead of interpolating it into run:.",
       "references": [
         "https://securitylab.github.com/resources/github-actions-untrusted-input/"
+      ],
+      "nist_csf_2": [
+        "PR.PS-06"
+      ],
+      "nist_800_207a": false,
+      "policy_context": [
+        "EO 14028 Sec. 4 (software supply chain security)"
       ]
     },
     {
@@ -207,6 +341,13 @@
       "remediation": "Pass the value through an environment variable (env: TITLE: ${{ ... }}) and quote \"$TITLE\" in the script instead of interpolating it into run:.",
       "references": [
         "https://securitylab.github.com/resources/github-actions-untrusted-input/"
+      ],
+      "nist_csf_2": [
+        "PR.PS-06"
+      ],
+      "nist_800_207a": false,
+      "policy_context": [
+        "EO 14028 Sec. 4 (software supply chain security)"
       ]
     },
     {
@@ -229,6 +370,13 @@
       "references": [
         "https://docs.github.com/en/actions/security-for-github-actions/security-guides/security-hardening-for-github-actions",
         "https://github.com/ossf/scorecard/blob/main/docs/checks.md"
+      ],
+      "nist_csf_2": [
+        "PR.AA-05"
+      ],
+      "nist_800_207a": true,
+      "policy_context": [
+        "EO 14028 Sec. 4 (software supply chain security)"
       ]
     },
     {
@@ -252,6 +400,14 @@
       "remediation": "Use GitHub-hosted or ephemeral, isolated runners for workflows that fork pull requests can trigger.",
       "references": [
         "https://docs.github.com/en/actions/security-for-github-actions/security-guides/security-hardening-for-github-actions"
+      ],
+      "nist_csf_2": [
+        "PR.IR-01",
+        "PR.PS-06"
+      ],
+      "nist_800_207a": false,
+      "policy_context": [
+        "EO 14028 Sec. 4 (software supply chain security)"
       ]
     },
     {
@@ -276,6 +432,13 @@
       "references": [
         "https://kubernetes.io/docs/concepts/security/rbac-good-practices/",
         "https://media.defense.gov/2022/Aug/29/2003066362/-1/-1/0/CTR_KUBERNETES_HARDENING_GUIDANCE_1.2_20220829.PDF"
+      ],
+      "nist_csf_2": [
+        "PR.AA-05"
+      ],
+      "nist_800_207a": true,
+      "policy_context": [
+        "OMB M-22-09 (federal Zero Trust strategy)"
       ]
     },
     {
@@ -299,6 +462,13 @@
       "remediation": "Remove escalate, bind and impersonate verbs and token/CSR approval rights from non-administrative subjects.",
       "references": [
         "https://kubernetes.io/docs/concepts/security/rbac-good-practices/"
+      ],
+      "nist_csf_2": [
+        "PR.AA-05"
+      ],
+      "nist_800_207a": true,
+      "policy_context": [
+        "OMB M-22-09 (federal Zero Trust strategy)"
       ]
     },
     {
@@ -322,6 +492,13 @@
       "remediation": "Remove escalate, bind and impersonate verbs and token/CSR approval rights from non-administrative subjects.",
       "references": [
         "https://kubernetes.io/docs/concepts/security/rbac-good-practices/"
+      ],
+      "nist_csf_2": [
+        "PR.AA-05"
+      ],
+      "nist_800_207a": true,
+      "policy_context": [
+        "OMB M-22-09 (federal Zero Trust strategy)"
       ]
     },
     {
@@ -345,6 +522,14 @@
       "remediation": "Limit get/list/watch on secrets to named resources (resourceNames) in the workload's own namespace; list and watch reveal every secret's contents.",
       "references": [
         "https://kubernetes.io/docs/concepts/security/rbac-good-practices/"
+      ],
+      "nist_csf_2": [
+        "PR.AA-05",
+        "PR.DS-01"
+      ],
+      "nist_800_207a": true,
+      "policy_context": [
+        "OMB M-22-09 (federal Zero Trust strategy)"
       ]
     },
     {
@@ -368,6 +553,14 @@
       "remediation": "Remove bindings to system:anonymous, system:unauthenticated and system:authenticated except the built-in discovery roles.",
       "references": [
         "https://media.defense.gov/2022/Aug/29/2003066362/-1/-1/0/CTR_KUBERNETES_HARDENING_GUIDANCE_1.2_20220829.PDF"
+      ],
+      "nist_csf_2": [
+        "PR.AA-03",
+        "PR.AA-05"
+      ],
+      "nist_800_207a": true,
+      "policy_context": [
+        "OMB M-22-09 (federal Zero Trust strategy)"
       ]
     },
     {
@@ -390,6 +583,14 @@
       "remediation": "Remove access to nodes/proxy; it bypasses audit logging and admission control when talking to the kubelet.",
       "references": [
         "https://kubernetes.io/docs/concepts/security/rbac-good-practices/"
+      ],
+      "nist_csf_2": [
+        "PR.AA-05",
+        "PR.IR-01"
+      ],
+      "nist_800_207a": true,
+      "policy_context": [
+        "OMB M-22-09 (federal Zero Trust strategy)"
       ]
     },
     {
@@ -415,6 +616,14 @@
       "remediation": "Schedule in the next patch cycle; EPSS at or above the threshold means exploitation activity is likely within 30 days.",
       "references": [
         "https://www.first.org/epss/"
+      ],
+      "nist_csf_2": [
+        "ID.RA-01",
+        "ID.RA-05"
+      ],
+      "nist_800_207a": false,
+      "policy_context": [
+        "CISA BOD 22-01 (Known Exploited Vulnerabilities)"
       ]
     },
     {
@@ -441,6 +650,14 @@
       "remediation": "Schedule in the next patch cycle; EPSS at or above the threshold means exploitation activity is likely within 30 days.",
       "references": [
         "https://www.first.org/epss/"
+      ],
+      "nist_csf_2": [
+        "ID.RA-01",
+        "ID.RA-05"
+      ],
+      "nist_800_207a": false,
+      "policy_context": [
+        "CISA BOD 22-01 (Known Exploited Vulnerabilities)"
       ]
     },
     {
@@ -463,7 +680,14 @@
         "AC-6(5)"
       ],
       "remediation": "Replace Action '*' / Resource '*' grants with task-scoped policies; reserve administrator access for break-glass roles with MFA and session limits.",
-      "references": []
+      "references": [],
+      "nist_csf_2": [
+        "PR.AA-05"
+      ],
+      "nist_800_207a": false,
+      "policy_context": [
+        "OMB M-22-09 (federal Zero Trust strategy)"
+      ]
     },
     {
       "rule_id": "ZTL002",
@@ -485,7 +709,14 @@
         "AC-3"
       ],
       "remediation": "Remove one action from the path, scope iam:PassRole to specific role ARNs, or deny the path with a permissions boundary or SCP.",
-      "references": []
+      "references": [],
+      "nist_csf_2": [
+        "PR.AA-05"
+      ],
+      "nist_800_207a": false,
+      "policy_context": [
+        "OMB M-22-09 (federal Zero Trust strategy)"
+      ]
     },
     {
       "rule_id": "ZTL002",
@@ -507,7 +738,14 @@
         "AC-3"
       ],
       "remediation": "Remove one action from the path, scope iam:PassRole to specific role ARNs, or deny the path with a permissions boundary or SCP.",
-      "references": []
+      "references": [],
+      "nist_csf_2": [
+        "PR.AA-05"
+      ],
+      "nist_800_207a": false,
+      "policy_context": [
+        "OMB M-22-09 (federal Zero Trust strategy)"
+      ]
     },
     {
       "rule_id": "ZTL002",
@@ -530,7 +768,14 @@
         "AC-3"
       ],
       "remediation": "Remove one action from the path, scope iam:PassRole to specific role ARNs, or deny the path with a permissions boundary or SCP.",
-      "references": []
+      "references": [],
+      "nist_csf_2": [
+        "PR.AA-05"
+      ],
+      "nist_800_207a": false,
+      "policy_context": [
+        "OMB M-22-09 (federal Zero Trust strategy)"
+      ]
     },
     {
       "rule_id": "ZTL007",
@@ -552,7 +797,15 @@
         "AC-3"
       ],
       "remediation": "Adjust the blocking SCP, RCP, boundary or identity policy, or update the workload's declared requirements, before deploying the change.",
-      "references": []
+      "references": [],
+      "nist_csf_2": [
+        "PR.PS-01",
+        "PR.AA-05"
+      ],
+      "nist_800_207a": true,
+      "policy_context": [
+        "OMB M-22-09 (federal Zero Trust strategy)"
+      ]
     },
     {
       "rule_id": "GHA003",
@@ -576,6 +829,78 @@
       "references": [
         "https://docs.github.com/en/actions/security-for-github-actions/security-guides/security-hardening-for-github-actions",
         "https://github.com/ossf/scorecard/blob/main/docs/checks.md"
+      ],
+      "nist_csf_2": [
+        "GV.SC-07",
+        "PR.PS-02"
+      ],
+      "nist_800_207a": false,
+      "policy_context": [
+        "EO 14028 Sec. 4 (software supply chain security)"
+      ]
+    },
+    {
+      "rule_id": "GHA003",
+      "source": "github-actions",
+      "title": "Action not pinned to a commit SHA",
+      "severity": "medium",
+      "principal": "tests/fixtures/workflows/risky.yml#scan",
+      "message": "tj-actions/changed-files is referenced by mutable ref @v45",
+      "evidence": [
+        "tj-actions/changed-files@v45"
+      ],
+      "nist_800_207_tenets": [
+        5
+      ],
+      "nist_800_53": [
+        "SR-3",
+        "SR-11",
+        "SI-7"
+      ],
+      "remediation": "Pin third-party actions to a full 40-character commit SHA and let Dependabot or Renovate update it; tags can be moved by whoever controls the action.",
+      "references": [
+        "https://docs.github.com/en/actions/security-for-github-actions/security-guides/security-hardening-for-github-actions",
+        "https://github.com/ossf/scorecard/blob/main/docs/checks.md"
+      ],
+      "nist_csf_2": [
+        "GV.SC-07",
+        "PR.PS-02"
+      ],
+      "nist_800_207a": false,
+      "policy_context": [
+        "EO 14028 Sec. 4 (software supply chain security)"
+      ]
+    },
+    {
+      "rule_id": "GHA003",
+      "source": "github-actions",
+      "title": "Action not pinned to a commit SHA",
+      "severity": "medium",
+      "principal": "tests/fixtures/workflows/risky.yml#scan",
+      "message": "aquasecurity/trivy-action is referenced by mutable ref @0.28.0",
+      "evidence": [
+        "aquasecurity/trivy-action@0.28.0"
+      ],
+      "nist_800_207_tenets": [
+        5
+      ],
+      "nist_800_53": [
+        "SR-3",
+        "SR-11",
+        "SI-7"
+      ],
+      "remediation": "Pin third-party actions to a full 40-character commit SHA and let Dependabot or Renovate update it; tags can be moved by whoever controls the action.",
+      "references": [
+        "https://docs.github.com/en/actions/security-for-github-actions/security-guides/security-hardening-for-github-actions",
+        "https://github.com/ossf/scorecard/blob/main/docs/checks.md"
+      ],
+      "nist_csf_2": [
+        "GV.SC-07",
+        "PR.PS-02"
+      ],
+      "nist_800_207a": false,
+      "policy_context": [
+        "EO 14028 Sec. 4 (software supply chain security)"
       ]
     },
     {
@@ -600,6 +925,14 @@
       "references": [
         "https://kubernetes.io/docs/concepts/security/rbac-good-practices/",
         "https://media.defense.gov/2022/Aug/29/2003066362/-1/-1/0/CTR_KUBERNETES_HARDENING_GUIDANCE_1.2_20220829.PDF"
+      ],
+      "nist_csf_2": [
+        "PR.AA-05",
+        "PR.PS-01"
+      ],
+      "nist_800_207a": true,
+      "policy_context": [
+        "OMB M-22-09 (federal Zero Trust strategy)"
       ]
     },
     {
@@ -624,6 +957,14 @@
       "references": [
         "https://kubernetes.io/docs/concepts/security/rbac-good-practices/",
         "https://media.defense.gov/2022/Aug/29/2003066362/-1/-1/0/CTR_KUBERNETES_HARDENING_GUIDANCE_1.2_20220829.PDF"
+      ],
+      "nist_csf_2": [
+        "PR.AA-05",
+        "PR.PS-01"
+      ],
+      "nist_800_207a": true,
+      "policy_context": [
+        "OMB M-22-09 (federal Zero Trust strategy)"
       ]
     },
     {
@@ -646,6 +987,14 @@
       "remediation": "Create a dedicated service account per workload and set automountServiceAccountToken: false on the default account.",
       "references": [
         "https://media.defense.gov/2022/Aug/29/2003066362/-1/-1/0/CTR_KUBERNETES_HARDENING_GUIDANCE_1.2_20220829.PDF"
+      ],
+      "nist_csf_2": [
+        "PR.AA-01",
+        "PR.AA-05"
+      ],
+      "nist_800_207a": true,
+      "policy_context": [
+        "OMB M-22-09 (federal Zero Trust strategy)"
       ]
     },
     {
@@ -670,6 +1019,13 @@
       "remediation": "Patch on the normal cadence; monitor KEV and EPSS for changes.",
       "references": [
         "https://nvd.nist.gov/vuln-metrics/cvss"
+      ],
+      "nist_csf_2": [
+        "ID.RA-01"
+      ],
+      "nist_800_207a": false,
+      "policy_context": [
+        "CISA BOD 22-01 (Known Exploited Vulnerabilities)"
       ]
     },
     {
@@ -694,6 +1050,15 @@
       "remediation": "Upgrade to a fixed version listed in the advisory, or remove the dependency.",
       "references": [
         "https://osv.dev"
+      ],
+      "nist_csf_2": [
+        "ID.RA-01",
+        "GV.SC-07",
+        "PR.PS-02"
+      ],
+      "nist_800_207a": false,
+      "policy_context": [
+        "EO 14028 Sec. 4 (software supply chain security)"
       ]
     },
     {
@@ -714,7 +1079,14 @@
         "AC-6"
       ],
       "remediation": "Enumerate the actions the workload uses (e.g. from CloudTrail or IAM last-accessed data) and scope Resource to specific ARNs.",
-      "references": []
+      "references": [],
+      "nist_csf_2": [
+        "PR.AA-05"
+      ],
+      "nist_800_207a": false,
+      "policy_context": [
+        "OMB M-22-09 (federal Zero Trust strategy)"
+      ]
     },
     {
       "rule_id": "ZTL004",
@@ -735,7 +1107,14 @@
         "AC-3"
       ],
       "remediation": "Rewrite as an explicit Allow list; NotAction with Allow grants every current and future action not listed.",
-      "references": []
+      "references": [],
+      "nist_csf_2": [
+        "PR.AA-05"
+      ],
+      "nist_800_207a": false,
+      "policy_context": [
+        "OMB M-22-09 (federal Zero Trust strategy)"
+      ]
     },
     {
       "rule_id": "ZTL005",
@@ -756,7 +1135,15 @@
         "AC-17"
       ],
       "remediation": "Restrict Principal to specific accounts or roles and add aws:PrincipalOrgID, sts:ExternalId or aws:SourceArn conditions.",
-      "references": []
+      "references": [],
+      "nist_csf_2": [
+        "PR.AA-03",
+        "PR.AA-05"
+      ],
+      "nist_800_207a": true,
+      "policy_context": [
+        "OMB M-22-09 (federal Zero Trust strategy)"
+      ]
     },
     {
       "rule_id": "ZTL008",
@@ -782,7 +1169,15 @@
         "SI-4"
       ],
       "remediation": "Deny these actions in an SCP for all principals except a dedicated security role.",
-      "references": []
+      "references": [],
+      "nist_csf_2": [
+        "PR.PS-04",
+        "DE.CM-09"
+      ],
+      "nist_800_207a": false,
+      "policy_context": [
+        "OMB M-22-09 (federal Zero Trust strategy)"
+      ]
     },
     {
       "rule_id": "ZTL008",
@@ -808,7 +1203,15 @@
         "SI-4"
       ],
       "remediation": "Deny these actions in an SCP for all principals except a dedicated security role.",
-      "references": []
+      "references": [],
+      "nist_csf_2": [
+        "PR.PS-04",
+        "DE.CM-09"
+      ],
+      "nist_800_207a": false,
+      "policy_context": [
+        "OMB M-22-09 (federal Zero Trust strategy)"
+      ]
     },
     {
       "rule_id": "GHA003",
@@ -832,6 +1235,14 @@
       "references": [
         "https://docs.github.com/en/actions/security-for-github-actions/security-guides/security-hardening-for-github-actions",
         "https://github.com/ossf/scorecard/blob/main/docs/checks.md"
+      ],
+      "nist_csf_2": [
+        "GV.SC-07",
+        "PR.PS-02"
+      ],
+      "nist_800_207a": false,
+      "policy_context": [
+        "EO 14028 Sec. 4 (software supply chain security)"
       ]
     },
     {
@@ -856,6 +1267,14 @@
       "references": [
         "https://docs.github.com/en/actions/security-for-github-actions/security-guides/security-hardening-for-github-actions",
         "https://github.com/ossf/scorecard/blob/main/docs/checks.md"
+      ],
+      "nist_csf_2": [
+        "GV.SC-07",
+        "PR.PS-02"
+      ],
+      "nist_800_207a": false,
+      "policy_context": [
+        "EO 14028 Sec. 4 (software supply chain security)"
       ]
     },
     {
@@ -878,6 +1297,14 @@
       "remediation": "Download to a file, verify a checksum or signature, then execute.",
       "references": [
         "https://github.com/ossf/scorecard/blob/main/docs/checks.md"
+      ],
+      "nist_csf_2": [
+        "PR.PS-06",
+        "GV.SC-07"
+      ],
+      "nist_800_207a": false,
+      "policy_context": [
+        "EO 14028 Sec. 4 (software supply chain security)"
       ]
     },
     {
@@ -902,6 +1329,15 @@
       "remediation": "Upgrade to a fixed version listed in the advisory, or remove the dependency.",
       "references": [
         "https://osv.dev"
+      ],
+      "nist_csf_2": [
+        "ID.RA-01",
+        "GV.SC-07",
+        "PR.PS-02"
+      ],
+      "nist_800_207a": false,
+      "policy_context": [
+        "EO 14028 Sec. 4 (software supply chain security)"
       ]
     },
     {
@@ -925,7 +1361,15 @@
         "AC-2"
       ],
       "remediation": "Move humans to federated SSO and workloads to IAM roles so access is granted per session with temporary credentials.",
-      "references": []
+      "references": [],
+      "nist_csf_2": [
+        "PR.AA-01",
+        "PR.AA-03"
+      ],
+      "nist_800_207a": false,
+      "policy_context": [
+        "OMB M-22-09 (federal Zero Trust strategy)"
+      ]
     },
     {
       "rule_id": "ZTL006",
@@ -948,16 +1392,24 @@
         "AC-2"
       ],
       "remediation": "Move humans to federated SSO and workloads to IAM roles so access is granted per session with temporary credentials.",
-      "references": []
+      "references": [],
+      "nist_csf_2": [
+        "PR.AA-01",
+        "PR.AA-03"
+      ],
+      "nist_800_207a": false,
+      "policy_context": [
+        "OMB M-22-09 (federal Zero Trust strategy)"
+      ]
     }
   ],
   "warnings": [],
   "posture": {
-    "score": 34.8,
-    "risk_points": 150.0,
+    "score": 24.3,
+    "risk_points": 174.0,
     "subjects": 23,
     "risk_points_by_source": {
-      "github-actions": 33.5,
+      "github-actions": 57.5,
       "vulnerability": 32.0,
       "aws": 46.0,
       "kubernetes": 36.0,
@@ -967,11 +1419,15 @@
       "1": 10.0,
       "3": 54.0,
       "4": 9.0,
-      "5": 42.0,
+      "5": 66.0,
       "6": 92.0,
-      "7": 34.0
+      "7": 54.0
     },
     "riskiest_subjects": [
+      {
+        "subject": "tests/fixtures/workflows/risky.yml#scan",
+        "risk_points": 24.0
+      },
       {
         "subject": "serviceaccount:operators:example-operator",
         "risk_points": 20.0
@@ -1007,23 +1463,19 @@
       {
         "subject": "arn:aws:iam::111122223333:user/bob",
         "risk_points": 7.5
-      },
-      {
-        "subject": "tests/fixtures/workflows/risky.yml#build step 2 (Greet)",
-        "risk_points": 5.5
       }
     ],
     "top_findings": [
       "9b039fd319457ba6",
+      "a6f51a7b7bdf36bb",
+      "c6e36b1b755990da",
       "644b8894ef06fd5c",
       "17182c3c42f80752",
       "911af61c9ec81566",
       "8bd0009365a59ec8",
       "98389930623ce643",
       "84e2559e56d29dfc",
-      "47c6f8919e4953e1",
-      "a673721492084714",
-      "9e44789c3ac4ce1c"
+      "47c6f8919e4953e1"
     ]
   }
 }

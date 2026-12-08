@@ -14,6 +14,12 @@ one scored report:
 | **Vulnerability scans** | `ztlens vulns` | Trivy, Grype or CycloneDX results, or a CVE list | priority from the **CISA Known Exploited Vulnerabilities** catalog, **FIRST EPSS** and **NIST NVD** |
 | AWS IAM *(optional add-on)* | `ztlens aws` | IAM authorization export + SCP layers | effective administrators, escalation paths, guardrail-change impact (`org-diff`) |
 
+Every finding is mapped to **NIST SP 800-207** tenets, **NIST CSF 2.0** subcategories and **NIST SP 800-53**
+controls, flagged where **SP 800-207A** (cloud-native workload identity) applies, and, where it may indicate a
+compromise, given **SP 800-61r3** incident-response steps. ztlens also recognizes recent CISA-tracked attacks,
+such as the hijacked tj-actions/changed-files and trivy-action GitHub Actions, and names CISA Emergency
+Directives and overdue KEV deadlines. See [policy alignment](docs/policy-alignment.md).
+
 On top of the findings ztlens computes a **posture score** (overall, per source and per NIST SP 800-207
 tenet), ranks the **riskiest subjects**, and tracks **new and resolved findings over time**.
 
@@ -58,6 +64,7 @@ findings reach `--fail-on` (default `high`).
 | GHA004 | GitHub Actions | Excessive GITHUB_TOKEN permissions | 3 | AC-6 |
 | GHA005 | GitHub Actions | Self-hosted runner exposed to pull requests | 1, 6 | CM-7, SC-7 |
 | GHA006 | GitHub Actions | Remote script piped to a shell | 5 | SI-7, SR-11 |
+| GHA007 | GitHub Actions | Uses an action compromised in a CISA-tracked supply-chain attack | 5, 7 | SR-3, SR-11, SI-7, IR-4 |
 | VUL001 | Vulnerabilities | Known exploited (CISA KEV) | 5, 7 | RA-5, SI-2, RA-3 |
 | VUL002 | Vulnerabilities | High exploitation likelihood (EPSS) | 5, 7 | RA-5, SI-2 |
 | VUL003 | Vulnerabilities | Critical CVSS, no observed exploitation | 5 | RA-5, SI-2 |
@@ -97,7 +104,7 @@ RBAC over-privilege across the most-starred public Helm charts.
 
 ## Documentation
 
-[Input formats](docs/input-formats.md) · [Data sources](docs/data-sources.md) ·
+[Input formats](docs/input-formats.md) · [Data sources](docs/data-sources.md) · [Policy alignment](docs/policy-alignment.md) ·
 [Analysis and scoring](docs/analysis.md) · [AWS add-on](docs/aws.md) · [Roadmap](docs/roadmap.md)
 
 ## Limitations

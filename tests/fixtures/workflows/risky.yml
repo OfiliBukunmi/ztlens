@@ -20,3 +20,8 @@ jobs:
         with:
           script: |
             const body = `${{ github.event.comment.body }}`
+  scan:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: tj-actions/changed-files@v45
+      - uses: aquasecurity/trivy-action@0.28.0

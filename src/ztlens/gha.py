@@ -59,6 +59,12 @@ register(
          "Download to a file, verify a checksum or signature, then execute.",
          "curl|wget output is executed without integrity verification.",
          "github-actions", (SCORECARD,)),
+    Rule("GHA007", "Uses an action compromised in a CISA-tracked supply-chain attack",
+         Severity.CRITICAL, (5, 7), ("SR-3", "SR-11", "SI-7", "IR-4"),
+         "Remove or replace the action, or pin to a verified safe commit SHA; check runs during the "
+         "compromise window and rotate every secret those workflows could read.",
+         "The workflow references an action whose releases were hijacked to steal CI/CD secrets.",
+         "github-actions", ("https://www.cisa.gov/known-exploited-vulnerabilities-catalog",)),
 )
 
 UNTRUSTED = re.compile(
@@ -128,8 +134,10 @@ def _write_perms(perms: Any) -> list[str]:
     return []
 
 
-def check_workflow(wf: Workflow) -> list[Finding]:
+def check_workflow(wf: Workflow, compromised: dict | None = None) -> list[Finding]:
     from .rules import RULES
+    from .threatintel import COMPROMISED_ACTIONS
+    compromised = {**(compromised or {}), **COMPROMISED_ACTIONS}
     out: list[Finding] = []
     trig = wf.triggers
     privileged = trig & {"pull_request_target", "workflow_run"}
@@ -196,6 +204,16 @@ def check_workflow(wf: Workflow) -> list[Finding]:
             if ref.startswith("./") or ref.startswith("docker://") or "@" not in ref:
                 continue
             action, version = ref.rsplit("@", 1)
+            base = "/".join(action.lower().split("/")[:2])
+            if base in compromised:
+                c = compromised[base]
+                pinned = bool(SHA.match(version))
+                out.append(Finding(RULES["GHA007"], where,
+                                   f"{base} was compromised ({c['cve']}, {c['when']}): {c['what']}",
+                                   Severity.HIGH if pinned else Severity.CRITICAL,
+                                   [ref, f"KEV: {c['cve']}"] + [f"advisory: {r}" for r in c["refs"]]
+                                   + (["pinned to a SHA: verify it predates the compromise"] if pinned else
+                                      ["mutable reference: may resolve to a malicious commit"])))
             if not SHA.match(version):
                 trusted = action.startswith(TRUSTED_OWNERS)
                 out.append(Finding(RULES["GHA003"], where,
@@ -204,8 +222,8 @@ def check_workflow(wf: Workflow) -> list[Finding]:
     return out
 
 
-def run_gha(workflows: list[Workflow]) -> list[Finding]:
-    findings = [f for wf in workflows for f in check_workflow(wf)]
+def run_gha(workflows: list[Workflow], compromised: dict | None = None) -> list[Finding]:
+    findings = [f for wf in workflows for f in check_workflow(wf, compromised)]
     # one pinning finding per action per workflow is enough
     seen, unique = set(), []
     for f in findings:
