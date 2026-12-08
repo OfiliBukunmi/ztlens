@@ -1,0 +1,12 @@
+{"SchemaVersion": 2, "ArtifactName": "example/app:1.0", "Results": [
+ {"Target": "app.jar", "Class": "lang-pkgs", "Type": "jar", "Vulnerabilities": [
+  {"VulnerabilityID": "CVE-2021-44228", "PkgName": "org.apache.logging.log4j:log4j-core", "InstalledVersion": "2.14.1", "Severity": "CRITICAL", "CVSS": {"nvd": {"V3Score": 10.0}}},
+  {"VulnerabilityID": "CVE-2022-42889", "PkgName": "org.apache.commons:commons-text", "InstalledVersion": "1.9", "Severity": "CRITICAL", "CVSS": {"nvd": {"V3Score": 9.8}}},
+  {"VulnerabilityID": "CVE-2022-22965", "PkgName": "org.springframework:spring-beans", "InstalledVersion": "5.3.17", "Severity": "CRITICAL", "CVSS": {"nvd": {"V3Score": 9.8}}},
+  {"VulnerabilityID": "CVE-2022-1471", "PkgName": "org.yaml:snakeyaml", "InstalledVersion": "1.30", "Severity": "HIGH", "CVSS": {"nvd": {"V3Score": 9.8}}},
+  {"VulnerabilityID": "GHSA-xxxx-yyyy-zzzz", "PkgName": "example", "InstalledVersion": "0.1", "Severity": "LOW"}
+ ]},
+ {"Target": "node_modules", "Class": "lang-pkgs", "Type": "npm", "Vulnerabilities": [
+  {"VulnerabilityID": "CVE-2020-8203", "PkgName": "lodash", "InstalledVersion": "4.17.15", "Severity": "HIGH", "CVSS": {"nvd": {"V3Score": 7.4}}}
+ ]}
+]}

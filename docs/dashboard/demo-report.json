@@ -1,37 +1,117 @@
 {
   "tool": "ztlens",
-  "version": "0.1.0",
-  "principals_analyzed": 7,
+  "version": "0.2.0",
+  "sources": [
+    "aws",
+    "kubernetes",
+    "vulnerability"
+  ],
+  "principals_analyzed": 18,
   "summary": {
-    "total": 13,
+    "total": 26,
     "by_severity": {
-      "critical": 1,
-      "high": 5,
-      "medium": 5,
+      "critical": 3,
+      "high": 12,
+      "medium": 9,
       "low": 2,
       "info": 0
     },
+    "by_source": {
+      "vulnerability": 4,
+      "aws": 13,
+      "kubernetes": 9
+    },
     "by_rule": {
+      "VUL001": 2,
       "ZTL005": 2,
+      "K8S001": 1,
+      "K8S002": 2,
+      "K8S003": 1,
+      "K8S005": 1,
+      "K8S007": 1,
+      "VUL002": 1,
       "ZTL001": 1,
       "ZTL002": 3,
       "ZTL007": 1,
+      "K8S004": 2,
+      "K8S006": 1,
+      "VUL003": 1,
       "ZTL003": 1,
       "ZTL004": 1,
       "ZTL008": 2,
       "ZTL006": 2
     },
     "by_nist_800_207_tenet": {
-      "3": 7,
+      "1": 1,
+      "3": 14,
       "4": 3,
-      "5": 2,
-      "6": 9,
-      "7": 2
+      "5": 6,
+      "6": 16,
+      "7": 5
     }
   },
   "findings": [
     {
+      "rule_id": "VUL001",
+      "source": "vulnerability",
+      "title": "Known exploited vulnerability (CISA KEV)",
+      "severity": "critical",
+      "principal": "org.apache.logging.log4j:log4j-core@2.14.1",
+      "message": "CVE-2021-44228 in org.apache.logging.log4j:log4j-core@2.14.1 is exploited in the wild (Apache Log4j2)",
+      "evidence": [
+        "cve: CVE-2021-44228",
+        "EPSS: 0.944 (percentile 1.00)",
+        "CVSS: 10.0",
+        "KEV added 2021-12-10, due 2021-12-24",
+        "ransomware use: Known",
+        "required action: For all affected software assets for which updates exist, the only acceptable remediation actions are: 1) Apply updates; OR 2) remove affected assets from agency networks. Temporary mitigations using one of the measures provided at https://www.cisa.gov/uscert/ed-22-02-apache-log4j-recommended-mitigation-measures are only acceptable until updates are available."
+      ],
+      "nist_800_207_tenets": [
+        5,
+        7
+      ],
+      "nist_800_53": [
+        "RA-5",
+        "SI-2",
+        "RA-3"
+      ],
+      "remediation": "Patch or mitigate first, by the KEV due date if you follow BOD 22-01; apply the vendor's required action from the catalog.",
+      "references": [
+        "https://www.cisa.gov/known-exploited-vulnerabilities-catalog"
+      ]
+    },
+    {
+      "rule_id": "VUL001",
+      "source": "vulnerability",
+      "title": "Known exploited vulnerability (CISA KEV)",
+      "severity": "critical",
+      "principal": "org.springframework:spring-beans@5.3.17",
+      "message": "CVE-2022-22965 in org.springframework:spring-beans@5.3.17 is exploited in the wild (VMware Spring Framework)",
+      "evidence": [
+        "cve: CVE-2022-22965",
+        "EPSS: 0.943 (percentile 1.00)",
+        "CVSS: 9.8",
+        "KEV added 2022-04-04, due 2022-04-25",
+        "ransomware use: Unknown",
+        "required action: Apply updates per vendor instructions."
+      ],
+      "nist_800_207_tenets": [
+        5,
+        7
+      ],
+      "nist_800_53": [
+        "RA-5",
+        "SI-2",
+        "RA-3"
+      ],
+      "remediation": "Patch or mitigate first, by the KEV due date if you follow BOD 22-01; apply the vendor's required action from the catalog.",
+      "references": [
+        "https://www.cisa.gov/known-exploited-vulnerabilities-catalog"
+      ]
+    },
+    {
       "rule_id": "ZTL005",
+      "source": "aws",
       "title": "Role trust policy too open",
       "severity": "critical",
       "principal": "arn:aws:iam::111122223333:role/open-role",
@@ -47,10 +127,175 @@
         "IA-2",
         "AC-17"
       ],
-      "remediation": "Restrict Principal to specific accounts or roles and add aws:PrincipalOrgID, sts:ExternalId or aws:SourceArn conditions."
+      "remediation": "Restrict Principal to specific accounts or roles and add aws:PrincipalOrgID, sts:ExternalId or aws:SourceArn conditions.",
+      "references": []
+    },
+    {
+      "rule_id": "K8S001",
+      "source": "kubernetes",
+      "title": "Cluster-wide wildcard or cluster-admin access",
+      "severity": "high",
+      "principal": "group:platform-ops",
+      "message": "group:platform-ops has every verb on every resource cluster-wide",
+      "evidence": [
+        "ClusterRoleBinding/ops-admin -> ClusterRole/ops-admin (cluster-wide)"
+      ],
+      "nist_800_207_tenets": [
+        3,
+        6
+      ],
+      "nist_800_53": [
+        "AC-6",
+        "AC-6(5)"
+      ],
+      "remediation": "Bind cluster-admin only to break-glass groups; give workloads namespaced Roles that list exact resources and verbs.",
+      "references": [
+        "https://kubernetes.io/docs/concepts/security/rbac-good-practices/",
+        "https://media.defense.gov/2022/Aug/29/2003066362/-1/-1/0/CTR_KUBERNETES_HARDENING_GUIDANCE_1.2_20220829.PDF"
+      ]
+    },
+    {
+      "rule_id": "K8S002",
+      "source": "kubernetes",
+      "title": "RBAC privilege escalation verb",
+      "severity": "high",
+      "principal": "serviceaccount:operators:example-operator",
+      "message": "serviceaccount:operators:example-operator can escalate on ClusterRoles",
+      "evidence": [
+        "ClusterRoleBinding/operator -> ClusterRole/operator (cluster-wide)"
+      ],
+      "nist_800_207_tenets": [
+        3,
+        6
+      ],
+      "nist_800_53": [
+        "AC-6",
+        "AC-6(10)"
+      ],
+      "remediation": "Remove escalate, bind and impersonate verbs and token/CSR approval rights from non-administrative subjects.",
+      "references": [
+        "https://kubernetes.io/docs/concepts/security/rbac-good-practices/"
+      ]
+    },
+    {
+      "rule_id": "K8S002",
+      "source": "kubernetes",
+      "title": "RBAC privilege escalation verb",
+      "severity": "high",
+      "principal": "serviceaccount:operators:example-operator",
+      "message": "serviceaccount:operators:example-operator can bind ClusterRoles",
+      "evidence": [
+        "ClusterRoleBinding/operator -> ClusterRole/operator (cluster-wide)"
+      ],
+      "nist_800_207_tenets": [
+        3,
+        6
+      ],
+      "nist_800_53": [
+        "AC-6",
+        "AC-6(10)"
+      ],
+      "remediation": "Remove escalate, bind and impersonate verbs and token/CSR approval rights from non-administrative subjects.",
+      "references": [
+        "https://kubernetes.io/docs/concepts/security/rbac-good-practices/"
+      ]
+    },
+    {
+      "rule_id": "K8S003",
+      "source": "kubernetes",
+      "title": "Can read Secrets",
+      "severity": "high",
+      "principal": "serviceaccount:operators:example-operator",
+      "message": "serviceaccount:operators:example-operator can read Secrets in every namespace",
+      "evidence": [
+        "ClusterRoleBinding/operator -> ClusterRole/operator (cluster-wide)"
+      ],
+      "nist_800_207_tenets": [
+        1,
+        3
+      ],
+      "nist_800_53": [
+        "AC-6",
+        "SC-28"
+      ],
+      "remediation": "Limit get/list/watch on secrets to named resources (resourceNames) in the workload's own namespace; list and watch reveal every secret's contents.",
+      "references": [
+        "https://kubernetes.io/docs/concepts/security/rbac-good-practices/"
+      ]
+    },
+    {
+      "rule_id": "K8S005",
+      "source": "kubernetes",
+      "title": "Anonymous or all-authenticated access",
+      "severity": "high",
+      "principal": "group:system:authenticated",
+      "message": "system:authenticated is granted non-discovery permissions",
+      "evidence": [
+        "ClusterRoleBinding/everyone-view -> ClusterRole/viewer (cluster-wide)"
+      ],
+      "nist_800_207_tenets": [
+        6
+      ],
+      "nist_800_53": [
+        "AC-3",
+        "IA-2",
+        "AC-14"
+      ],
+      "remediation": "Remove bindings to system:anonymous, system:unauthenticated and system:authenticated except the built-in discovery roles.",
+      "references": [
+        "https://media.defense.gov/2022/Aug/29/2003066362/-1/-1/0/CTR_KUBERNETES_HARDENING_GUIDANCE_1.2_20220829.PDF"
+      ]
+    },
+    {
+      "rule_id": "K8S007",
+      "source": "kubernetes",
+      "title": "Node proxy or kubelet access",
+      "severity": "high",
+      "principal": "serviceaccount:operators:example-operator",
+      "message": "serviceaccount:operators:example-operator can use nodes/proxy",
+      "evidence": [
+        "ClusterRoleBinding/operator -> ClusterRole/operator (cluster-wide)"
+      ],
+      "nist_800_207_tenets": [
+        6
+      ],
+      "nist_800_53": [
+        "AC-6",
+        "AC-3"
+      ],
+      "remediation": "Remove access to nodes/proxy; it bypasses audit logging and admission control when talking to the kubelet.",
+      "references": [
+        "https://kubernetes.io/docs/concepts/security/rbac-good-practices/"
+      ]
+    },
+    {
+      "rule_id": "VUL002",
+      "source": "vulnerability",
+      "title": "High exploitation likelihood (EPSS)",
+      "severity": "high",
+      "principal": "org.apache.commons:commons-text@1.9",
+      "message": "CVE-2022-42889 in org.apache.commons:commons-text@1.9 has a 93% chance of exploitation activity in the next 30 days",
+      "evidence": [
+        "cve: CVE-2022-42889",
+        "EPSS: 0.930 (percentile 1.00)",
+        "CVSS: 9.8"
+      ],
+      "nist_800_207_tenets": [
+        5,
+        7
+      ],
+      "nist_800_53": [
+        "RA-5",
+        "SI-2"
+      ],
+      "remediation": "Schedule in the next patch cycle; EPSS at or above the threshold means exploitation activity is likely within 30 days.",
+      "references": [
+        "https://www.first.org/epss/"
+      ]
     },
     {
       "rule_id": "ZTL001",
+      "source": "aws",
       "title": "Effective full administrator access",
       "severity": "high",
       "principal": "arn:aws:iam::111122223333:user/alice",
@@ -67,10 +312,12 @@
         "AC-6",
         "AC-6(5)"
       ],
-      "remediation": "Replace Action '*' / Resource '*' grants with task-scoped policies; reserve administrator access for break-glass roles with MFA and session limits."
+      "remediation": "Replace Action '*' / Resource '*' grants with task-scoped policies; reserve administrator access for break-glass roles with MFA and session limits.",
+      "references": []
     },
     {
       "rule_id": "ZTL002",
+      "source": "aws",
       "title": "Potential privilege escalation path",
       "severity": "high",
       "principal": "arn:aws:iam::111122223333:role/ci-deployer",
@@ -87,10 +334,12 @@
         "AC-6(10)",
         "AC-3"
       ],
-      "remediation": "Remove one action from the path, scope iam:PassRole to specific role ARNs, or deny the path with a permissions boundary or SCP."
+      "remediation": "Remove one action from the path, scope iam:PassRole to specific role ARNs, or deny the path with a permissions boundary or SCP.",
+      "references": []
     },
     {
       "rule_id": "ZTL002",
+      "source": "aws",
       "title": "Potential privilege escalation path",
       "severity": "high",
       "principal": "arn:aws:iam::111122223333:role/ci-deployer",
@@ -107,10 +356,12 @@
         "AC-6(10)",
         "AC-3"
       ],
-      "remediation": "Remove one action from the path, scope iam:PassRole to specific role ARNs, or deny the path with a permissions boundary or SCP."
+      "remediation": "Remove one action from the path, scope iam:PassRole to specific role ARNs, or deny the path with a permissions boundary or SCP.",
+      "references": []
     },
     {
       "rule_id": "ZTL002",
+      "source": "aws",
       "title": "Potential privilege escalation path",
       "severity": "high",
       "principal": "arn:aws:iam::111122223333:user/bob",
@@ -128,10 +379,12 @@
         "AC-6(10)",
         "AC-3"
       ],
-      "remediation": "Remove one action from the path, scope iam:PassRole to specific role ARNs, or deny the path with a permissions boundary or SCP."
+      "remediation": "Remove one action from the path, scope iam:PassRole to specific role ARNs, or deny the path with a permissions boundary or SCP.",
+      "references": []
     },
     {
       "rule_id": "ZTL007",
+      "source": "aws",
       "title": "Required access blocked by guardrail",
       "severity": "high",
       "principal": "arn:aws:iam::111122223333:role/app-role",
@@ -148,10 +401,106 @@
         "CM-4",
         "AC-3"
       ],
-      "remediation": "Adjust the blocking SCP, RCP, boundary or identity policy, or update the workload's declared requirements, before deploying the change."
+      "remediation": "Adjust the blocking SCP, RCP, boundary or identity policy, or update the workload's declared requirements, before deploying the change.",
+      "references": []
+    },
+    {
+      "rule_id": "K8S004",
+      "source": "kubernetes",
+      "title": "Can execute into or create workloads",
+      "severity": "medium",
+      "principal": "serviceaccount:shop:default",
+      "message": "serviceaccount:shop:default can exec into or create workloads",
+      "evidence": [
+        "RoleBinding/deployer -> Role/deployer (namespace shop)"
+      ],
+      "nist_800_207_tenets": [
+        3,
+        6
+      ],
+      "nist_800_53": [
+        "AC-6",
+        "CM-7"
+      ],
+      "remediation": "Restrict pods/exec, pods/attach and workload creation to deployment pipelines; enforce Pod Security Admission 'restricted' so created pods cannot escalate.",
+      "references": [
+        "https://kubernetes.io/docs/concepts/security/rbac-good-practices/",
+        "https://media.defense.gov/2022/Aug/29/2003066362/-1/-1/0/CTR_KUBERNETES_HARDENING_GUIDANCE_1.2_20220829.PDF"
+      ]
+    },
+    {
+      "rule_id": "K8S004",
+      "source": "kubernetes",
+      "title": "Can execute into or create workloads",
+      "severity": "medium",
+      "principal": "user:dev@example.com",
+      "message": "user:dev@example.com can exec into or create workloads",
+      "evidence": [
+        "RoleBinding/deployer -> Role/deployer (namespace shop)"
+      ],
+      "nist_800_207_tenets": [
+        3,
+        6
+      ],
+      "nist_800_53": [
+        "AC-6",
+        "CM-7"
+      ],
+      "remediation": "Restrict pods/exec, pods/attach and workload creation to deployment pipelines; enforce Pod Security Admission 'restricted' so created pods cannot escalate.",
+      "references": [
+        "https://kubernetes.io/docs/concepts/security/rbac-good-practices/",
+        "https://media.defense.gov/2022/Aug/29/2003066362/-1/-1/0/CTR_KUBERNETES_HARDENING_GUIDANCE_1.2_20220829.PDF"
+      ]
+    },
+    {
+      "rule_id": "K8S006",
+      "source": "kubernetes",
+      "title": "Default service account has permissions",
+      "severity": "medium",
+      "principal": "serviceaccount:shop:default",
+      "message": "default service account in namespace shop has RBAC permissions",
+      "evidence": [
+        "RoleBinding/deployer -> Role/deployer (namespace shop)"
+      ],
+      "nist_800_207_tenets": [
+        3
+      ],
+      "nist_800_53": [
+        "AC-6",
+        "IA-9"
+      ],
+      "remediation": "Create a dedicated service account per workload and set automountServiceAccountToken: false on the default account.",
+      "references": [
+        "https://media.defense.gov/2022/Aug/29/2003066362/-1/-1/0/CTR_KUBERNETES_HARDENING_GUIDANCE_1.2_20220829.PDF"
+      ]
+    },
+    {
+      "rule_id": "VUL003",
+      "source": "vulnerability",
+      "title": "Critical severity, low observed exploitation",
+      "severity": "medium",
+      "principal": "org.yaml:snakeyaml@1.30",
+      "message": "CVE-2022-1471 in org.yaml:snakeyaml@1.30 is critical (CVSS 9.8) but not known to be exploited",
+      "evidence": [
+        "cve: CVE-2022-1471",
+        "EPSS: 0.008 (percentile 0.75)",
+        "CVSS: 9.8"
+      ],
+      "nist_800_207_tenets": [
+        5
+      ],
+      "nist_800_53": [
+        "RA-5",
+        "SI-2"
+      ],
+      "remediation": "Patch on the normal cadence; monitor KEV and EPSS for changes.",
+      "references": [
+        "https://nvd.nist.gov/vuln-metrics/cvss"
+      ]
     },
     {
       "rule_id": "ZTL003",
+      "source": "aws",
       "title": "Service-wide wildcard on all resources",
       "severity": "medium",
       "principal": "arn:aws:iam::111122223333:user/bob",
@@ -166,10 +515,12 @@
       "nist_800_53": [
         "AC-6"
       ],
-      "remediation": "Enumerate the actions the workload uses (e.g. from CloudTrail or IAM last-accessed data) and scope Resource to specific ARNs."
+      "remediation": "Enumerate the actions the workload uses (e.g. from CloudTrail or IAM last-accessed data) and scope Resource to specific ARNs.",
+      "references": []
     },
     {
       "rule_id": "ZTL004",
+      "source": "aws",
       "title": "Allow with NotAction or NotResource",
       "severity": "medium",
       "principal": "arn:aws:iam::111122223333:role/ci-deployer",
@@ -185,10 +536,12 @@
         "AC-6",
         "AC-3"
       ],
-      "remediation": "Rewrite as an explicit Allow list; NotAction with Allow grants every current and future action not listed."
+      "remediation": "Rewrite as an explicit Allow list; NotAction with Allow grants every current and future action not listed.",
+      "references": []
     },
     {
       "rule_id": "ZTL005",
+      "source": "aws",
       "title": "Role trust policy too open",
       "severity": "medium",
       "principal": "arn:aws:iam::111122223333:role/vendor-role",
@@ -204,10 +557,12 @@
         "IA-2",
         "AC-17"
       ],
-      "remediation": "Restrict Principal to specific accounts or roles and add aws:PrincipalOrgID, sts:ExternalId or aws:SourceArn conditions."
+      "remediation": "Restrict Principal to specific accounts or roles and add aws:PrincipalOrgID, sts:ExternalId or aws:SourceArn conditions.",
+      "references": []
     },
     {
       "rule_id": "ZTL008",
+      "source": "aws",
       "title": "Security telemetry can be disabled",
       "severity": "medium",
       "principal": "arn:aws:iam::111122223333:role/ci-deployer",
@@ -228,10 +583,12 @@
         "AU-6",
         "SI-4"
       ],
-      "remediation": "Deny these actions in an SCP for all principals except a dedicated security role."
+      "remediation": "Deny these actions in an SCP for all principals except a dedicated security role.",
+      "references": []
     },
     {
       "rule_id": "ZTL008",
+      "source": "aws",
       "title": "Security telemetry can be disabled",
       "severity": "medium",
       "principal": "arn:aws:iam::111122223333:user/alice",
@@ -252,10 +609,12 @@
         "AU-6",
         "SI-4"
       ],
-      "remediation": "Deny these actions in an SCP for all principals except a dedicated security role."
+      "remediation": "Deny these actions in an SCP for all principals except a dedicated security role.",
+      "references": []
     },
     {
       "rule_id": "ZTL006",
+      "source": "aws",
       "title": "Long-lived IAM user with permissions",
       "severity": "low",
       "principal": "arn:aws:iam::111122223333:user/alice",
@@ -273,10 +632,12 @@
         "IA-5",
         "AC-2"
       ],
-      "remediation": "Move humans to federated SSO and workloads to IAM roles so access is granted per session with temporary credentials."
+      "remediation": "Move humans to federated SSO and workloads to IAM roles so access is granted per session with temporary credentials.",
+      "references": []
     },
     {
       "rule_id": "ZTL006",
+      "source": "aws",
       "title": "Long-lived IAM user with permissions",
       "severity": "low",
       "principal": "arn:aws:iam::111122223333:user/bob",
@@ -294,7 +655,8 @@
         "IA-5",
         "AC-2"
       ],
-      "remediation": "Move humans to federated SSO and workloads to IAM roles so access is granted per session with temporary credentials."
+      "remediation": "Move humans to federated SSO and workloads to IAM roles so access is granted per session with temporary credentials.",
+      "references": []
     }
   ],
   "warnings": []

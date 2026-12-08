@@ -4,13 +4,13 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "ztlens"
-version = "0.1.0"
-description = "Offline Zero Trust analysis of AWS IAM, SCP and permissions-boundary policies, mapped to NIST SP 800-207."
+version = "0.2.0"
+description = "Zero Trust analysis of AWS IAM, Kubernetes RBAC and public vulnerability data (CISA KEV, FIRST EPSS, NVD), mapped to NIST SP 800-207."
 readme = "README.md"
 requires-python = ">=3.10"
 license = "Apache-2.0"
 authors = [{ name = "Bukunmi Ofili" }]
-keywords = ["zero-trust", "iam", "aws", "cloud-security", "scp", "nist-800-207", "least-privilege", "sarif"]
+keywords = ["zero-trust", "iam", "aws", "kubernetes", "rbac", "cisa-kev", "epss", "nvd", "vulnerability-management", "cloud-security", "scp", "nist-800-207", "least-privilege", "sarif"]
 classifiers = [
   "Programming Language :: Python :: 3",
   "Topic :: Security",
@@ -20,7 +20,8 @@ classifiers = [
 dependencies = []
 
 [project.optional-dependencies]
-dev = ["pytest>=8"]
+yaml = ["PyYAML>=6"]
+dev = ["pytest>=8", "PyYAML>=6"]
 
 [project.scripts]
 ztlens = "ztlens.cli:main"
