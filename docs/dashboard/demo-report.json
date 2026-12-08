@@ -2904,8 +2904,8 @@
       "source": "dependencies",
       "title": "Vulnerable open-source dependency (OSV)",
       "severity": "medium",
-      "principal": "%40cyclonedx/cyclonedx-npm@4.2.1",
-      "message": "CVE-2026-71538 affects %40cyclonedx/cyclonedx-npm@4.2.1: @cyclonedx/cyclonedx-npm: Shell Injection via Unsanitized --workspace Argument on Windows",
+      "principal": "@cyclonedx/cyclonedx-npm@4.2.1",
+      "message": "CVE-2026-71538 affects @cyclonedx/cyclonedx-npm@4.2.1: @cyclonedx/cyclonedx-npm: Shell Injection via Unsanitized --workspace Argument on Windows",
       "evidence": [
         "cve: CVE-2026-71538",
         "advisory: GHSA-q69g-4hcv-6jg4",
@@ -2949,8 +2949,8 @@
       "source": "dependencies",
       "title": "Vulnerable open-source dependency (OSV)",
       "severity": "medium",
-      "principal": "%40cyclonedx/cyclonedx-npm@4.2.1",
-      "message": "CVE-2026-55849 affects %40cyclonedx/cyclonedx-npm@4.2.1: @cyclonedx/cyclonedx-npm: Shell Injection via Unsanitized --workspace Argument",
+      "principal": "@cyclonedx/cyclonedx-npm@4.2.1",
+      "message": "CVE-2026-55849 affects @cyclonedx/cyclonedx-npm@4.2.1: @cyclonedx/cyclonedx-npm: Shell Injection via Unsanitized --workspace Argument",
       "evidence": [
         "cve: CVE-2026-55849",
         "advisory: GHSA-v75r-vx73-82pj",
@@ -2994,8 +2994,8 @@
       "source": "dependencies",
       "title": "Vulnerable open-source dependency (OSV)",
       "severity": "medium",
-      "principal": "%40fastify/busboy@2.1.1",
-      "message": "CVE-2026-19481 affects %40fastify/busboy@2.1.1: @fastify/busboy vulnerable to Denial of Service via prototype-named multipart part header",
+      "principal": "@fastify/busboy@2.1.1",
+      "message": "CVE-2026-19481 affects @fastify/busboy@2.1.1: @fastify/busboy vulnerable to Denial of Service via prototype-named multipart part header",
       "evidence": [
         "cve: CVE-2026-19481",
         "advisory: GHSA-x8mw-p69m-v3mx",
@@ -11146,8 +11146,8 @@
       "source": "dependencies",
       "title": "Vulnerable open-source dependency (OSV)",
       "severity": "low",
-      "principal": "%40fastify/busboy@2.1.1",
-      "message": "CVE-2026-74866 affects %40fastify/busboy@2.1.1: @fastify/busboy vulnerable to CRLF injection via multipart Content-Disposition filename and name",
+      "principal": "@fastify/busboy@2.1.1",
+      "message": "CVE-2026-74866 affects @fastify/busboy@2.1.1: @fastify/busboy vulnerable to CRLF injection via multipart Content-Disposition filename and name",
       "evidence": [
         "cve: CVE-2026-74866",
         "advisory: GHSA-gxm5-99cw-xjw9",
@@ -17710,8 +17710,8 @@
       "source": "dependencies",
       "title": "Vulnerable open-source dependency (OSV)",
       "severity": "info",
-      "principal": "%40tootallnate/once@1.1.2",
-      "message": "CVE-2026-3449 affects %40tootallnate/once@1.1.2: @tootallnate/once vulnerable to Incorrect Control Flow Scoping",
+      "principal": "@tootallnate/once@1.1.2",
+      "message": "CVE-2026-3449 affects @tootallnate/once@1.1.2: @tootallnate/once vulnerable to Incorrect Control Flow Scoping",
       "evidence": [
         "cve: CVE-2026-3449",
         "advisory: GHSA-vpq2-c234-7xj6",
@@ -18703,7 +18703,13 @@
     "kubernetes-goat/scenarios/metadata-db/templates/ingress.yaml: skipped, not valid YAML (templated or malformed): ParserError"
   ],
   "posture": {
-    "score": 94.1,
+    "score": 57.6,
+    "score_by_source": {
+      "kubernetes": 40.0,
+      "github-actions": 60.6,
+      "dependencies": 95.6,
+      "aws": 34.3
+    },
     "risk_points": 694.0,
     "subjects": 1171,
     "risk_points_by_source": {
@@ -18777,7 +18783,7 @@
     ]
   },
   "demo_sources": {
-    "generated": "2026-12-08 21:33 UTC",
+    "generated": "2026-12-08 21:37 UTC",
     "inputs": [
       {
         "source": "github-actions",
