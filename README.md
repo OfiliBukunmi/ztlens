@@ -19,7 +19,7 @@ ztlens runs entirely on JSON you export yourself. It needs no cloud credentials 
 
 ```bash
 pip install ztlens          # once published; until then:
-pip install git+https://github.com/OWNER/ztlens
+pip install git+https://github.com/OfiliBukunmi/ztlens
 ```
 
 ## Quick start
@@ -52,7 +52,7 @@ Outputs: JSON, Markdown, and SARIF 2.1.0 for GitHub code scanning.
 ## In CI
 
 ```yaml
-- uses: OWNER/ztlens@v0.1.0
+- uses: OfiliBukunmi/ztlens@v0.1.0
   with:
     iam: exports/iam.json
     org: exports/org.json
