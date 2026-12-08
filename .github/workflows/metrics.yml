@@ -1,0 +1,24 @@
+name: adoption-metrics
+on:
+  schedule:
+    - cron: "0 6 * * 1"   # weekly, Monday 06:00 UTC
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  snapshot:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: python scripts/adoption_metrics.py "${{ github.repository }}"
+        env:
+          GITHUB_TOKEN: ${{ secrets.METRICS_TOKEN || secrets.GITHUB_TOKEN }}
+      - run: |
+          git config user.name "ztlens-metrics"
+          git config user.email "actions@users.noreply.github.com"
+          git add metrics/adoption.csv
+          git commit -m "metrics: weekly snapshot" || exit 0
+          git push

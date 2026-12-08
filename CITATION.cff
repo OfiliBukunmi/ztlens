@@ -1,0 +1,11 @@
+cff-version: 1.2.0
+message: "If you use ztlens in research or practice, please cite it as below."
+title: "ztlens: Offline Zero Trust analysis of cloud IAM and guardrail policies"
+authors:
+  - family-names: Ofili
+    given-names: Bukunmi Temiloluwa
+version: 0.1.0
+date-released: 2026-12-08
+license: Apache-2.0
+repository-code: "https://github.com/OWNER/ztlens"
+keywords: [zero trust, IAM, cloud security, NIST SP 800-207, least privilege]

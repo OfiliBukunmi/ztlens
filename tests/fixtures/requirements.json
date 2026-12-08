@@ -1,0 +1,5 @@
+{"requirements": [
+  {"principal": "ci-deployer", "actions": ["cloudformation:CreateStack", "ec2:RunInstances", "s3:PutObject"]},
+  {"principal": "app-role", "actions": ["dynamodb:PutItem"], "resources": ["arn:aws:dynamodb:us-east-1:111122223333:table/orders"]},
+  {"principal": "app-role", "actions": ["s3:PutObject"]}
+]}

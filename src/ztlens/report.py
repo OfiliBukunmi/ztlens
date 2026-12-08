@@ -1,0 +1,102 @@
+"""Output formats: JSON, SARIF 2.1.0 (GitHub code scanning) and Markdown."""
+
+from __future__ import annotations
+
+import json
+from collections import Counter
+
+from . import __version__
+from .rules import RULES, TENETS, Finding, Severity
+
+_SARIF_LEVEL = {
+    Severity.CRITICAL: "error", Severity.HIGH: "error",
+    Severity.MEDIUM: "warning", Severity.LOW: "note", Severity.INFO: "note",
+}
+_SECURITY_SCORE = {Severity.CRITICAL: "9.5", Severity.HIGH: "8.0", Severity.MEDIUM: "5.5",
+                   Severity.LOW: "3.0", Severity.INFO: "0.0"}
+
+
+def summary(findings: list[Finding]) -> dict:
+    by_sev = Counter(f.severity.value for f in findings)
+    by_tenet: Counter = Counter()
+    for f in findings:
+        for t in f.rule.tenets:
+            by_tenet[t] += 1
+    return {
+        "total": len(findings),
+        "by_severity": {s.value: by_sev.get(s.value, 0) for s in Severity},
+        "by_rule": dict(Counter(f.rule.id for f in findings)),
+        "by_nist_800_207_tenet": {str(k): by_tenet[k] for k in sorted(by_tenet)},
+    }
+
+
+def to_json(findings: list[Finding], warnings: list[str], principals: int) -> str:
+    return json.dumps({
+        "tool": "ztlens", "version": __version__,
+        "principals_analyzed": principals,
+        "summary": summary(findings),
+        "findings": [f.to_dict() for f in findings],
+        "warnings": warnings,
+    }, indent=2)
+
+
+def to_sarif(findings: list[Finding], source_file: str = "iam-authorization-details.json") -> str:
+    rules = [{
+        "id": r.id,
+        "name": r.title.replace(" ", ""),
+        "shortDescription": {"text": r.title},
+        "fullDescription": {"text": r.description},
+        "help": {"text": r.remediation},
+        "properties": {
+            "tags": ["security", "iam", "zero-trust"]
+            + [f"NIST-800-207-T{t}" for t in r.tenets] + [f"NIST-800-53-{c}" for c in r.nist_800_53],
+            "security-severity": _SECURITY_SCORE[r.severity],
+        },
+    } for r in RULES.values()]
+    results = [{
+        "ruleId": f.rule.id,
+        "level": _SARIF_LEVEL[f.severity],
+        "message": {"text": f"{f.message}. Evidence: {'; '.join(f.evidence)}"},
+        "locations": [{
+            "physicalLocation": {"artifactLocation": {"uri": source_file},
+                                 "region": {"startLine": 1}},
+            "logicalLocations": [{"fullyQualifiedName": f.principal, "kind": "principal"}],
+        }],
+        "partialFingerprints": {"ztlens/v1": f"{f.rule.id}:{f.principal}:{f.message}"},
+        "properties": {"security-severity": _SECURITY_SCORE[f.severity]},
+    } for f in findings]
+    return json.dumps({
+        "$schema": "https://json.schemastore.org/sarif-2.1.0.json",
+        "version": "2.1.0",
+        "runs": [{
+            "tool": {"driver": {
+                "name": "ztlens", "version": __version__,
+                "informationUri": "https://github.com/OWNER/ztlens",
+                "rules": rules,
+            }},
+            "results": results,
+        }],
+    }, indent=2)
+
+
+def to_markdown(findings: list[Finding], warnings: list[str], principals: int) -> str:
+    s = summary(findings)
+    lines = ["# ztlens Zero Trust IAM report", "",
+             f"Principals analyzed: **{principals}**. Findings: **{s['total']}**.", "",
+             "| Severity | Count |", "|---|---|"]
+    lines += [f"| {k} | {v} |" for k, v in s["by_severity"].items() if v]
+    lines += ["", "## Findings by NIST SP 800-207 tenet", ""]
+    for t, n in s["by_nist_800_207_tenet"].items():
+        lines.append(f"- Tenet {t} ({TENETS[int(t)]}): {n}")
+    lines += ["", "## Findings", ""]
+    for f in findings:
+        lines.append(f"### [{f.severity.value.upper()}] {f.rule.id} {f.rule.title}")
+        lines.append(f"- Principal: `{f.principal}`")
+        lines.append(f"- {f.message}")
+        for e in f.evidence:
+            lines.append(f"  - {e}")
+        lines.append(f"- Fix: {f.rule.remediation}")
+        lines.append("")
+    if warnings:
+        lines += ["## Warnings", ""] + [f"- {w}" for w in warnings]
+    return "\n".join(lines) + "\n"

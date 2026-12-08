@@ -1,0 +1,44 @@
+{
+  "UserDetailList": [
+    {"UserName": "alice", "Arn": "arn:aws:iam::111122223333:user/alice", "GroupList": ["Admins"],
+     "UserPolicyList": [], "AttachedManagedPolicies": []},
+    {"UserName": "bob", "Arn": "arn:aws:iam::111122223333:user/bob", "GroupList": [],
+     "UserPolicyList": [{"PolicyName": "dev-access", "PolicyDocument": "%7B%22Version%22%3A%222012-10-17%22%2C%22Statement%22%3A%5B%7B%22Effect%22%3A%22Allow%22%2C%22Action%22%3A%5B%22iam%3APassRole%22%2C%22ec2%3ARunInstances%22%5D%2C%22Resource%22%3A%22%2A%22%7D%2C%7B%22Effect%22%3A%22Allow%22%2C%22Action%22%3A%22s3%3A%2A%22%2C%22Resource%22%3A%22%2A%22%7D%5D%7D"}],
+     "AttachedManagedPolicies": []}
+  ],
+  "GroupDetailList": [
+    {"GroupName": "Admins", "Arn": "arn:aws:iam::111122223333:group/Admins", "GroupPolicyList": [],
+     "AttachedManagedPolicies": [{"PolicyName": "AdministratorAccess", "PolicyArn": "arn:aws:iam::aws:policy/AdministratorAccess"}]}
+  ],
+  "RoleDetailList": [
+    {"RoleName": "app-role", "Arn": "arn:aws:iam::111122223333:role/app-role",
+     "AssumeRolePolicyDocument": {"Version": "2012-10-17", "Statement": [{"Effect": "Allow", "Principal": {"Service": "lambda.amazonaws.com"}, "Action": "sts:AssumeRole"}]},
+     "RolePolicyList": [{"PolicyName": "app", "PolicyDocument": {"Version": "2012-10-17", "Statement": [
+        {"Effect": "Allow", "Action": ["dynamodb:GetItem", "dynamodb:PutItem"], "Resource": "arn:aws:dynamodb:us-east-1:111122223333:table/orders"},
+        {"Effect": "Allow", "Action": ["iam:PassRole", "lambda:CreateFunction", "lambda:InvokeFunction"], "Resource": "*"}]}}],
+     "AttachedManagedPolicies": [],
+     "PermissionsBoundary": {"PermissionsBoundaryType": "Policy", "PermissionsBoundaryArn": "arn:aws:iam::111122223333:policy/app-boundary"}},
+    {"RoleName": "vendor-role", "Arn": "arn:aws:iam::111122223333:role/vendor-role",
+     "AssumeRolePolicyDocument": {"Version": "2012-10-17", "Statement": [{"Effect": "Allow", "Principal": {"AWS": "arn:aws:iam::444455556666:root"}, "Action": "sts:AssumeRole"}]},
+     "RolePolicyList": [], "AttachedManagedPolicies": [{"PolicyName": "ReadOnlyS3", "PolicyArn": "arn:aws:iam::111122223333:policy/ReadOnlyS3"}]},
+    {"RoleName": "partner-role", "Arn": "arn:aws:iam::111122223333:role/partner-role",
+     "AssumeRolePolicyDocument": {"Version": "2012-10-17", "Statement": [{"Effect": "Allow", "Principal": {"AWS": "arn:aws:iam::444455556666:root"}, "Action": "sts:AssumeRole", "Condition": {"StringEquals": {"sts:ExternalId": "abc"}}}]},
+     "RolePolicyList": [], "AttachedManagedPolicies": [{"PolicyName": "ReadOnlyS3", "PolicyArn": "arn:aws:iam::111122223333:policy/ReadOnlyS3"}]},
+    {"RoleName": "open-role", "Arn": "arn:aws:iam::111122223333:role/open-role",
+     "AssumeRolePolicyDocument": {"Version": "2012-10-17", "Statement": [{"Effect": "Allow", "Principal": "*", "Action": "sts:AssumeRole"}]},
+     "RolePolicyList": [], "AttachedManagedPolicies": []},
+    {"RoleName": "ci-deployer", "Arn": "arn:aws:iam::111122223333:role/ci-deployer",
+     "AssumeRolePolicyDocument": {"Version": "2012-10-17", "Statement": [{"Effect": "Allow", "Principal": {"Federated": "arn:aws:iam::111122223333:oidc-provider/token.actions.githubusercontent.com"}, "Action": "sts:AssumeRoleWithWebIdentity", "Condition": {"StringLike": {"token.actions.githubusercontent.com:sub": "repo:example/app:*"}}}]},
+     "RolePolicyList": [{"PolicyName": "deploy", "PolicyDocument": {"Version": "2012-10-17", "Statement": [
+        {"Effect": "Allow", "NotAction": ["iam:*", "organizations:*"], "Resource": "*"}]}}],
+     "AttachedManagedPolicies": []}
+  ],
+  "Policies": [
+    {"PolicyName": "AdministratorAccess", "Arn": "arn:aws:iam::aws:policy/AdministratorAccess", "DefaultVersionId": "v1",
+     "PolicyVersionList": [{"VersionId": "v1", "IsDefaultVersion": true, "Document": {"Version": "2012-10-17", "Statement": [{"Effect": "Allow", "Action": "*", "Resource": "*"}]}}]},
+    {"PolicyName": "app-boundary", "Arn": "arn:aws:iam::111122223333:policy/app-boundary", "DefaultVersionId": "v1",
+     "PolicyVersionList": [{"VersionId": "v1", "IsDefaultVersion": true, "Document": {"Version": "2012-10-17", "Statement": [{"Effect": "Allow", "Action": ["dynamodb:*", "lambda:InvokeFunction", "logs:*"], "Resource": "*"}]}}]},
+    {"PolicyName": "ReadOnlyS3", "Arn": "arn:aws:iam::111122223333:policy/ReadOnlyS3", "DefaultVersionId": "v1",
+     "PolicyVersionList": [{"VersionId": "v1", "IsDefaultVersion": true, "Document": {"Version": "2012-10-17", "Statement": [{"Effect": "Allow", "Action": ["s3:GetObject", "s3:ListBucket"], "Resource": ["arn:aws:s3:::reports", "arn:aws:s3:::reports/*"]}]}}]}
+  ]
+}

@@ -1,0 +1,9 @@
+{
+  "scp_layers": [
+    {"name": "root", "policies": [{"name": "FullAWSAccess", "document": {"Version": "2012-10-17", "Statement": [{"Effect": "Allow", "Action": "*", "Resource": "*"}]}}]},
+    {"name": "ou-workloads", "policies": [
+      {"name": "FullAWSAccess", "document": {"Version": "2012-10-17", "Statement": [{"Effect": "Allow", "Action": "*", "Resource": "*"}]}},
+      {"name": "protect-telemetry", "document": {"Version": "2012-10-17", "Statement": [{"Sid": "NoLogTampering", "Effect": "Deny", "Action": ["cloudtrail:StopLogging", "cloudtrail:DeleteTrail", "guardduty:DeleteDetector", "config:StopConfigurationRecorder", "organizations:LeaveOrganization"], "Resource": "*"}]}}
+    ]}
+  ]
+}
