@@ -85,7 +85,7 @@ fetch("adoption.json",{cache:"no-store"}).then(r=>r.json()).then(draw).catch(()=
 function draw(d){
   const C=d.connected||{}, T=d.totals||{}, G=d.github||{};
   $("sub").innerHTML=`Measured values only, updated daily. As of <b>${esc(d.as_of)}</b>${d.first_day?`; history since ${esc(d.first_day)}`:""}.`;
-  const tile=(v,k,ok)=>`<div class="tile"><div class="v">${ok?fmt(v):"–"}</div><div class="k">${k}${ok?"":" <small>(not connected yet)</small>"}</div></div>`;
+  const tile=(v,k,ok)=>`<div class="tile"><div class="v">${ok?fmt(v):"–"}</div><div class="k">${k}${ok?"":" <small>(not available yet)</small>"}</div></div>`;
   $("tiles").innerHTML=[tile(T.github_views,"GitHub repository views",C.github_traffic),tile(T.repo_clones,"Repository clones",C.github_traffic),
     tile(T.pypi_downloads,"PyPI downloads",C.pypi),tile(T.website_visitors,"Website visitors",C.website),
     tile(G.stars,"GitHub stars",true),tile(G.forks,"Forks",true)].join("");
@@ -112,6 +112,7 @@ function draw(d){
     "GitHub only keeps 14 days of traffic, so views and clones are counted from the day collection started.",
     "Website visitors are counted by GoatCounter without cookies or personal data."];
   if(!C.github_traffic)notes.push("GitHub views and clones are not connected yet: they need a read-only repository token.");
+  if(!C.pypi)notes.push("PyPI downloads are not available yet: pypistats.org starts listing a new package a few days after its first downloads.");
   if(!C.website)notes.push("Website visitors are not connected yet: they need a GoatCounter API key.");
   $("notes").innerHTML=notes.map(esc).join(" ");
 }
