@@ -107,6 +107,14 @@ riskiest subjects and, when history is merged in, the score over time.
 [`research/`](research/) holds reproducible studies that apply ztlens to public data, starting with
 RBAC over-privilege across the most-starred public Helm charts.
 
+The Helm study is published as:
+
+> Ofili, B. (2026). *Who Can Read the Secrets? Measuring Kubernetes RBAC Privileges Requested by
+> Popular Helm Charts* (v1). Zenodo. https://doi.org/10.5281/zenodo.24989122
+
+Of 113 popular charts that ship RBAC, 77.9% request at least one permission flagged by ztlens, most often
+read access to Secrets (64.6%). Aggregate results: [`research/results/`](research/results/).
+
 ## Documentation
 
 [Input formats](docs/input-formats.md) · [Data sources](docs/data-sources.md) · [Policy alignment](docs/policy-alignment.md) ·
