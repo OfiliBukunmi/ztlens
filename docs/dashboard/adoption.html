@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ztlens adoption</title>
+<style>
+.viz-root{color-scheme:light;--page:#f9f9f9;--surface-1:#fff;--text-primary:#191919;--text-secondary:#666;--grid:#e7e7e7;--seq:#257de0;
+ --critical:#dc3c3d;--serious:#f18a59;--warning:#fbb315;--low:#84b9f3;--info:#cfcfcf}
+@media (prefers-color-scheme:dark){:root:where(:not([data-theme="light"])) .viz-root{color-scheme:dark;--page:#0b0b0b;--surface-1:#191919;--text-primary:#efefef;--text-secondary:#9c9c9c;--grid:#303030;--seq:#338ced;--low:#1b64be;--info:#555}}
+:root[data-theme="dark"] .viz-root{color-scheme:dark;--page:#0b0b0b;--surface-1:#191919;--text-primary:#efefef;--text-secondary:#9c9c9c;--grid:#303030;--seq:#338ced;--low:#1b64be;--info:#555}
+*{box-sizing:border-box}
+body{margin:0}
+.viz-root{background:var(--page);color:var(--text-primary);font:14px/1.45 system-ui,-apple-system,Segoe UI,sans-serif;min-height:100vh;padding:24px}
+main{max-width:1100px;margin:0 auto}
+h1{font-size:22px;margin:0 0 4px}
+.sub{color:var(--text-secondary);margin:0 0 20px}
+.bar-row{display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin-bottom:20px}
+button,label.file,select,input{font:inherit;padding:6px 12px;border-radius:6px;border:1px solid var(--grid);background:var(--surface-1);color:var(--text-primary);cursor:pointer}
+input[type=search]{cursor:text;min-width:220px}
+.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin-bottom:16px}
+.tile,.card{background:var(--surface-1);border:1px solid var(--grid);border-radius:10px;padding:16px}
+.tile .v{font-size:30px;font-weight:600}
+.tile .k{color:var(--text-secondary)}
+.tile small{font-size:14px;color:var(--text-secondary);font-weight:400}
+#hot .hbar{grid-template-columns:minmax(200px,380px) 1fr 40px}
+.trend svg{width:100%;height:160px;display:block}
+.trend text{fill:var(--text-secondary);font-size:11px}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:12px;margin-bottom:16px}
+.card h2{font-size:15px;margin:0 0 12px}
+.hbar{display:grid;grid-template-columns:190px 1fr 36px;align-items:center;gap:8px;margin:6px 0}
+.hbar .lbl{color:var(--text-secondary);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.track{height:14px}
+.fill{height:14px;border-radius:0 4px 4px 0;min-width:2px}
+.hbar .n{text-align:right;font-variant-numeric:tabular-nums}
+table{width:100%;border-collapse:collapse}
+th,td{text-align:left;padding:8px;border-bottom:1px solid var(--grid);vertical-align:top}
+th{color:var(--text-secondary);font-weight:500}
+.sev{display:inline-flex;align-items:center;gap:6px;white-space:nowrap}
+.dot{width:10px;height:10px;border-radius:50%}
+code{font-size:12px;word-break:break-all}
+details summary{cursor:pointer;color:var(--text-secondary)}
+.banner{margin:0 0 12px;padding:10px 14px;border-radius:8px;background:var(--surface-1);border:1px solid var(--grid)}
+.banner:empty{display:none}
+.banner button{margin-left:8px;padding:2px 10px}
+.plain{margin:4px 0 0;color:var(--text-secondary)}
+pre{background:var(--page);border:1px solid var(--grid);border-radius:6px;padding:8px;overflow-x:auto;font-size:12px}
+details ol{padding-left:20px}
+.note{color:var(--text-secondary);font-size:12px;margin-top:16px}
+
+.viz-root{--s1:#257de0;--s2:#f47230;--s3:#00b894}
+@media (prefers-color-scheme:dark){:root:where(:not([data-theme="light"])) .viz-root{--s1:#338ced;--s2:#e76624;--s3:#00a888}}
+.legend{display:flex;gap:24px;flex-wrap:wrap;margin:0 0 8px}
+.legend div{border-left:4px solid;padding-left:8px}
+.legend b{display:block;font-size:18px}
+#chart{position:relative}
+#chart svg{width:100%;height:280px;display:block}
+#chart text{fill:var(--text-secondary);font-size:11px}
+#tip{position:absolute;pointer-events:none;background:var(--surface-1);border:1px solid var(--grid);border-radius:6px;padding:6px 10px;font-size:12px;white-space:nowrap;display:none;box-shadow:0 2px 8px rgba(0,0,0,.08)}
+.nav{margin:0 0 16px}
+.nav a{color:var(--seq)}
+.muted{color:var(--text-secondary)}
+</style>
+</head>
+<body class="viz-root">
+<main>
+  <p class="nav"><a href="./">← Security dashboard</a></p>
+  <h1>ztlens adoption</h1>
+  <p class="sub" id="sub">Loading…</p>
+  <div class="tiles" id="tiles"></div>
+  <div class="card">
+    <h2>Daily activity</h2>
+    <div class="legend" id="legend"></div>
+    <div id="chart"><svg id="svg" role="img" aria-label="Daily adoption activity"></svg><div id="tip"></div></div>
+    <details><summary>Show as table</summary><div id="table"></div></details>
+  </div>
+  <p class="note" id="notes"></p>
+</main>
+<script>
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const fmt=n=>(n==null||n==="")?"–":Number(n).toLocaleString("en-US");
+const SER=[["pypi_downloads","PyPI downloads","--s1","pypi"],["github_views","GitHub repository views","--s2","github_traffic"],["website_visitors","Website visitors","--s3","website"]];
+fetch("adoption.json",{cache:"no-store"}).then(r=>r.json()).then(draw).catch(()=>{$("sub").textContent="No adoption data has been published yet."});
+function draw(d){
+  const C=d.connected||{}, T=d.totals||{}, G=d.github||{};
+  $("sub").innerHTML=`Measured values only, updated daily. As of <b>${esc(d.as_of)}</b>${d.first_day?`; history since ${esc(d.first_day)}`:""}.`;
+  const tile=(v,k,ok)=>`<div class="tile"><div class="v">${ok?fmt(v):"–"}</div><div class="k">${k}${ok?"":" <small>(not connected yet)</small>"}</div></div>`;
+  $("tiles").innerHTML=[tile(T.github_views,"GitHub repository views",C.github_traffic),tile(T.repo_clones,"Repository clones",C.github_traffic),
+    tile(T.pypi_downloads,"PyPI downloads",C.pypi),tile(T.website_visitors,"Website visitors",C.website),
+    tile(G.stars,"GitHub stars",true),tile(G.forks,"Forks",true)].join("");
+  const days=(d.daily||[]).slice(-90), ser=SER.filter(s=>C[s[3]]);
+  $("legend").innerHTML=ser.map(s=>`<div style="border-color:var(${s[2]})">${s[1]}, last 7 days<b>${fmt(days.slice(-7).reduce((a,x)=>a+(x[s[0]]||0),0))}</b></div>`).join("")||'<span class="muted">No connected source has daily data yet.</span>';
+  const svg=$("svg"),W=svg.clientWidth||800,H=280,L=40,R=12,Tp=10,B=26,n=days.length;
+  if(!n||!ser.length){svg.innerHTML="";return}
+  const max=Math.max(4,...days.flatMap(x=>ser.map(s=>x[s[0]]||0)));
+  const step=Math.pow(10,Math.floor(Math.log10(max)))/(max/Math.pow(10,Math.floor(Math.log10(max)))<2.5?2:1);
+  const top=Math.ceil(max/step)*step,X=i=>L+(n<2?0:(W-L-R)*i/(n-1)),Y=v=>Tp+(H-Tp-B)*(1-v/top);
+  let g="";for(let v=0;v<=top;v+=step)g+=`<line x1="${L}" x2="${W-R}" y1="${Y(v)}" y2="${Y(v)}" stroke="var(--grid)" stroke-dasharray="${v?"2 3":""}"/><text x="${L-6}" y="${Y(v)+4}" text-anchor="end">${fmt(v)}</text>`;
+  [0,Math.floor((n-1)/2),n-1].forEach(i=>g+=`<text x="${X(i)}" y="${H-8}" text-anchor="${i?i===n-1?"end":"middle":"start"}">${esc(days[i].day.slice(5))}</text>`);
+  ser.forEach(s=>{g+=`<path d="${days.map((x,i)=>(i?"L":"M")+X(i).toFixed(1)+","+Y(x[s[0]]||0).toFixed(1)).join("")}" fill="none" stroke="var(${s[2]})" stroke-width="2" stroke-linejoin="round"/>`;
+    g+=`<circle cx="${X(n-1)}" cy="${Y(days[n-1][s[0]]||0)}" r="4" fill="var(${s[2]})" stroke="var(--surface-1)" stroke-width="2"/>`});
+  g+=`<line id="xh" y1="${Tp}" y2="${H-B}" stroke="var(--text-secondary)" stroke-width="1" visibility="hidden"/>`;
+  svg.setAttribute("viewBox",`0 0 ${W} ${H}`);svg.innerHTML=g;
+  svg.onmousemove=e=>{const r=svg.getBoundingClientRect(),px=(e.clientX-r.left)*W/r.width,i=Math.max(0,Math.min(n-1,Math.round((px-L)/((W-L-R)/Math.max(n-1,1))))),x=days[i];
+    const xh=$("xh");xh.setAttribute("x1",X(i));xh.setAttribute("x2",X(i));xh.setAttribute("visibility","visible");
+    const t=$("tip");t.style.display="block";t.innerHTML=`<b>${esc(x.day)}</b>`+ser.map(s=>`<br><span style="color:var(${s[2]})">●</span> ${s[1]}: ${fmt(x[s[0]]||0)}`).join("");
+    const left=X(i)*r.width/W;t.style.left=Math.min(left+12,r.width-t.offsetWidth)+"px";t.style.top="10px"};
+  svg.onmouseleave=()=>{$("tip").style.display="none";$("xh").setAttribute("visibility","hidden")};
+  $("table").innerHTML=`<table><tr><th>Day</th>${ser.map(s=>`<th>${s[1]}</th>`).join("")}<th>Clones</th></tr>`+days.slice().reverse().map(x=>`<tr><td>${esc(x.day)}</td>${ser.map(s=>`<td>${fmt(x[s[0]]||0)}</td>`).join("")}<td>${fmt(x.repo_clones||0)}</td></tr>`).join("")+"</table>";
+  const notes=["PyPI downloads come from pypistats.org (mirrors excluded) and include automated installs such as CI.",
+    "GitHub only keeps 14 days of traffic, so views and clones are counted from the day collection started.",
+    "Website visitors are counted by GoatCounter without cookies or personal data."];
+  if(!C.github_traffic)notes.push("GitHub views and clones are not connected yet: they need a read-only repository token.");
+  if(!C.website)notes.push("Website visitors are not connected yet: they need a GoatCounter API key.");
+  $("notes").innerHTML=notes.map(esc).join(" ");
+}
+addEventListener("resize",()=>fetch("adoption.json").then(r=>r.json()).then(draw).catch(()=>{}));
+</script>
+<script>
+const GOATCOUNTER_CODE="ofilibukunmi";
+if(GOATCOUNTER_CODE){const g=document.createElement("script");g.async=true;g.src="https://gc.zgo.at/count.js";g.dataset.goatcounter=`https://${GOATCOUNTER_CODE}.goatcounter.com/count`;document.head.appendChild(g)}
+</script>
+</body>
+</html>
