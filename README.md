@@ -93,7 +93,7 @@ standard. See [docs/analysis.md](docs/analysis.md).
 
 ## Dashboard
 
-**Live dashboard: https://ofilibukunmi.github.io/ztlens/** – opens with a sample scan of real public
+**Live dashboard: https://ofilibukunmi.github.io/ztlens/** (adoption statistics, updated daily: https://ofilibukunmi.github.io/ztlens/adoption.html) – opens with a sample scan of real public
 inputs only, rebuilt weekly: the RBAC of 20 of the most-starred Helm charts on Artifact Hub, the CI
 workflows of 10 widely used projects (NetBox, Sentry, Jitsi Meet, Argo CD, Prometheus, Grafana, Helm,
 Apache Airflow, Home Assistant, Django) and the dependency lockfiles of three of them, all pinned to

@@ -1,7 +1,7 @@
 name: adoption-metrics
 on:
   schedule:
-    - cron: "0 6 * * 1"   # weekly, Monday 06:00 UTC
+    - cron: "0 6 * * *"   # daily, 06:00 UTC
   workflow_dispatch:
 permissions:
   contents: read
@@ -9,7 +9,8 @@ jobs:
   snapshot:
     runs-on: ubuntu-latest
     permissions:
-      contents: write   # commits metrics/adoption.csv
+      contents: write   # commits metrics/ and docs/dashboard/adoption.json
+      actions: write    # starts the dashboard deploy
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
       - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7
@@ -18,9 +19,14 @@ jobs:
       - run: python scripts/adoption_metrics.py "${{ github.repository }}"
         env:
           GITHUB_TOKEN: ${{ secrets.METRICS_TOKEN || secrets.GITHUB_TOKEN }}
-      - run: |
+          GOATCOUNTER_TOKEN: ${{ secrets.GOATCOUNTER_TOKEN }}
+      - env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
           git config user.name "ztlens-metrics"
           git config user.email "actions@users.noreply.github.com"
-          git add metrics/adoption.csv
-          git commit -m "metrics: weekly snapshot" || exit 0
+          git add metrics docs/dashboard/adoption.json
+          git commit -m "metrics: daily snapshot" || exit 0
+          git pull --rebase origin main
           git push
+          gh workflow run pages.yml --ref main
