@@ -1,0 +1,24 @@
+{
+ "as_of": "2026-12-09 00:22 UTC",
+ "first_day": null,
+ "connected": {
+  "github_traffic": false,
+  "pypi": false,
+  "website": false
+ },
+ "totals": {
+  "github_views": 0,
+  "github_unique_visitors": 0,
+  "repo_clones": 0,
+  "pypi_downloads": 0,
+  "website_visitors": 0
+ },
+ "github": {
+  "stars": 0,
+  "forks": 0,
+  "watchers": 0,
+  "contributors": 2
+ },
+ "daily": [],
+ "weekly": []
+}
