@@ -100,7 +100,7 @@ const W8={critical:10,high:5,medium:2,low:0.5,info:0};
 function render(){
   if(!report)return;
   const all=report.findings.map(x=>({source:"aws",...x}));
-  $("sub").innerHTML="Sources in this report: <b>"+esc(srcOrder(report.sources||["aws"]).map(k=>SRC[k]||k).join(", "))+"</b>. Files are read in your browser and never uploaded.";
+  $("sub").innerHTML="Sources in this report: <b>"+esc(srcOrder(report.sources||["aws"]).map(k=>SRC[k]||k).join(", "))+"</b>. Files are read in your browser and never uploaded; only anonymous page-view counts are kept.";
   $("demoNote").hidden=!isDemo;
   if(isDemo&&report.demo_sources){const D=report.demo_sources;
     $("demoNote").innerHTML=`<b>Sample scan of public open-source projects, generated ${esc(D.generated)}.</b> ${esc(D.summary||"")}<ul>${D.inputs.map(i=>`<li><b>${esc(SRC[i.source]||i.source)}:</b> ${esc(i.project)}${i.commit?` (commit ${esc(i.commit)})`:""}, ${esc(i.note)}</li>`).join("")}</ul>Click <b>Open report…</b> and choose a JSON file produced by <code>ztlens k8s | gha | deps | vulns | aws | merge</code>: every number and chart on this page is recalculated from your file, in your browser.`}
@@ -172,10 +172,17 @@ const P0=new URLSearchParams(location.search);
 function load(obj,demo=false){isDemo=demo;if(!obj||!obj.findings||!obj.summary){$("warn").textContent="Not a ztlens JSON report";return}report=obj;
   render();
   if(P0.get("source")||P0.get("severity")||P0.get("q")){$("srcFilter").value=P0.get("source")||"";$("sevFilter").value=P0.get("severity")||"";$("q").value=P0.get("q")||"";P0.delete("source");P0.delete("severity");P0.delete("q");render()}}
-$("file").addEventListener("change",e=>{const r=new FileReader();r.onload=()=>{try{load(JSON.parse(r.result))}catch(err){$("warn").textContent="Could not parse file: "+err.message}};r.readAsText(e.target.files[0])});
-$("demo").addEventListener("click",()=>fetch("demo-report.json").then(r=>r.json()).then(o=>load(o,true)));
-$("sevFilter").addEventListener("change",render);$("srcFilter").addEventListener("change",render);$("q").addEventListener("input",render);
+$("file").addEventListener("change",e=>{track("open-own-report");const r=new FileReader();r.onload=()=>{try{load(JSON.parse(r.result))}catch(err){$("warn").textContent="Could not parse file: "+err.message}};r.readAsText(e.target.files[0])});
+$("demo").addEventListener("click",()=>track("load-sample-scan")||fetch("demo-report.json").then(r=>r.json()).then(o=>load(o,true)));
+$("sevFilter").addEventListener("change",render);$("srcFilter").addEventListener("change",()=>{render();track("filter-source-"+($("srcFilter").value||"all"))});$("q").addEventListener("input",render);
 fetch("demo-report.json").then(r=>r.json()).then(o=>load(o,true)).catch(()=>{});
+</script>
+<script>
+// Privacy-friendly visit counter (GoatCounter: no cookies, no personal data, public stats page).
+// Only page views and button names are sent. Report files are read in the browser and never sent anywhere.
+const GOATCOUNTER_CODE="";
+function track(name){try{if(window.goatcounter&&window.goatcounter.count)window.goatcounter.count({path:"event/"+name,title:name,event:true})}catch(e){}}
+if(GOATCOUNTER_CODE){const g=document.createElement("script");g.async=true;g.src="https://gc.zgo.at/count.js";g.dataset.goatcounter=`https://${GOATCOUNTER_CODE}.goatcounter.com/count`;document.head.appendChild(g)}
 </script>
 </body>
 </html>
