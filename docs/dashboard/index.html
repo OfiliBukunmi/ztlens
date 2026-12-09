@@ -180,7 +180,7 @@ fetch("demo-report.json").then(r=>r.json()).then(o=>load(o,true)).catch(()=>{});
 <script>
 // Privacy-friendly visit counter (GoatCounter: no cookies, no personal data, public stats page).
 // Only page views and button names are sent. Report files are read in the browser and never sent anywhere.
-const GOATCOUNTER_CODE="";
+const GOATCOUNTER_CODE="ofilibukunmi";
 function track(name){try{if(window.goatcounter&&window.goatcounter.count)window.goatcounter.count({path:"event/"+name,title:name,event:true})}catch(e){}}
 if(GOATCOUNTER_CODE){const g=document.createElement("script");g.async=true;g.src="https://gc.zgo.at/count.js";g.dataset.goatcounter=`https://${GOATCOUNTER_CODE}.goatcounter.com/count`;document.head.appendChild(g)}
 </script>
