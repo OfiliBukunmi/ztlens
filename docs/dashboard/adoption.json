@@ -1,5 +1,5 @@
 {
- "as_of": "2026-12-12 21:57 UTC",
+ "as_of": "2026-12-13 21:18 UTC",
  "first_day": "2026-12-08",
  "connected": {
   "github_traffic": false,
@@ -10,7 +10,7 @@
   "github_views": 0,
   "github_unique_visitors": 0,
   "repo_clones": 0,
-  "pypi_downloads": 103,
+  "pypi_downloads": 107,
   "website_visitors": 0
  },
  "github": {
@@ -35,6 +35,10 @@
   {
    "day": "2026-12-11",
    "pypi_downloads": 5
+  },
+  {
+   "day": "2026-12-12",
+   "pypi_downloads": 4
   }
  ],
  "weekly": [
@@ -43,7 +47,7 @@
    "github_views": 0,
    "github_unique_visitors": 0,
    "repo_clones": 0,
-   "pypi_downloads": 103,
+   "pypi_downloads": 107,
    "website_visitors": 0
   }
  ]
