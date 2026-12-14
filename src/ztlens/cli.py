@@ -7,6 +7,8 @@
   ztlens vulns    trivy.json|grype.json|sbom.cdx.json|cves.txt [--kev F] [--epss F] [--nvd]
   ztlens merge    report1.json report2.json ... [--history old.json ...]
   ztlens trend    old.json ... new.json   (posture score, new and resolved findings)
+  ztlens plan     report.json            (fix-first plan ranked by posture-score gain)
+  ztlens history  report.json --history h.json --label 2026-12-14
   ztlens explain  --iam auth.json [--org org.json] --principal NAME --action svc:Action
   ztlens org-diff --iam auth.json --before old.json --after new.json [--requirements ...]
 """
@@ -16,6 +18,7 @@ from __future__ import annotations
 import argparse
 import json
 import sys
+from pathlib import Path
 
 from . import __version__
 from .diff import org_diff
@@ -206,6 +209,37 @@ def cmd_merge(args) -> int:
     return 0
 
 
+def cmd_plan(args) -> int:
+    from .analysis import fix_plan
+    plan = fix_plan(load_json(args.report), top=args.top)
+    if args.format == "json":
+        _write(json.dumps(plan, indent=2), args.output)
+        return 0
+    lines = ["# ztlens fix-first plan", "",
+             f"Current posture score: **{plan['score']}/100**. After these {len(plan['steps'])} of "
+             f"{plan['actions_total']} actions: **{plan['score_after_plan']}/100**.", "",
+             "| # | Action | Findings | Gain | Score after | How |", "|---|---|---|---|---|---|"]
+    for i, s in enumerate(plan["steps"], 1):
+        lines.append(f"| {i} | {s['action']} | {s['findings']} ({s['worst_severity']}) | +{s['score_gain']} | "
+                     f"{s['score_after']} | {s['how'].replace('|', '/')} |")
+    _write("\n".join(lines) + "\n", args.output)
+    return 0
+
+
+def cmd_history(args) -> int:
+    from .analysis import snapshot
+    path = Path(args.history)
+    hist = json.loads(path.read_text()) if path.exists() else {"runs": []}
+    prev = hist["runs"][-1] if hist["runs"] else None
+    snap = {"label": args.label, **snapshot(load_json(args.report), prev)}
+    if prev:
+        prev.pop("fingerprints", None)  # only the latest run keeps them
+    hist["runs"].append(snap)
+    path.write_text(json.dumps(hist, indent=1) + "\n")
+    print(json.dumps({k: v for k, v in snap.items() if k != "fingerprints"}))
+    return 0
+
+
 def cmd_explain(args) -> int:
     inv = load_inventory(load_json(args.iam), _opt_json(args.org))
     p = inv.by_name(args.principal)
@@ -308,6 +342,19 @@ def build_parser() -> argparse.ArgumentParser:
     t.add_argument("--output", "-o")
     t.set_defaults(func=cmd_trend)
     m.set_defaults(func=cmd_merge)
+
+    pl = sub.add_parser("plan", help="Fix-first plan: remediation actions ranked by score gain")
+    pl.add_argument("report", help="JSON report from any ztlens command or merge")
+    pl.add_argument("--top", type=int, default=10)
+    pl.add_argument("--format", choices=["markdown", "json"], default="markdown")
+    pl.add_argument("-o", "--output")
+    pl.set_defaults(func=cmd_plan)
+
+    h = sub.add_parser("history", help="Append a scan summary to a posture history file")
+    h.add_argument("report")
+    h.add_argument("--history", required=True, help="history JSON file (created if missing)")
+    h.add_argument("--label", required=True, help="label for this run, e.g. a date")
+    h.set_defaults(func=cmd_history)
 
     e = sub.add_parser("explain", help="Explain one access decision")
     e.add_argument("--iam", required=True)

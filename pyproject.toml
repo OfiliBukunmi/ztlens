@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "ztlens"
-version = "0.3.0"
+version = "0.4.0"
 description = "Zero Trust posture analysis for Kubernetes RBAC, GitHub Actions, open-source dependencies (OSV) and vulnerabilities (CISA KEV, FIRST EPSS, NVD), mapped to NIST SP 800-207."
 readme = "README.md"
 requires-python = ">=3.10"

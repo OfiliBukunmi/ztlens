@@ -104,3 +104,45 @@ def test_multi_source_score_is_average_of_sources():
     p = posture(r)
     assert p["score_by_source"] == {"kubernetes": 50.0, "dependencies": 95.0}
     assert p["score"] == 72.5
+
+
+def _fx(rule, sev, principal, source, evidence=()):
+    return {"rule_id": rule, "severity": sev, "principal": principal, "source": source, "title": rule,
+            "message": rule + principal, "evidence": list(evidence), "remediation": "fix it",
+            "nist_800_207_tenets": [5]}
+
+
+def test_fix_plan_puts_known_exploited_first_and_scores_cumulatively():
+    from ztlens.analysis import fix_plan
+    report = {"subjects_by_source": {"kubernetes": 2, "dependencies": 100},
+              "findings": [_fx("K8S003", "high", "sa:a", "kubernetes"), _fx("K8S003", "high", "sa:b", "kubernetes"),
+                           _fx("VUL001", "critical", "pillow@9.2.0", "vulnerability",
+                              ["fixed in: 9.3.0, 10.0.0b1"]),
+                           _fx("VUL004", "high", "pillow@9.2.0", "dependencies", ["fixed in: 9.4.0, abc123"])]}
+    plan = fix_plan(report)
+    assert plan["steps"][0]["action"] == "Upgrade pillow@9.2.0" and plan["steps"][0]["urgent"]
+    assert "9.4.0" in plan["steps"][0]["how"]  # smallest stable version fixing every advisory
+    assert plan["steps"][1]["action"].startswith("K8S003")
+    assert plan["score_after_plan"] == 100.0
+    assert plan["steps"][0]["score_after"] < plan["steps"][1]["score_after"]
+
+
+def test_kev_findings_count_toward_dependency_score():
+    from ztlens.analysis import posture
+    report = {"subjects_by_source": {"kubernetes": 1, "dependencies": 10},
+              "findings": [_fx("VUL001", "critical", "x@1", "vulnerability")]}
+    assert posture(report)["score_by_source"]["dependencies"] == 90.0
+
+
+def test_history_tracks_new_and_resolved(tmp_path):
+    import json
+    from ztlens.cli import main
+    a = {"subjects_by_source": {"kubernetes": 2}, "summary": {}, "findings": [_fx("K8S003", "high", "sa:a", "kubernetes")]}
+    b = {"subjects_by_source": {"kubernetes": 2}, "summary": {}, "findings": [_fx("K8S004", "medium", "sa:b", "kubernetes")]}
+    (tmp_path / "a.json").write_text(json.dumps(a)); (tmp_path / "b.json").write_text(json.dumps(b))
+    h = tmp_path / "h.json"
+    main(["history", str(tmp_path / "a.json"), "--history", str(h), "--label", "w1"])
+    main(["history", str(tmp_path / "b.json"), "--history", str(h), "--label", "w2"])
+    runs = json.loads(h.read_text())["runs"]
+    assert runs[0]["new"] is None and "fingerprints" not in runs[0]
+    assert runs[1]["new"] == 1 and runs[1]["resolved"] == 1

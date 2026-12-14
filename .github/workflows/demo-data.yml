@@ -30,7 +30,7 @@ jobs:
         run: |
           git config user.name "ztlens-demo-data"
           git config user.email "actions@users.noreply.github.com"
-          git add docs/dashboard/demo-report.json
+          git add docs/dashboard/demo-report.json docs/dashboard/history.json
           git commit -m "sample scan: refresh from public projects and live KEV/EPSS/OSV" || exit 0
           git pull --rebase origin main
           git push

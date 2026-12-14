@@ -66,3 +66,4 @@ d["demo_sources"] = {
 json.dump(d, open(p, "w"), indent=2)
 print(json.dumps(d["summary"], indent=2))
 PY
+ztlens history "$OUT" --history docs/dashboard/history.json --label "$(date -u +%Y-%m-%d)"
