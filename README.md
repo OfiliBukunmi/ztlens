@@ -42,6 +42,8 @@ ztlens vulns trivy.json --nvd                # KEV + EPSS + NVD
 
 ztlens merge k8s.json gha.json deps.json -o report.json        # one scored report
 ztlens trend last-week.json report.json                          # what changed
+ztlens plan report.json                                         # fix-first plan, ranked by score gain
+ztlens history report.json --history history.json --label 2026-12-14  # posture over time
 ```
 
 All analysis commands write `json`, `markdown` or `sarif` (GitHub code scanning) and exit non-zero when
@@ -98,7 +100,13 @@ inputs only, rebuilt weekly: the RBAC of 20 of the most-starred Helm charts on A
 workflows of 10 widely used projects (NetBox, Sentry, Jitsi Meet, Argo CD, Prometheus, Grafana, Helm,
 Apache Airflow, Home Assistant, Django) and the dependency lockfiles of three of them, all pinned to
 exact versions, checked against live OSV, KEV and EPSS data. Open any ztlens JSON report to analyze your own; it is
-read in the browser and never uploaded. Every finding explains what it means, why it matters and how to
+read in the browser and never uploaded.
+
+**Posture insights: https://ofilibukunmi.github.io/ztlens/insights.html** – a fix-first path that groups
+findings into concrete changes (upgrade one package, apply one rule's fix everywhere), puts known
+exploited vulnerabilities and compromised actions first as CISA BOD 22-01 asks, and shows the posture
+score after each step; a heatmap of where each source breaks the NIST SP 800-207 tenets; and posture,
+new and resolved findings across weekly scans. Every finding explains what it means, why it matters and how to
 fix it, step by step. Shows the posture score, findings by source, severity and tenet,
 riskiest subjects and, when history is merged in, the score over time.
 

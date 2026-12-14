@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ztlens posture insights</title>
+<style>
+.viz-root{color-scheme:light;--page:#f9f9f9;--surface-1:#fff;--text-primary:#191919;--text-secondary:#666;--grid:#e7e7e7;--seq:#257de0;
+ --critical:#dc3c3d;--serious:#f18a59;--warning:#fbb315;--low:#84b9f3;--info:#cfcfcf}
+@media (prefers-color-scheme:dark){:root:where(:not([data-theme="light"])) .viz-root{color-scheme:dark;--page:#0b0b0b;--surface-1:#191919;--text-primary:#efefef;--text-secondary:#9c9c9c;--grid:#303030;--seq:#338ced;--low:#1b64be;--info:#555}}
+:root[data-theme="dark"] .viz-root{color-scheme:dark;--page:#0b0b0b;--surface-1:#191919;--text-primary:#efefef;--text-secondary:#9c9c9c;--grid:#303030;--seq:#338ced;--low:#1b64be;--info:#555}
+*{box-sizing:border-box}
+body{margin:0}
+.viz-root{background:var(--page);color:var(--text-primary);font:14px/1.45 system-ui,-apple-system,Segoe UI,sans-serif;min-height:100vh;padding:24px}
+main{max-width:1100px;margin:0 auto}
+h1{font-size:22px;margin:0 0 4px}
+.sub{color:var(--text-secondary);margin:0 0 20px}
+.bar-row{display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin-bottom:20px}
+button,label.file,select,input{font:inherit;padding:6px 12px;border-radius:6px;border:1px solid var(--grid);background:var(--surface-1);color:var(--text-primary);cursor:pointer}
+input[type=search]{cursor:text;min-width:220px}
+.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin-bottom:16px}
+.tile,.card{background:var(--surface-1);border:1px solid var(--grid);border-radius:10px;padding:16px}
+.tile .v{font-size:30px;font-weight:600}
+.tile .k{color:var(--text-secondary)}
+.tile small{font-size:14px;color:var(--text-secondary);font-weight:400}
+#hot .hbar{grid-template-columns:minmax(200px,380px) 1fr 40px}
+.trend svg{width:100%;height:160px;display:block}
+.trend text{fill:var(--text-secondary);font-size:11px}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:12px;margin-bottom:16px}
+.card h2{font-size:15px;margin:0 0 12px}
+.hbar{display:grid;grid-template-columns:190px 1fr 36px;align-items:center;gap:8px;margin:6px 0}
+.hbar .lbl{color:var(--text-secondary);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.track{height:14px}
+.fill{height:14px;border-radius:0 4px 4px 0;min-width:2px}
+.hbar .n{text-align:right;font-variant-numeric:tabular-nums}
+table{width:100%;border-collapse:collapse}
+th,td{text-align:left;padding:8px;border-bottom:1px solid var(--grid);vertical-align:top}
+th{color:var(--text-secondary);font-weight:500}
+.sev{display:inline-flex;align-items:center;gap:6px;white-space:nowrap}
+.dot{width:10px;height:10px;border-radius:50%}
+code{font-size:12px;word-break:break-all}
+details summary{cursor:pointer;color:var(--text-secondary)}
+.banner{margin:0 0 12px;padding:10px 14px;border-radius:8px;background:var(--surface-1);border:1px solid var(--grid)}
+.banner:empty{display:none}
+.banner button{margin-left:8px;padding:2px 10px}
+.plain{margin:4px 0 0;color:var(--text-secondary)}
+pre{background:var(--page);border:1px solid var(--grid);border-radius:6px;padding:8px;overflow-x:auto;font-size:12px}
+details ol{padding-left:20px}
+.note{color:var(--text-secondary);font-size:12px;margin-top:16px}
+
+.viz-root{--s1:#257de0;--s2:#f47230;--s3:#00b894;--s4:#f2a600;--h1:#e6f0fc;--h2:#b6d5f8;--h3:#84b9f3;--h4:#519ced;--h5:#2370cd;--h6:#0f4a96}
+@media (prefers-color-scheme:dark){:root:where(:not([data-theme="light"])) .viz-root{--s1:#338ced;--s2:#e76624;--s3:#00a888;--s4:#d28e05;--h1:#1c2633;--h2:#173a63;--h3:#1757ac;--h4:#2370cd;--h5:#519ced;--h6:#9dc8f7}}
+.nav{margin:0 0 16px}.nav a{color:var(--seq);margin-right:16px}
+.wide{grid-column:1/-1}
+.chart{position:relative}.chart svg{width:100%;display:block}.chart text{fill:var(--text-secondary);font-size:11px}
+.tip{position:absolute;pointer-events:none;background:var(--surface-1);border:1px solid var(--grid);border-radius:6px;padding:6px 10px;font-size:12px;max-width:340px;display:none;box-shadow:0 2px 8px rgba(0,0,0,.08);z-index:2}
+ol.plan{padding-left:0;list-style:none;margin:12px 0 0;counter-reset:s}
+ol.plan li{display:grid;grid-template-columns:28px 1fr 130px;gap:10px;padding:10px 0;border-top:1px solid var(--grid)}
+ol.plan .n{font-weight:600;color:var(--text-secondary)}
+ol.plan .gain{text-align:right;font-variant-numeric:tabular-nums}
+ol.plan .gain b{display:block;font-size:16px}
+.tag{display:inline-flex;align-items:center;gap:4px;font-size:12px;border:1px solid var(--critical);color:var(--text-primary);border-radius:10px;padding:0 8px;margin-left:6px;white-space:nowrap}
+.tag::before{content:"⚠";color:var(--critical)}
+.how{color:var(--text-secondary);margin-top:2px}
+table.heat td,table.heat th{text-align:center;padding:6px 4px;border:2px solid var(--surface-1)}
+table.heat th{font-size:12px}
+table.heat td:first-child,table.heat th:first-child{text-align:left}
+table.heat td.c{border-radius:6px;font-variant-numeric:tabular-nums}
+.legend{display:flex;gap:16px;flex-wrap:wrap;margin:0 0 8px;font-size:12px;color:var(--text-secondary)}
+.legend span::before{content:"";display:inline-block;width:12px;height:3px;border-radius:2px;margin-right:6px;vertical-align:middle;background:var(--c)}
+.delta{font-size:14px;color:var(--text-secondary);font-weight:400;margin-left:6px}
+</style>
+</head>
+<body class="viz-root">
+<main>
+  <p class="nav"><a href="./">← Findings dashboard</a><a href="adoption.html">Adoption statistics</a></p>
+  <h1>Posture insights</h1>
+  <p class="sub" id="sub">What to fix first, where Zero Trust breaks, and how posture changes between scans. Files are read in your browser and never uploaded.</p>
+  <div class="bar-row">
+    <label class="file">Open report… <input id="file" type="file" accept=".json,application/json" hidden></label>
+    <button id="demo">Load sample scan</button>
+    <span id="warn" class="muted"></span>
+  </div>
+  <div class="tiles" id="tiles"></div>
+  <div class="cards">
+    <div class="card wide"><h2>Fix-first path</h2>
+      <p class="plain">Each step groups findings into one change, such as upgrading a package or applying one rule's fix everywhere. Known exploited vulnerabilities and compromised actions come first, as CISA BOD 22-01 asks. The others are ordered by how much they raise the posture score.</p>
+      <div class="chart" id="planChart"><svg id="planSvg" role="img" aria-label="Posture score after each fix-first step"></svg><div class="tip" id="planTip"></div></div>
+      <ol class="plan" id="planList"></ol></div>
+    <div class="card wide"><h2>Where Zero Trust breaks</h2>
+      <p class="plain">Risk points by source and NIST SP 800-207 tenet. Darker cells are where access, supply chain or patching most often breaks a Zero Trust principle.</p>
+      <div id="heat"></div></div>
+    <div class="card wide"><h2>Posture over time</h2>
+      <div class="legend" id="histLegend"></div>
+      <div class="chart" id="histChart"><svg id="histSvg" role="img" aria-label="Posture score by source over time"></svg><div class="tip" id="histTip"></div></div>
+      <h2 style="margin-top:16px">New and resolved findings per scan</h2>
+      <div class="chart"><svg id="churnSvg" role="img" aria-label="New and resolved findings per scan"></svg></div>
+      <p class="note" id="histNote"></p></div>
+  </div>
+  <p class="note">Score: 100 × (1 − risk points ÷ (10 × subjects)) per source, averaged over sources; weights critical 10, high 5, medium 2, low 0.5. Same calculation as <code>ztlens plan</code> on the command line.</p>
+</main>
+<script>
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const fmt=n=>Number(n).toLocaleString("en-US");
+const W8={critical:10,high:5,medium:2,low:0.5,info:0};
+const SRC={kubernetes:"Kubernetes RBAC","github-actions":"GitHub Actions",dependencies:"Dependencies (OSV)",vulnerability:"Vulnerabilities (KEV/EPSS/NVD)",aws:"AWS IAM (add-on)"};
+const SCOL={kubernetes:"--s1","github-actions":"--s2",dependencies:"--s3",vulnerability:"--s4",aws:"--s4"};
+const TEN={1:"T1 All resources",2:"T2 Secure comms",3:"T3 Per-session",4:"T4 Dynamic policy",5:"T5 Monitoring",6:"T6 Authn/authz",7:"T7 Improve"};
+const URGENT=new Set(["VUL001","GHA007"]);
+const r1=x=>Math.round(10*x)/10;
+const sc=(p,n)=>r1(100*Math.max(0,1-p/(10*Math.max(n,1))));
+function scoreOf(fs,rep){const sbs=rep.subjects_by_source||{},keys=Object.keys(sbs);
+  const ss=x=>{const s=x.source||"aws";return(!(s in sbs)&&s==="vulnerability"&&("dependencies" in sbs))?"dependencies":s};
+  if(keys.length>1){const pts={};fs.forEach(x=>pts[ss(x)]=(pts[ss(x)]||0)+W8[x.severity]);return r1(keys.map(k=>sc(pts[k]||0,sbs[k])).reduce((a,b)=>a+b,0)/keys.length)}
+  const n=rep.principals_analyzed||new Set(fs.map(x=>x.principal)).size||1;return sc(fs.reduce((a,x)=>a+W8[x.severity],0),n)}
+function ver(v){v=(v||"").trim();return v&&v.split(".").every(p=>/^\d+$/.test(p))?v.split(".").map(Number):null}
+const vcmp=(a,b)=>{for(let i=0;i<Math.max(a.length,b.length);i++){const d=(a[i]||0)-(b[i]||0);if(d)return d}return 0};
+function target(fs){const cur=fs[0].principal.includes("@")?ver(fs[0].principal.split("@").pop()):null;let t=null;
+  fs.forEach(f=>{const fx=(f.evidence||[]).find(e=>e.startsWith("fixed in:"));const c=(fx?fx.slice(9).split(","):[]).map(ver).filter(v=>v&&(!cur||vcmp(v,cur)>0)).sort(vcmp);if(c.length&&(!t||vcmp(c[0],t)>0))t=c[0]});
+  return t?t.join("."):null}
+function plan(rep,top=10){const fs=rep.findings,base=scoreOf(fs,rep),groups=new Map();
+  fs.forEach(f=>{const up=f.source==="dependencies"||f.source==="vulnerability";const key=up?"upgrade:"+f.principal:"rule:"+f.rule_id;
+    if(!groups.has(key))groups.set(key,{key,action:up?"Upgrade "+f.principal:`${f.rule_id}: ${f.title||""}`,fs:[],subj:new Set()});const g=groups.get(key);g.fs.push(f);g.subj.add(f.principal)});
+  const ranked=[...groups.values()].map(g=>{const ids=new Set(g.fs);return{g,urgent:g.fs.some(f=>URGENT.has(f.rule_id)),gain:scoreOf(fs.filter(f=>!ids.has(f)),rep)-base,pts:g.fs.reduce((a,f)=>a+W8[f.severity],0)}});
+  ranked.sort((a,b)=>(b.urgent-a.urgent)||(b.gain-a.gain)||(b.pts-a.pts)||(a.g.key<b.g.key?-1:1));
+  let rem=fs.slice();const steps=ranked.slice(0,top).map(r=>{const ids=new Set(r.g.fs);rem=rem.filter(f=>!ids.has(f));
+    const worst=r.g.fs.reduce((a,f)=>W8[f.severity]>W8[a.severity]?f:a);const t=r.g.key.startsWith("upgrade:")?target(r.g.fs):null;
+    return{action:r.g.action,source:worst.source,urgent:r.urgent,n:r.g.fs.length,subjects:r.g.subj.size,sev:worst.severity,gain:r1(r.gain),after:scoreOf(rem,rep),
+      plain:worst.explanation&&worst.explanation.plain,how:(t?`Upgrade to ${t} or later; that release fixes the ${r.g.fs.length} advisories found. `:"")+(worst.remediation||"")}});
+  return{score:base,total:groups.size,steps}}
+function hover(svg,tip,n,X,W,html){svg.onmousemove=e=>{const r=svg.getBoundingClientRect(),px=(e.clientX-r.left)*W/r.width;let i=0,b=1e9;for(let k=0;k<n;k++){const d=Math.abs(X(k)-px);if(d<b){b=d;i=k}}
+  tip.style.display="block";tip.innerHTML=html(i);const left=X(i)*r.width/W;tip.style.left=Math.max(0,Math.min(left+12,r.width-tip.offsetWidth))+"px";tip.style.top="8px"};svg.onmouseleave=()=>tip.style.display="none"}
+function axisY(W,H,L,R,T,B,lo,hi,step){let g="";const Y=v=>T+(H-T-B)*(1-(v-lo)/(hi-lo));for(let v=lo;v<=hi+1e-9;v+=step)g+=`<line x1="${L}" x2="${W-R}" y1="${Y(v)}" y2="${Y(v)}" stroke="var(--grid)" ${v>lo?'stroke-dasharray="2 3"':""}/><text x="${L-6}" y="${Y(v)+4}" text-anchor="end">${fmt(v)}</text>`;return[g,Y]}
+let report=null,history=null;
+function render(){if(!report)return;const p=plan(report,10),fs=report.findings,steps=p.steps;
+  const exploited=fs.filter(f=>URGENT.has(f.rule_id)).length;
+  const runs=(history&&history.runs)||[],last=runs[runs.length-1],prev=runs[runs.length-2];
+  const isSample=!!report.demo_sources&&last;
+  const delta=isSample&&prev?r1(last.score-prev.score):null;
+  $("tiles").innerHTML=[
+    [`${p.score}<small>/100</small>${delta!=null?`<span class="delta">${delta>=0?"▲":"▼"} ${Math.abs(delta)} since ${esc(prev.label)}</span>`:""}`,"posture score now"],
+    [`${steps.length?steps[steps.length-1].after:p.score}<small>/100</small>`,`after the top ${steps.length} of ${p.total} actions`],
+    [exploited,"known exploited or compromised, fix first"],
+    [fmt(fs.length),"findings in "+fmt(report.principals_analyzed||0)+" subjects"]].map(([v,k])=>`<div class="tile"><div class="v">${v}</div><div class="k">${k}</div></div>`).join("");
+  // fix-first step chart
+  const svg=$("planSvg"),W=svg.clientWidth||1000,H=240,L=40,R=16,T=12,B=28,n=steps.length+1;
+  const lo=Math.max(0,Math.floor((p.score-5)/10)*10),[g0,Y]=axisY(W,H,L,R,T,B,lo,100,lo>=60?10:20);
+  const X=i=>L+(W-L-R)*i/Math.max(n-1,1);const ys=[p.score,...steps.map(s=>s.after)];
+  let g=g0,d=`M${X(0)},${Y(ys[0])}`;for(let i=1;i<n;i++)d+=`H${X(i)}V${Y(ys[i])}`;
+  g+=`<path d="${d}" fill="none" stroke="var(--seq)" stroke-width="2" stroke-linejoin="round"/>`;
+  ys.forEach((v,i)=>{const u=i&&steps[i-1].urgent;g+=`<circle cx="${X(i)}" cy="${Y(v)}" r="${u?6:4}" fill="${u?"var(--surface-1)":"var(--seq)"}" stroke="${u?"var(--critical)":"var(--surface-1)"}" stroke-width="2"/>`;
+    g+=`<text x="${X(i)}" y="${H-8}" text-anchor="middle">${i?i:"now"}</text>`});
+  g+=`<text x="${X(n-1)}" y="${Y(ys[n-1])-10}" text-anchor="end" style="fill:var(--text-primary);font-weight:600">${ys[n-1]}</text>`;
+  svg.setAttribute("viewBox",`0 0 ${W} ${H}`);svg.style.height=H+"px";svg.innerHTML=g;
+  hover(svg,$("planTip"),n,X,W,i=>i?`<b>Step ${i}: ${esc(steps[i-1].action)}</b>${steps[i-1].urgent?" ⚠ known exploited":""}<br>+${steps[i-1].gain} → ${steps[i-1].after}/100 · ${steps[i-1].n} findings`:`<b>Now</b><br>${p.score}/100`);
+  $("planList").innerHTML=steps.map((s,i)=>`<li><span class="n">${i+1}</span><div><b>${esc(s.action)}</b>${s.urgent?'<span class="tag">Known exploited</span>':""} <span class="muted">· ${esc(SRC[s.source]||s.source)} · ${s.n} finding${s.n>1?"s":""} on ${s.subjects} subject${s.subjects>1?"s":""}</span>
+    ${s.plain?`<div class="how">${esc(s.plain)}</div>`:""}<div class="how"><b>Fix:</b> ${esc(s.how)}</div></div><div class="gain"><b>${s.after}</b>${s.gain>0?"+"+s.gain:"&lt;0.1"} points</div></li>`).join("");
+  // heatmap
+  const srcs=[...new Set(fs.map(f=>f.source))],cell={};let mx=0;
+  fs.forEach(f=>(f.nist_800_207_tenets||[]).forEach(t=>{const k=f.source+"|"+t;cell[k]=(cell[k]||0)+W8[f.severity];mx=Math.max(mx,cell[k])}));
+  const shade=v=>{if(!v)return["transparent","var(--text-secondary)"];const q=Math.min(5,Math.floor(6*Math.sqrt(v/mx)));return[`var(--h${q+1})`,q>=3?"#fff":"var(--text-primary)"]};
+  $("heat").innerHTML=`<table class="heat"><tr><th>Source</th>${Object.values(TEN).map(t=>`<th>${t}</th>`).join("")}</tr>`+srcs.map(s=>`<tr><td>${esc(SRC[s]||s)}</td>${Object.keys(TEN).map(t=>{const v=cell[s+"|"+t]||0,[bg,fg]=shade(v);return`<td class="c" style="background:${bg};color:${fg}" title="${esc(SRC[s]||s)} × ${TEN[t]}: ${fmt(v)} risk points">${v?fmt(Math.round(v)):"·"}</td>`}).join("")}</tr>`).join("")+"</table>";
+  // history
+  const hs=$("histSvg"),HW=hs.clientWidth||1000,HH=220;
+  if(!isSample||!runs.length){hs.innerHTML="";$("churnSvg").innerHTML="";$("histLegend").innerHTML="";$("histNote").textContent=isSample?"":"Posture history is shown for the sample scan. For your own reports, run ztlens history after each scan to build one.";return}
+  const keys=[...new Set(runs.flatMap(r=>Object.keys(r.score_by_source||{})))];
+  const ser=[["overall","Overall","--text-primary",runs.map(r=>r.score)],...keys.map(k=>[k,SRC[k]||k,SCOL[k]||"--s4",runs.map(r=>(r.score_by_source||{})[k])])];
+  $("histLegend").innerHTML=ser.map(s=>`<span style="--c:var(${s[2]})">${esc(s[1])}</span>`).join("");
+  const m=runs.length,[h0,HY]=axisY(HW,HH,L,R,T,B,0,100,25),HX=i=>m<2?(L+HW-R)/2:L+(HW-L-R)*i/(m-1);
+  let hg=h0;ser.forEach(s=>{const pts=s[3].map((v,i)=>v==null?null:[HX(i),HY(v)]).filter(Boolean);
+    if(pts.length>1)hg+=`<path d="M${pts.map(p=>p.join(",")).join("L")}" fill="none" stroke="var(${s[2]})" stroke-width="2"/>`;
+    pts.forEach(p=>hg+=`<circle cx="${p[0]}" cy="${p[1]}" r="4" fill="var(${s[2]})" stroke="var(--surface-1)" stroke-width="2"/>`)});
+  [0,m-1].filter((v,i,a)=>a.indexOf(v)===i).forEach(i=>hg+=`<text x="${HX(i)}" y="${HH-8}" text-anchor="middle">${esc(runs[i].label)}</text>`);
+  hs.setAttribute("viewBox",`0 0 ${HW} ${HH}`);hs.style.height=HH+"px";hs.innerHTML=hg;
+  hover(hs,$("histTip"),m,HX,HW,i=>`<b>${esc(runs[i].label)}</b>`+ser.map(s=>s[3][i]==null?"":`<br><span style="color:var(${s[2]})">●</span> ${esc(s[1])}: ${s[3][i]}`).join("")+`<br>${fmt(runs[i].findings)} findings · ${runs[i].known_exploited} known exploited`);
+  const cs=$("churnSvg"),CH=140,cm=Math.max(1,...runs.map(r=>Math.max(r.new||0,r.resolved||0)));
+  const CY=v=>T+(CH-T-B)*(1-v/cm);let cg=`<line x1="${L}" x2="${HW-R}" y1="${CY(0)}" y2="${CY(0)}" stroke="var(--grid)"/>`;
+  runs.forEach((r,i)=>{const x=HX(i);if(r.new==null){cg+=`<text x="${x}" y="${CY(0)-6}" text-anchor="middle">baseline</text>`;return}
+    cg+=`<rect x="${x-14}" y="${CY(r.new)}" width="12" height="${CY(0)-CY(r.new)}" rx="3" fill="var(--s2)"/><rect x="${x+2}" y="${CY(r.resolved)}" width="12" height="${CY(0)-CY(r.resolved)}" rx="3" fill="var(--s3)"/>`;
+    cg+=`<text x="${x-8}" y="${CY(r.new)-4}" text-anchor="middle">${r.new}</text><text x="${x+8}" y="${CY(r.resolved)-4}" text-anchor="middle">${r.resolved}</text>`});
+  runs.forEach((r,i)=>cg+=`<text x="${HX(i)}" y="${CH-8}" text-anchor="middle">${esc(r.label)}</text>`);
+  cs.setAttribute("viewBox",`0 0 ${HW} ${CH}`);cs.style.height=CH+"px";cs.innerHTML=cg;
+  $("histNote").innerHTML=`<span style="color:var(--s2)">■</span> new &nbsp; <span style="color:var(--s3)">■</span> resolved, compared with the previous scan by finding fingerprint. `+(m<2?`History starts ${esc(runs[0].label)}; one point is added each week when the sample scan refreshes.`:"")}
+function load(o){if(!o||!o.findings){$("warn").textContent="Not a ztlens JSON report";return}$("warn").textContent="";report=o;render()}
+function loadSample(){Promise.all([fetch("demo-report.json").then(r=>r.json()),fetch("history.json").then(r=>r.json()).catch(()=>null)]).then(([r,h])=>{history=h;load(r)})}
+$("demo").onclick=loadSample;
+$("file").onchange=e=>{const fr=new FileReader();fr.onload=()=>{try{history=null;load(JSON.parse(fr.result))}catch(err){$("warn").textContent="Could not parse file: "+err.message}};fr.readAsText(e.target.files[0])};
+let rt;addEventListener("resize",()=>{clearTimeout(rt);rt=setTimeout(render,150)});
+loadSample();
+</script>
+<script>
+const GOATCOUNTER_CODE="ofilibukunmi";
+if(GOATCOUNTER_CODE){const g=document.createElement("script");g.async=true;g.src="https://gc.zgo.at/count.js";g.dataset.goatcounter=`https://${GOATCOUNTER_CODE}.goatcounter.com/count`;document.head.appendChild(g)}
+</script>
+</body>
+</html>

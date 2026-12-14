@@ -4,8 +4,8 @@ title: "ztlens: Zero Trust posture analysis for cloud-native systems"
 authors:
   - family-names: Ofili
     given-names: Bukunmi Temiloluwa
-version: 0.3.0
-date-released: 2026-12-08
+version: 0.4.0
+date-released: 2026-12-14
 license: Apache-2.0
 repository-code: "https://github.com/OfiliBukunmi/ztlens"
 keywords: [zero trust, IAM, Kubernetes, CISA KEV, EPSS, cloud security, NIST SP 800-207, least privilege]
