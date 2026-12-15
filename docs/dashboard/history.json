@@ -48,7 +48,32 @@
    },
    "known_exploited": 4,
    "new": 8,
-   "resolved": 5,
+   "resolved": 5
+  },
+  {
+   "label": "2026-12-15",
+   "score": 77.6,
+   "score_by_source": {
+    "kubernetes": 58.1,
+    "github-actions": 80.0,
+    "dependencies": 94.6
+   },
+   "findings": 911,
+   "by_severity": {
+    "critical": 4,
+    "high": 67,
+    "medium": 356,
+    "low": 421,
+    "info": 63
+   },
+   "risk_points_by_source": {
+    "github-actions": 211.5,
+    "dependencies": 864.0,
+    "kubernetes": 222.0
+   },
+   "known_exploited": 4,
+   "new": 0,
+   "resolved": 0,
    "fingerprints": [
     "009258e8ae6fa5ea",
     "00ab61f3250379f9",

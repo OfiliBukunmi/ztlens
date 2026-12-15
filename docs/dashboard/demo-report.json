@@ -40098,7 +40098,7 @@
     ]
   },
   "demo_sources": {
-    "generated": "2026-12-14 18:13 UTC",
+    "generated": "2026-12-15 03:08 UTC",
     "summary": "Real public inputs only, pinned so anyone can reproduce the result; refreshed weekly. Findings flag configurations worth reviewing, not confirmed exploitable flaws, and older releases have often been fixed upstream since.",
     "inputs": [
       {
