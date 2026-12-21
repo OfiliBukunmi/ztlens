@@ -13,19 +13,19 @@
     "dependencies": 1595
   },
   "summary": {
-    "total": 911,
+    "total": 927,
     "by_severity": {
       "critical": 4,
       "high": 67,
       "medium": 356,
-      "low": 421,
-      "info": 63
+      "low": 435,
+      "info": 65
     },
     "by_source": {
       "github-actions": 233,
       "vulnerability": 9,
       "kubernetes": 57,
-      "dependencies": 612
+      "dependencies": 628
     },
     "by_rule": {
       "GHA007": 1,
@@ -36,7 +36,7 @@
       "K8S003": 27,
       "K8S007": 4,
       "VUL002": 6,
-      "VUL004": 612,
+      "VUL004": 628,
       "GHA003": 149,
       "GHA004": 80,
       "K8S004": 11,
@@ -45,14 +45,14 @@
     "by_nist_800_207_tenet": {
       "1": 29,
       "3": 133,
-      "5": 772,
+      "5": 788,
       "6": 32,
       "7": 10
     },
     "by_nist_csf_function": {
-      "Govern": 763,
-      "Identify": 622,
-      "Protect": 904,
+      "Govern": 779,
+      "Identify": 638,
+      "Protect": 920,
       "Detect": 1,
       "Respond": 1,
       "Recover": 0
@@ -170,7 +170,7 @@
       "evidence": [
         "cve: CVE-2023-4863",
         "advisory: GHSA-j7hp-h8jx-5ppr, PYSEC-2026-1794",
-        "EPSS: 0.999 (percentile 1.00)",
+        "EPSS: 1.000 (percentile 1.00)",
         "past the federal remediation due date (2023-10-04, BOD 22-01)",
         "KEV added 2023-09-13, due 2023-10-04",
         "ransomware use: Unknown",
@@ -221,7 +221,7 @@
       "evidence": [
         "cve: CVE-2023-4863",
         "advisory: GHSA-j7hp-h8jx-5ppr, PYSEC-2026-1794",
-        "EPSS: 0.999 (percentile 1.00)",
+        "EPSS: 1.000 (percentile 1.00)",
         "past the federal remediation due date (2023-10-04, BOD 22-01)",
         "KEV added 2023-09-13, due 2023-10-04",
         "ransomware use: Unknown",
@@ -1871,11 +1871,11 @@
       "title": "High exploitation likelihood (EPSS)",
       "severity": "high",
       "principal": "django@2.2.28",
-      "message": "CVE-2025-57833 in django@2.2.28 has a 20% chance of exploitation activity in the next 30 days",
+      "message": "CVE-2025-57833 in django@2.2.28 has a 24% chance of exploitation activity in the next 30 days",
       "evidence": [
         "cve: CVE-2025-57833",
         "advisory: GHSA-6w2r-r2m5-xq5w",
-        "EPSS: 0.205 (percentile 0.98)",
+        "EPSS: 0.237 (percentile 0.98)",
         "fixed in: 4.2.24, 5.1.12, 5.2.6"
       ],
       "nist_800_207_tenets": [
@@ -1913,11 +1913,11 @@
       "title": "High exploitation likelihood (EPSS)",
       "severity": "high",
       "principal": "django@2.2.28",
-      "message": "CVE-2025-64459 in django@2.2.28 has a 17% chance of exploitation activity in the next 30 days",
+      "message": "CVE-2025-64459 in django@2.2.28 has a 41% chance of exploitation activity in the next 30 days",
       "evidence": [
         "cve: CVE-2025-64459",
         "advisory: GHSA-frmv-pr5f-9mcr",
-        "EPSS: 0.171 (percentile 0.97)",
+        "EPSS: 0.415 (percentile 0.99)",
         "fixed in: 4.2.26, 5.1.14, 5.2.8"
       ],
       "nist_800_207_tenets": [
@@ -1955,11 +1955,11 @@
       "title": "High exploitation likelihood (EPSS)",
       "severity": "high",
       "principal": "django@4.1.8",
-      "message": "CVE-2025-57833 in django@4.1.8 has a 20% chance of exploitation activity in the next 30 days",
+      "message": "CVE-2025-57833 in django@4.1.8 has a 24% chance of exploitation activity in the next 30 days",
       "evidence": [
         "cve: CVE-2025-57833",
         "advisory: GHSA-6w2r-r2m5-xq5w",
-        "EPSS: 0.205 (percentile 0.98)",
+        "EPSS: 0.237 (percentile 0.98)",
         "fixed in: 4.2.24, 5.1.12, 5.2.6"
       ],
       "nist_800_207_tenets": [
@@ -1997,11 +1997,11 @@
       "title": "High exploitation likelihood (EPSS)",
       "severity": "high",
       "principal": "django@4.1.8",
-      "message": "CVE-2025-64459 in django@4.1.8 has a 17% chance of exploitation activity in the next 30 days",
+      "message": "CVE-2025-64459 in django@4.1.8 has a 41% chance of exploitation activity in the next 30 days",
       "evidence": [
         "cve: CVE-2025-64459",
         "advisory: GHSA-frmv-pr5f-9mcr",
-        "EPSS: 0.171 (percentile 0.97)",
+        "EPSS: 0.415 (percentile 0.99)",
         "fixed in: 4.2.26, 5.1.14, 5.2.8"
       ],
       "nist_800_207_tenets": [
@@ -2039,11 +2039,11 @@
       "title": "High exploitation likelihood (EPSS)",
       "severity": "high",
       "principal": "django@4.1.8",
-      "message": "CVE-2023-46695 in django@4.1.8 has a 46% chance of exploitation activity in the next 30 days",
+      "message": "CVE-2023-46695 in django@4.1.8 has a 53% chance of exploitation activity in the next 30 days",
       "evidence": [
         "cve: CVE-2023-46695",
         "advisory: GHSA-qmf9-6jqf-j8fq, PYSEC-2023-222",
-        "EPSS: 0.463 (percentile 0.99)",
+        "EPSS: 0.534 (percentile 0.99)",
         "fixed in: 3.2.23, 4.1.13, 4.2.7"
       ],
       "nist_800_207_tenets": [
@@ -2311,7 +2311,7 @@
         "cve: CVE-2024-48910",
         "advisory: GHSA-p3vf-v8qc-cwcr",
         "fixed in: 2.4.2",
-        "EPSS: 0.009"
+        "EPSS: 0.012"
       ],
       "nist_800_207_tenets": [
         5
@@ -2941,7 +2941,7 @@
         "cve: CVE-2026-9277",
         "advisory: GHSA-w7jw-789q-3m8p",
         "fixed in: 1.8.4",
-        "EPSS: 0.008"
+        "EPSS: 0.014"
       ],
       "nist_800_207_tenets": [
         5
@@ -6989,7 +6989,7 @@
         "cve: CVE-2026-39244",
         "advisory: GHSA-xcpc-8h2w-3j85",
         "fixed in: 0.6.0",
-        "EPSS: 0.005"
+        "EPSS: 0.007"
       ],
       "nist_800_207_tenets": [
         5
@@ -7664,7 +7664,7 @@
         "cve: CVE-2026-111181",
         "advisory: GHSA-27r3-jxmh-p828",
         "fixed in: 1.20.9, 2.4.0",
-        "EPSS: 0.005"
+        "EPSS: 0.006"
       ],
       "nist_800_207_tenets": [
         5
@@ -7709,7 +7709,7 @@
         "cve: CVE-2024-45590",
         "advisory: GHSA-qwcr-r2fm-qrc7",
         "fixed in: 1.20.3",
-        "EPSS: 0.008"
+        "EPSS: 0.010"
       ],
       "nist_800_207_tenets": [
         5
@@ -7844,7 +7844,7 @@
         "cve: CVE-2026-14257",
         "advisory: GHSA-mh99-v99m-4gvg",
         "fixed in: 1.1.17, 2.1.3, 3.0.3, 5.0.8",
-        "EPSS: 0.005"
+        "EPSS: 0.007"
       ],
       "nist_800_207_tenets": [
         5
@@ -7979,7 +7979,7 @@
         "cve: CVE-2024-4068",
         "advisory: GHSA-grv7-fg5c-xmjg",
         "fixed in: 3.0.3",
-        "EPSS: 0.011"
+        "EPSS: 0.015"
       ],
       "nist_800_207_tenets": [
         5
@@ -8024,7 +8024,7 @@
         "cve: CVE-2024-4068",
         "advisory: GHSA-grv7-fg5c-xmjg",
         "fixed in: 3.0.3",
-        "EPSS: 0.011"
+        "EPSS: 0.015"
       ],
       "nist_800_207_tenets": [
         5
@@ -8069,7 +8069,7 @@
         "cve: CVE-2025-6176",
         "advisory: GHSA-2qfp-q593-8484, PYSEC-2026-2401",
         "fixed in: 1.2.0, 2.13.4",
-        "EPSS: 0.005"
+        "EPSS: 0.006"
       ],
       "nist_800_207_tenets": [
         5
@@ -8519,7 +8519,7 @@
         "cve: CVE-2023-50782",
         "advisory: GHSA-3ww4-gg4f-jr7f, PYSEC-2026-1283",
         "fixed in: 42.0.0",
-        "EPSS: 0.011"
+        "EPSS: 0.015"
       ],
       "nist_800_207_tenets": [
         5
@@ -8744,7 +8744,7 @@
         "cve: CVE-2025-64458",
         "advisory: GHSA-qw25-v68c-qjf3",
         "fixed in: 4.2.26, 5.1.14, 5.2.8",
-        "EPSS: 0.015"
+        "EPSS: 0.019"
       ],
       "nist_800_207_tenets": [
         5
@@ -8789,7 +8789,7 @@
         "cve: CVE-2026-15307",
         "advisory: GHSA-wvqv-fj8w-qmhm, PYSEC-2026-4035",
         "fixed in: 5.2.17, 6.0.8",
-        "EPSS: 0.009"
+        "EPSS: 0.011"
       ],
       "nist_800_207_tenets": [
         5
@@ -8879,7 +8879,7 @@
         "cve: CVE-2023-36053",
         "advisory: GHSA-jh3w-4vvf-mjgr, PYSEC-2023-100",
         "fixed in: 3.2.20, 4.1.10, 4.2.3",
-        "EPSS: 0.019"
+        "EPSS: 0.030"
       ],
       "nist_800_207_tenets": [
         5
@@ -8924,7 +8924,7 @@
         "cve: CVE-2025-64458",
         "advisory: GHSA-qw25-v68c-qjf3",
         "fixed in: 4.2.26, 5.1.14, 5.2.8",
-        "EPSS: 0.015"
+        "EPSS: 0.019"
       ],
       "nist_800_207_tenets": [
         5
@@ -8969,7 +8969,7 @@
         "cve: CVE-2026-15307",
         "advisory: GHSA-wvqv-fj8w-qmhm, PYSEC-2026-4035",
         "fixed in: 5.2.17, 6.0.8",
-        "EPSS: 0.009"
+        "EPSS: 0.011"
       ],
       "nist_800_207_tenets": [
         5
@@ -9284,7 +9284,7 @@
         "cve: CVE-2024-47875",
         "advisory: GHSA-gx9m-whjm-85jf",
         "fixed in: 2.5.0, 3.1.3",
-        "EPSS: 0.010"
+        "EPSS: 0.011"
       ],
       "nist_800_207_tenets": [
         5
@@ -9374,7 +9374,7 @@
         "cve: CVE-2024-45801",
         "advisory: GHSA-mmhx-hmjr-r674",
         "fixed in: 2.5.4, 3.1.3",
-        "EPSS: 0.008"
+        "EPSS: 0.009"
       ],
       "nist_800_207_tenets": [
         5
@@ -9734,7 +9734,7 @@
         "cve: CVE-2024-1135",
         "advisory: GHSA-w3h3-4rj7-4ph4, PYSEC-2026-1434",
         "fixed in: 22.0.0",
-        "EPSS: 0.025"
+        "EPSS: 0.030"
       ],
       "nist_800_207_tenets": [
         5
@@ -10363,7 +10363,7 @@
         "cve: CVE-2026-4800",
         "advisory: GHSA-r5fr-rjxr-66jc",
         "fixed in: 4.18.0",
-        "EPSS: 0.014"
+        "EPSS: 0.031"
       ],
       "nist_800_207_tenets": [
         5
@@ -10408,7 +10408,7 @@
         "cve: CVE-2026-41066",
         "advisory: GHSA-vfmq-68hx-4jfw, PYSEC-2026-87",
         "fixed in: 6.1.0",
-        "EPSS: 0.003"
+        "EPSS: 0.004"
       ],
       "nist_800_207_tenets": [
         5
@@ -12478,7 +12478,7 @@
         "cve: CVE-2023-44271",
         "advisory: GHSA-8ghj-p4vj-mr35, PYSEC-2023-227",
         "fixed in: 10.0.0, 1fe1bb49c452b0318cad12ea9d97c3bef188e9a7",
-        "EPSS: 0.014"
+        "EPSS: 0.013"
       ],
       "nist_800_207_tenets": [
         5
@@ -13918,7 +13918,7 @@
         "cve: CVE-2023-44271",
         "advisory: GHSA-8ghj-p4vj-mr35, PYSEC-2023-227",
         "fixed in: 10.0.0, 1fe1bb49c452b0318cad12ea9d97c3bef188e9a7",
-        "EPSS: 0.014"
+        "EPSS: 0.013"
       ],
       "nist_800_207_tenets": [
         5
@@ -15628,7 +15628,7 @@
         "cve: CVE-2022-25883",
         "advisory: GHSA-c2qf-rxjj-qqgw",
         "fixed in: 5.7.2, 6.3.1, 7.5.2",
-        "EPSS: 0.023"
+        "EPSS: 0.028"
       ],
       "nist_800_207_tenets": [
         5
@@ -15673,7 +15673,7 @@
         "cve: CVE-2022-25883",
         "advisory: GHSA-c2qf-rxjj-qqgw",
         "fixed in: 5.7.2, 6.3.1, 7.5.2",
-        "EPSS: 0.023"
+        "EPSS: 0.028"
       ],
       "nist_800_207_tenets": [
         5
@@ -15718,7 +15718,7 @@
         "cve: CVE-2022-25883",
         "advisory: GHSA-c2qf-rxjj-qqgw",
         "fixed in: 5.7.2, 6.3.1, 7.5.2",
-        "EPSS: 0.023"
+        "EPSS: 0.028"
       ],
       "nist_800_207_tenets": [
         5
@@ -15763,7 +15763,7 @@
         "cve: CVE-2022-25883",
         "advisory: GHSA-c2qf-rxjj-qqgw",
         "fixed in: 5.7.2, 6.3.1, 7.5.2",
-        "EPSS: 0.023"
+        "EPSS: 0.028"
       ],
       "nist_800_207_tenets": [
         5
@@ -15808,7 +15808,7 @@
         "cve: CVE-2022-25883",
         "advisory: GHSA-c2qf-rxjj-qqgw",
         "fixed in: 5.7.2, 6.3.1, 7.5.2",
-        "EPSS: 0.023"
+        "EPSS: 0.028"
       ],
       "nist_800_207_tenets": [
         5
@@ -15943,7 +15943,7 @@
         "cve: CVE-2022-40897",
         "advisory: GHSA-r9hx-vwmv-q579, PYSEC-2022-43012",
         "fixed in: 43a9c9bfa6aa626ec2a22540bea28d2ca77964be, 65.5.1",
-        "EPSS: 0.026"
+        "EPSS: 0.033"
       ],
       "nist_800_207_tenets": [
         5
@@ -16798,7 +16798,7 @@
         "cve: CVE-2026-23745",
         "advisory: GHSA-8qq5-rm4j-mr97",
         "fixed in: 7.5.3",
-        "EPSS: 0.004"
+        "EPSS: 0.006"
       ],
       "nist_800_207_tenets": [
         5
@@ -17563,7 +17563,7 @@
         "cve: CVE-2025-66471",
         "advisory: GHSA-2xpw-w6gg-jr37, PYSEC-2026-1994",
         "fixed in: 2.6.0",
-        "EPSS: 0.006"
+        "EPSS: 0.007"
       ],
       "nist_800_207_tenets": [
         5
@@ -17608,7 +17608,7 @@
         "cve: CVE-2026-21441",
         "advisory: GHSA-38jv-5279-wg99, PYSEC-2026-1996",
         "fixed in: 2.6.3",
-        "EPSS: 0.009"
+        "EPSS: 0.031"
       ],
       "nist_800_207_tenets": [
         5
@@ -17698,7 +17698,7 @@
         "cve: CVE-2025-66418",
         "advisory: GHSA-gm62-xv2j-4w53, PYSEC-2026-1998",
         "fixed in: 2.6.0",
-        "EPSS: 0.006"
+        "EPSS: 0.007"
       ],
       "nist_800_207_tenets": [
         5
@@ -18373,7 +18373,7 @@
         "cve: CVE-2026-48779",
         "advisory: GHSA-96hv-2xvq-fx4p",
         "fixed in: 5.2.5, 6.2.4, 7.5.11, 8.21.0",
-        "EPSS: 0.008"
+        "EPSS: 0.014"
       ],
       "nist_800_207_tenets": [
         5
@@ -18508,7 +18508,7 @@
         "cve: CVE-2026-48779",
         "advisory: GHSA-96hv-2xvq-fx4p",
         "fixed in: 5.2.5, 6.2.4, 7.5.11, 8.21.0",
-        "EPSS: 0.008"
+        "EPSS: 0.014"
       ],
       "nist_800_207_tenets": [
         5
@@ -18643,7 +18643,7 @@
         "cve: CVE-2026-48779",
         "advisory: GHSA-96hv-2xvq-fx4p",
         "fixed in: 5.2.5, 6.2.4, 7.5.11, 8.21.0",
-        "EPSS: 0.008"
+        "EPSS: 0.014"
       ],
       "nist_800_207_tenets": [
         5
@@ -18778,7 +18778,7 @@
         "cve: CVE-2026-48779",
         "advisory: GHSA-96hv-2xvq-fx4p",
         "fixed in: 5.2.5, 6.2.4, 7.5.11, 8.21.0",
-        "EPSS: 0.008"
+        "EPSS: 0.014"
       ],
       "nist_800_207_tenets": [
         5
@@ -18913,7 +18913,7 @@
         "cve: CVE-2026-48779",
         "advisory: GHSA-96hv-2xvq-fx4p",
         "fixed in: 5.2.5, 6.2.4, 7.5.11, 8.21.0",
-        "EPSS: 0.008"
+        "EPSS: 0.014"
       ],
       "nist_800_207_tenets": [
         5
@@ -26348,7 +26348,7 @@
         "cve: CVE-2025-27789",
         "advisory: GHSA-968p-4wvh-cqc8",
         "fixed in: 7.26.10, 8.0.0-alpha.17",
-        "EPSS: 0.005"
+        "EPSS: 0.006"
       ],
       "nist_800_207_tenets": [
         5
@@ -26393,7 +26393,7 @@
         "cve: CVE-2025-27789",
         "advisory: GHSA-968p-4wvh-cqc8",
         "fixed in: 7.26.10, 8.0.0-alpha.17",
-        "EPSS: 0.005"
+        "EPSS: 0.006"
       ],
       "nist_800_207_tenets": [
         5
@@ -28315,7 +28315,7 @@
         "cve: CVE-2024-0727",
         "advisory: GHSA-9v9h-cgj8-h64p, PYSEC-2026-1285",
         "fixed in: 42.0.2",
-        "EPSS: 0.021"
+        "EPSS: 0.032"
       ],
       "nist_800_207_tenets": [
         5
@@ -28796,12 +28796,102 @@
       "title": "Vulnerable open-source dependency (OSV)",
       "severity": "low",
       "principal": "django@2.2.28",
+      "message": "CVE-2026-84429 affects django@2.2.28: Django is vulnerable to denial of service via quadratic-time parsing in parse_header_parameters()",
+      "evidence": [
+        "cve: CVE-2026-84429",
+        "advisory: GHSA-76g2-x83x-73r7",
+        "fixed in: 5.2.18, 6.0.9, 6.1.2",
+        "EPSS: 0.005"
+      ],
+      "nist_800_207_tenets": [
+        5
+      ],
+      "nist_800_53": [
+        "RA-5",
+        "SI-2",
+        "SR-3"
+      ],
+      "remediation": "Upgrade to a fixed version listed in the advisory, or remove the dependency.",
+      "references": [
+        "https://osv.dev"
+      ],
+      "nist_csf_2": [
+        "ID.RA-01",
+        "GV.SC-07",
+        "PR.PS-02"
+      ],
+      "nist_800_207a": false,
+      "policy_context": [
+        "EO 14028 Sec. 4 (software supply chain security)"
+      ],
+      "explanation": {
+        "plain": "A third-party software library used by this project has a published security problem.",
+        "impact": "Applications inherit their libraries' weaknesses; outdated libraries are one of the most common ways in.",
+        "steps": [
+          "Upgrade to a 'fixed in' version shown in the evidence.",
+          "Re-run your tests and ztlens deps to confirm.",
+          "Keep a lockfile and enable automated dependency updates."
+        ],
+        "example": "pip install 'jinja2>=3.1.6'   # or: npm install lodash@latest"
+      }
+    },
+    {
+      "rule_id": "VUL004",
+      "source": "dependencies",
+      "title": "Vulnerable open-source dependency (OSV)",
+      "severity": "low",
+      "principal": "django@2.2.28",
+      "message": "CVE-2026-87890 affects django@2.2.28: Django is vulnerable to server-side request forgery via bytes values in GeoDjango spatial lookups",
+      "evidence": [
+        "cve: CVE-2026-87890",
+        "advisory: GHSA-7cqx-w4gp-37v7",
+        "fixed in: 5.2.18, 6.0.9, 6.1.2",
+        "EPSS: 0.003"
+      ],
+      "nist_800_207_tenets": [
+        5
+      ],
+      "nist_800_53": [
+        "RA-5",
+        "SI-2",
+        "SR-3"
+      ],
+      "remediation": "Upgrade to a fixed version listed in the advisory, or remove the dependency.",
+      "references": [
+        "https://osv.dev"
+      ],
+      "nist_csf_2": [
+        "ID.RA-01",
+        "GV.SC-07",
+        "PR.PS-02"
+      ],
+      "nist_800_207a": false,
+      "policy_context": [
+        "EO 14028 Sec. 4 (software supply chain security)"
+      ],
+      "explanation": {
+        "plain": "A third-party software library used by this project has a published security problem.",
+        "impact": "Applications inherit their libraries' weaknesses; outdated libraries are one of the most common ways in.",
+        "steps": [
+          "Upgrade to a 'fixed in' version shown in the evidence.",
+          "Re-run your tests and ztlens deps to confirm.",
+          "Keep a lockfile and enable automated dependency updates."
+        ],
+        "example": "pip install 'jinja2>=3.1.6'   # or: npm install lodash@latest"
+      }
+    },
+    {
+      "rule_id": "VUL004",
+      "source": "dependencies",
+      "title": "Vulnerable open-source dependency (OSV)",
+      "severity": "low",
+      "principal": "django@2.2.28",
       "message": "CVE-2025-48432 affects django@2.2.28: Django Improper Output Neutralization for Logs vulnerability",
       "evidence": [
         "cve: CVE-2025-48432",
         "advisory: GHSA-7xr5-9hcq-chf9",
         "fixed in: 4.2.22, 5.1.10, 5.2.2",
-        "EPSS: 0.007"
+        "EPSS: 0.008"
       ],
       "nist_800_207_tenets": [
         5
@@ -28886,6 +28976,51 @@
       "title": "Vulnerable open-source dependency (OSV)",
       "severity": "low",
       "principal": "django@2.2.28",
+      "message": "CVE-2026-114582 affects django@2.2.28: Django is vulnerable to server-side request forgery and local file reads via SpatialReference string input",
+      "evidence": [
+        "cve: CVE-2026-114582",
+        "advisory: GHSA-c37w-4pqp-2hm7",
+        "fixed in: 5.2.19, 6.0.10, 6.1.3",
+        "EPSS: 0.004"
+      ],
+      "nist_800_207_tenets": [
+        5
+      ],
+      "nist_800_53": [
+        "RA-5",
+        "SI-2",
+        "SR-3"
+      ],
+      "remediation": "Upgrade to a fixed version listed in the advisory, or remove the dependency.",
+      "references": [
+        "https://osv.dev"
+      ],
+      "nist_csf_2": [
+        "ID.RA-01",
+        "GV.SC-07",
+        "PR.PS-02"
+      ],
+      "nist_800_207a": false,
+      "policy_context": [
+        "EO 14028 Sec. 4 (software supply chain security)"
+      ],
+      "explanation": {
+        "plain": "A third-party software library used by this project has a published security problem.",
+        "impact": "Applications inherit their libraries' weaknesses; outdated libraries are one of the most common ways in.",
+        "steps": [
+          "Upgrade to a 'fixed in' version shown in the evidence.",
+          "Re-run your tests and ztlens deps to confirm.",
+          "Keep a lockfile and enable automated dependency updates."
+        ],
+        "example": "pip install 'jinja2>=3.1.6'   # or: npm install lodash@latest"
+      }
+    },
+    {
+      "rule_id": "VUL004",
+      "source": "dependencies",
+      "title": "Vulnerable open-source dependency (OSV)",
+      "severity": "low",
+      "principal": "django@2.2.28",
       "message": "CVE-2026-53877 affects django@2.2.28:  Django: GDALRaster may over-read heap memory when constructed from bytes",
       "evidence": [
         "cve: CVE-2026-53877",
@@ -28931,12 +29066,57 @@
       "title": "Vulnerable open-source dependency (OSV)",
       "severity": "low",
       "principal": "django@2.2.28",
+      "message": "CVE-2026-77050 affects django@2.2.28: Django is vulnerable to denial of service via memory exhaustion in get_supported_language_variant()",
+      "evidence": [
+        "cve: CVE-2026-77050",
+        "advisory: GHSA-mxcg-2f2x-4q92",
+        "fixed in: 5.2.18, 6.0.9, 6.1.2",
+        "EPSS: 0.005"
+      ],
+      "nist_800_207_tenets": [
+        5
+      ],
+      "nist_800_53": [
+        "RA-5",
+        "SI-2",
+        "SR-3"
+      ],
+      "remediation": "Upgrade to a fixed version listed in the advisory, or remove the dependency.",
+      "references": [
+        "https://osv.dev"
+      ],
+      "nist_csf_2": [
+        "ID.RA-01",
+        "GV.SC-07",
+        "PR.PS-02"
+      ],
+      "nist_800_207a": false,
+      "policy_context": [
+        "EO 14028 Sec. 4 (software supply chain security)"
+      ],
+      "explanation": {
+        "plain": "A third-party software library used by this project has a published security problem.",
+        "impact": "Applications inherit their libraries' weaknesses; outdated libraries are one of the most common ways in.",
+        "steps": [
+          "Upgrade to a 'fixed in' version shown in the evidence.",
+          "Re-run your tests and ztlens deps to confirm.",
+          "Keep a lockfile and enable automated dependency updates."
+        ],
+        "example": "pip install 'jinja2>=3.1.6'   # or: npm install lodash@latest"
+      }
+    },
+    {
+      "rule_id": "VUL004",
+      "source": "dependencies",
+      "title": "Vulnerable open-source dependency (OSV)",
+      "severity": "low",
+      "principal": "django@2.2.28",
       "message": "CVE-2026-15830 affects django@2.2.28: Django GeoDjango vulnerable to denial of service through deeply nested geometry collections",
       "evidence": [
         "cve: CVE-2026-15830",
         "advisory: GHSA-q238-5cxm-5c9h, PYSEC-2026-3717",
         "fixed in: 5.2.17, 6.0.8, 6.1.1",
-        "EPSS: 0.015"
+        "EPSS: 0.022"
       ],
       "nist_800_207_tenets": [
         5
@@ -28982,6 +29162,141 @@
         "advisory: GHSA-rrqc-c2jx-6jgv, PYSEC-2026-1297",
         "fixed in: 4.2.16, 5.0.9, 5.1.1",
         "EPSS: 0.008"
+      ],
+      "nist_800_207_tenets": [
+        5
+      ],
+      "nist_800_53": [
+        "RA-5",
+        "SI-2",
+        "SR-3"
+      ],
+      "remediation": "Upgrade to a fixed version listed in the advisory, or remove the dependency.",
+      "references": [
+        "https://osv.dev"
+      ],
+      "nist_csf_2": [
+        "ID.RA-01",
+        "GV.SC-07",
+        "PR.PS-02"
+      ],
+      "nist_800_207a": false,
+      "policy_context": [
+        "EO 14028 Sec. 4 (software supply chain security)"
+      ],
+      "explanation": {
+        "plain": "A third-party software library used by this project has a published security problem.",
+        "impact": "Applications inherit their libraries' weaknesses; outdated libraries are one of the most common ways in.",
+        "steps": [
+          "Upgrade to a 'fixed in' version shown in the evidence.",
+          "Re-run your tests and ztlens deps to confirm.",
+          "Keep a lockfile and enable automated dependency updates."
+        ],
+        "example": "pip install 'jinja2>=3.1.6'   # or: npm install lodash@latest"
+      }
+    },
+    {
+      "rule_id": "VUL004",
+      "source": "dependencies",
+      "title": "Vulnerable open-source dependency (OSV)",
+      "severity": "low",
+      "principal": "django@2.2.28",
+      "message": "CVE-2026-87975 affects django@2.2.28: Django model formsets with editable primary keys allow forged deletion of objects outside the limiting queryset",
+      "evidence": [
+        "cve: CVE-2026-87975",
+        "advisory: GHSA-x869-hccf-fv7r",
+        "fixed in: 5.2.18, 6.0.9, 6.1.2",
+        "EPSS: 0.002"
+      ],
+      "nist_800_207_tenets": [
+        5
+      ],
+      "nist_800_53": [
+        "RA-5",
+        "SI-2",
+        "SR-3"
+      ],
+      "remediation": "Upgrade to a fixed version listed in the advisory, or remove the dependency.",
+      "references": [
+        "https://osv.dev"
+      ],
+      "nist_csf_2": [
+        "ID.RA-01",
+        "GV.SC-07",
+        "PR.PS-02"
+      ],
+      "nist_800_207a": false,
+      "policy_context": [
+        "EO 14028 Sec. 4 (software supply chain security)"
+      ],
+      "explanation": {
+        "plain": "A third-party software library used by this project has a published security problem.",
+        "impact": "Applications inherit their libraries' weaknesses; outdated libraries are one of the most common ways in.",
+        "steps": [
+          "Upgrade to a 'fixed in' version shown in the evidence.",
+          "Re-run your tests and ztlens deps to confirm.",
+          "Keep a lockfile and enable automated dependency updates."
+        ],
+        "example": "pip install 'jinja2>=3.1.6'   # or: npm install lodash@latest"
+      }
+    },
+    {
+      "rule_id": "VUL004",
+      "source": "dependencies",
+      "title": "Vulnerable open-source dependency (OSV)",
+      "severity": "low",
+      "principal": "django@4.1.8",
+      "message": "CVE-2026-84429 affects django@4.1.8: Django is vulnerable to denial of service via quadratic-time parsing in parse_header_parameters()",
+      "evidence": [
+        "cve: CVE-2026-84429",
+        "advisory: GHSA-76g2-x83x-73r7",
+        "fixed in: 5.2.18, 6.0.9, 6.1.2",
+        "EPSS: 0.005"
+      ],
+      "nist_800_207_tenets": [
+        5
+      ],
+      "nist_800_53": [
+        "RA-5",
+        "SI-2",
+        "SR-3"
+      ],
+      "remediation": "Upgrade to a fixed version listed in the advisory, or remove the dependency.",
+      "references": [
+        "https://osv.dev"
+      ],
+      "nist_csf_2": [
+        "ID.RA-01",
+        "GV.SC-07",
+        "PR.PS-02"
+      ],
+      "nist_800_207a": false,
+      "policy_context": [
+        "EO 14028 Sec. 4 (software supply chain security)"
+      ],
+      "explanation": {
+        "plain": "A third-party software library used by this project has a published security problem.",
+        "impact": "Applications inherit their libraries' weaknesses; outdated libraries are one of the most common ways in.",
+        "steps": [
+          "Upgrade to a 'fixed in' version shown in the evidence.",
+          "Re-run your tests and ztlens deps to confirm.",
+          "Keep a lockfile and enable automated dependency updates."
+        ],
+        "example": "pip install 'jinja2>=3.1.6'   # or: npm install lodash@latest"
+      }
+    },
+    {
+      "rule_id": "VUL004",
+      "source": "dependencies",
+      "title": "Vulnerable open-source dependency (OSV)",
+      "severity": "low",
+      "principal": "django@4.1.8",
+      "message": "CVE-2026-87890 affects django@4.1.8: Django is vulnerable to server-side request forgery via bytes values in GeoDjango spatial lookups",
+      "evidence": [
+        "cve: CVE-2026-87890",
+        "advisory: GHSA-7cqx-w4gp-37v7",
+        "fixed in: 5.2.18, 6.0.9, 6.1.2",
+        "EPSS: 0.003"
       ],
       "nist_800_207_tenets": [
         5
@@ -29071,7 +29386,7 @@
         "cve: CVE-2025-48432",
         "advisory: GHSA-7xr5-9hcq-chf9",
         "fixed in: 4.2.22, 5.1.10, 5.2.2",
-        "EPSS: 0.007"
+        "EPSS: 0.008"
       ],
       "nist_800_207_tenets": [
         5
@@ -29156,6 +29471,51 @@
       "title": "Vulnerable open-source dependency (OSV)",
       "severity": "low",
       "principal": "django@4.1.8",
+      "message": "CVE-2026-114582 affects django@4.1.8: Django is vulnerable to server-side request forgery and local file reads via SpatialReference string input",
+      "evidence": [
+        "cve: CVE-2026-114582",
+        "advisory: GHSA-c37w-4pqp-2hm7",
+        "fixed in: 5.2.19, 6.0.10, 6.1.3",
+        "EPSS: 0.004"
+      ],
+      "nist_800_207_tenets": [
+        5
+      ],
+      "nist_800_53": [
+        "RA-5",
+        "SI-2",
+        "SR-3"
+      ],
+      "remediation": "Upgrade to a fixed version listed in the advisory, or remove the dependency.",
+      "references": [
+        "https://osv.dev"
+      ],
+      "nist_csf_2": [
+        "ID.RA-01",
+        "GV.SC-07",
+        "PR.PS-02"
+      ],
+      "nist_800_207a": false,
+      "policy_context": [
+        "EO 14028 Sec. 4 (software supply chain security)"
+      ],
+      "explanation": {
+        "plain": "A third-party software library used by this project has a published security problem.",
+        "impact": "Applications inherit their libraries' weaknesses; outdated libraries are one of the most common ways in.",
+        "steps": [
+          "Upgrade to a 'fixed in' version shown in the evidence.",
+          "Re-run your tests and ztlens deps to confirm.",
+          "Keep a lockfile and enable automated dependency updates."
+        ],
+        "example": "pip install 'jinja2>=3.1.6'   # or: npm install lodash@latest"
+      }
+    },
+    {
+      "rule_id": "VUL004",
+      "source": "dependencies",
+      "title": "Vulnerable open-source dependency (OSV)",
+      "severity": "low",
+      "principal": "django@4.1.8",
       "message": "CVE-2026-53877 affects django@4.1.8:  Django: GDALRaster may over-read heap memory when constructed from bytes",
       "evidence": [
         "cve: CVE-2026-53877",
@@ -29201,12 +29561,57 @@
       "title": "Vulnerable open-source dependency (OSV)",
       "severity": "low",
       "principal": "django@4.1.8",
+      "message": "CVE-2026-77050 affects django@4.1.8: Django is vulnerable to denial of service via memory exhaustion in get_supported_language_variant()",
+      "evidence": [
+        "cve: CVE-2026-77050",
+        "advisory: GHSA-mxcg-2f2x-4q92",
+        "fixed in: 5.2.18, 6.0.9, 6.1.2",
+        "EPSS: 0.005"
+      ],
+      "nist_800_207_tenets": [
+        5
+      ],
+      "nist_800_53": [
+        "RA-5",
+        "SI-2",
+        "SR-3"
+      ],
+      "remediation": "Upgrade to a fixed version listed in the advisory, or remove the dependency.",
+      "references": [
+        "https://osv.dev"
+      ],
+      "nist_csf_2": [
+        "ID.RA-01",
+        "GV.SC-07",
+        "PR.PS-02"
+      ],
+      "nist_800_207a": false,
+      "policy_context": [
+        "EO 14028 Sec. 4 (software supply chain security)"
+      ],
+      "explanation": {
+        "plain": "A third-party software library used by this project has a published security problem.",
+        "impact": "Applications inherit their libraries' weaknesses; outdated libraries are one of the most common ways in.",
+        "steps": [
+          "Upgrade to a 'fixed in' version shown in the evidence.",
+          "Re-run your tests and ztlens deps to confirm.",
+          "Keep a lockfile and enable automated dependency updates."
+        ],
+        "example": "pip install 'jinja2>=3.1.6'   # or: npm install lodash@latest"
+      }
+    },
+    {
+      "rule_id": "VUL004",
+      "source": "dependencies",
+      "title": "Vulnerable open-source dependency (OSV)",
+      "severity": "low",
+      "principal": "django@4.1.8",
       "message": "CVE-2026-15830 affects django@4.1.8: Django GeoDjango vulnerable to denial of service through deeply nested geometry collections",
       "evidence": [
         "cve: CVE-2026-15830",
         "advisory: GHSA-q238-5cxm-5c9h, PYSEC-2026-3717",
         "fixed in: 5.2.17, 6.0.8, 6.1.1",
-        "EPSS: 0.015"
+        "EPSS: 0.022"
       ],
       "nist_800_207_tenets": [
         5
@@ -29252,6 +29657,51 @@
         "advisory: GHSA-rrqc-c2jx-6jgv, PYSEC-2026-1297",
         "fixed in: 4.2.16, 5.0.9, 5.1.1",
         "EPSS: 0.008"
+      ],
+      "nist_800_207_tenets": [
+        5
+      ],
+      "nist_800_53": [
+        "RA-5",
+        "SI-2",
+        "SR-3"
+      ],
+      "remediation": "Upgrade to a fixed version listed in the advisory, or remove the dependency.",
+      "references": [
+        "https://osv.dev"
+      ],
+      "nist_csf_2": [
+        "ID.RA-01",
+        "GV.SC-07",
+        "PR.PS-02"
+      ],
+      "nist_800_207a": false,
+      "policy_context": [
+        "EO 14028 Sec. 4 (software supply chain security)"
+      ],
+      "explanation": {
+        "plain": "A third-party software library used by this project has a published security problem.",
+        "impact": "Applications inherit their libraries' weaknesses; outdated libraries are one of the most common ways in.",
+        "steps": [
+          "Upgrade to a 'fixed in' version shown in the evidence.",
+          "Re-run your tests and ztlens deps to confirm.",
+          "Keep a lockfile and enable automated dependency updates."
+        ],
+        "example": "pip install 'jinja2>=3.1.6'   # or: npm install lodash@latest"
+      }
+    },
+    {
+      "rule_id": "VUL004",
+      "source": "dependencies",
+      "title": "Vulnerable open-source dependency (OSV)",
+      "severity": "low",
+      "principal": "django@4.1.8",
+      "message": "CVE-2026-87975 affects django@4.1.8: Django model formsets with editable primary keys allow forged deletion of objects outside the limiting queryset",
+      "evidence": [
+        "cve: CVE-2026-87975",
+        "advisory: GHSA-x869-hccf-fv7r",
+        "fixed in: 5.2.18, 6.0.9, 6.1.2",
+        "EPSS: 0.002"
       ],
       "nist_800_207_tenets": [
         5
@@ -29476,7 +29926,7 @@
         "cve: CVE-2026-65903",
         "advisory: GHSA-39q2-94rc-95cp",
         "fixed in: 3.4.0",
-        "EPSS: 0.041"
+        "EPSS: 0.038"
       ],
       "nist_800_207_tenets": [
         5
@@ -29746,7 +30196,7 @@
         "cve: CVE-2026-41239",
         "advisory: GHSA-crv5-9vww-q3g8",
         "fixed in: 3.4.0",
-        "EPSS: 0.002"
+        "EPSS: 0.003"
       ],
       "nist_800_207_tenets": [
         5
@@ -29791,7 +30241,7 @@
         "cve: CVE-2026-41240",
         "advisory: GHSA-h7mw-gpvr-xq4m",
         "fixed in: 3.4.0",
-        "EPSS: 0.003"
+        "EPSS: 0.004"
       ],
       "nist_800_207_tenets": [
         5
@@ -29881,7 +30331,7 @@
         "cve: CVE-2026-49458",
         "advisory: GHSA-hpcv-96wg-7vj8",
         "fixed in: 3.4.6",
-        "EPSS: 0.003"
+        "EPSS: 0.004"
       ],
       "nist_800_207_tenets": [
         5
@@ -30061,7 +30511,7 @@
         "cve: CVE-2025-26791",
         "advisory: GHSA-vhxf-7vqr-mrjg",
         "fixed in: 3.2.4",
-        "EPSS: 0.005"
+        "EPSS: 0.006"
       ],
       "nist_800_207_tenets": [
         5
@@ -30286,7 +30736,7 @@
         "cve: CVE-2023-26159",
         "advisory: GHSA-jchw-25xp-jwwc",
         "fixed in: 1.15.4",
-        "EPSS: 0.007"
+        "EPSS: 0.008"
       ],
       "nist_800_207_tenets": [
         5
@@ -30332,51 +30782,6 @@
         "advisory: GHSA-r4q5-vmmm-2653",
         "fixed in: 1.16.0",
         "EPSS: 0.007"
-      ],
-      "nist_800_207_tenets": [
-        5
-      ],
-      "nist_800_53": [
-        "RA-5",
-        "SI-2",
-        "SR-3"
-      ],
-      "remediation": "Upgrade to a fixed version listed in the advisory, or remove the dependency.",
-      "references": [
-        "https://osv.dev"
-      ],
-      "nist_csf_2": [
-        "ID.RA-01",
-        "GV.SC-07",
-        "PR.PS-02"
-      ],
-      "nist_800_207a": false,
-      "policy_context": [
-        "EO 14028 Sec. 4 (software supply chain security)"
-      ],
-      "explanation": {
-        "plain": "A third-party software library used by this project has a published security problem.",
-        "impact": "Applications inherit their libraries' weaknesses; outdated libraries are one of the most common ways in.",
-        "steps": [
-          "Upgrade to a 'fixed in' version shown in the evidence.",
-          "Re-run your tests and ztlens deps to confirm.",
-          "Keep a lockfile and enable automated dependency updates."
-        ],
-        "example": "pip install 'jinja2>=3.1.6'   # or: npm install lodash@latest"
-      }
-    },
-    {
-      "rule_id": "VUL004",
-      "source": "dependencies",
-      "title": "Vulnerable open-source dependency (OSV)",
-      "severity": "low",
-      "principal": "glob@7.2.0",
-      "message": "CVE-2026-144291 affects glob@7.2.0: Glob: Absolute `ignore` pattern silently bypassed when `root`/`cwd` path contains braces",
-      "evidence": [
-        "cve: CVE-2026-144291",
-        "advisory: GHSA-c6wh-w8c3-cv3g",
-        "fixed in: 14.0.6",
-        "EPSS: 0.009"
       ],
       "nist_800_207_tenets": [
         5
@@ -30691,7 +31096,7 @@
         "cve: CVE-2024-3651",
         "advisory: GHSA-jjg7-2v4v-x38h, PYSEC-2024-60",
         "fixed in: 1d365e17e10d72d0b7876316fc7b9ca0eebdd38d, 3.7",
-        "EPSS: 0.011"
+        "EPSS: 0.014"
       ],
       "nist_800_207_tenets": [
         5
@@ -30736,7 +31141,7 @@
         "cve: CVE-2025-27516",
         "advisory: GHSA-cpwx-vrp4-4pq7, PYSEC-2026-1471",
         "fixed in: 3.1.6",
-        "EPSS: 0.004"
+        "EPSS: 0.005"
       ],
       "nist_800_207_tenets": [
         5
@@ -31315,7 +31720,7 @@
         "cve: CVE-2025-13465",
         "advisory: GHSA-xxjr-mmjv-4gpg",
         "fixed in: 4.17.23, 4.18.0",
-        "EPSS: 0.008"
+        "EPSS: 0.018"
       ],
       "nist_800_207_tenets": [
         5
@@ -31405,7 +31810,7 @@
         "cve: CVE-2024-4067",
         "advisory: GHSA-952p-6rrq-rcjv",
         "fixed in: 4.0.8",
-        "EPSS: 0.012"
+        "EPSS: 0.014"
       ],
       "nist_800_207_tenets": [
         5
@@ -31450,7 +31855,7 @@
         "cve: CVE-2024-4067",
         "advisory: GHSA-952p-6rrq-rcjv",
         "fixed in: 4.0.8",
-        "EPSS: 0.012"
+        "EPSS: 0.014"
       ],
       "nist_800_207_tenets": [
         5
@@ -32080,7 +32485,7 @@
         "cve: CVE-2024-55565",
         "advisory: GHSA-mwcw-c2x4-8c55",
         "fixed in: 3.3.8, 5.0.9",
-        "EPSS: 0.006"
+        "EPSS: 0.007"
       ],
       "nist_800_207_tenets": [
         5
@@ -34277,7 +34682,7 @@
         "cve: CVE-2023-44270",
         "advisory: GHSA-7fh5-64p2-3v2j",
         "fixed in: 8.4.31",
-        "EPSS: 0.008"
+        "EPSS: 0.010"
       ],
       "nist_800_207_tenets": [
         5
@@ -34993,7 +35398,7 @@
         "cve: CVE-2024-47081",
         "advisory: GHSA-9hjg-9r4m-mvj7, PYSEC-2026-1872",
         "fixed in: 2.32.4",
-        "EPSS: 0.007"
+        "EPSS: 0.010"
       ],
       "nist_800_207_tenets": [
         5
@@ -35128,7 +35533,7 @@
         "cve: CVE-2023-32681",
         "advisory: GHSA-j8r2-6x86-q33q, PYSEC-2023-74",
         "fixed in: 2.31.0, 74ea7cf7a6a27a4eeb2ae24e162bcc942a6706d5",
-        "EPSS: 0.026"
+        "EPSS: 0.030"
       ],
       "nist_800_207_tenets": [
         5
@@ -35174,6 +35579,231 @@
         "advisory: PYSEC-2023-206",
         "fixed in: 023a0d52f106321838ab1c0997e76693f4dcbdf6, 4.14.0",
         "EPSS: 0.010"
+      ],
+      "nist_800_207_tenets": [
+        5
+      ],
+      "nist_800_53": [
+        "RA-5",
+        "SI-2",
+        "SR-3"
+      ],
+      "remediation": "Upgrade to a fixed version listed in the advisory, or remove the dependency.",
+      "references": [
+        "https://osv.dev"
+      ],
+      "nist_csf_2": [
+        "ID.RA-01",
+        "GV.SC-07",
+        "PR.PS-02"
+      ],
+      "nist_800_207a": false,
+      "policy_context": [
+        "EO 14028 Sec. 4 (software supply chain security)"
+      ],
+      "explanation": {
+        "plain": "A third-party software library used by this project has a published security problem.",
+        "impact": "Applications inherit their libraries' weaknesses; outdated libraries are one of the most common ways in.",
+        "steps": [
+          "Upgrade to a 'fixed in' version shown in the evidence.",
+          "Re-run your tests and ztlens deps to confirm.",
+          "Keep a lockfile and enable automated dependency updates."
+        ],
+        "example": "pip install 'jinja2>=3.1.6'   # or: npm install lodash@latest"
+      }
+    },
+    {
+      "rule_id": "VUL004",
+      "source": "dependencies",
+      "title": "Vulnerable open-source dependency (OSV)",
+      "severity": "low",
+      "principal": "semver@5.7.1",
+      "message": "CVE-2026-137201 affects semver@5.7.1: node-semver has Regular Expression Denial of Service (ReDoS) in range parsing",
+      "evidence": [
+        "cve: CVE-2026-137201",
+        "advisory: GHSA-rfgr-cjwv-66j6",
+        "fixed in: 5.7.3, 6.3.2, 7.8.6",
+        "EPSS: 0.003"
+      ],
+      "nist_800_207_tenets": [
+        5
+      ],
+      "nist_800_53": [
+        "RA-5",
+        "SI-2",
+        "SR-3"
+      ],
+      "remediation": "Upgrade to a fixed version listed in the advisory, or remove the dependency.",
+      "references": [
+        "https://osv.dev"
+      ],
+      "nist_csf_2": [
+        "ID.RA-01",
+        "GV.SC-07",
+        "PR.PS-02"
+      ],
+      "nist_800_207a": false,
+      "policy_context": [
+        "EO 14028 Sec. 4 (software supply chain security)"
+      ],
+      "explanation": {
+        "plain": "A third-party software library used by this project has a published security problem.",
+        "impact": "Applications inherit their libraries' weaknesses; outdated libraries are one of the most common ways in.",
+        "steps": [
+          "Upgrade to a 'fixed in' version shown in the evidence.",
+          "Re-run your tests and ztlens deps to confirm.",
+          "Keep a lockfile and enable automated dependency updates."
+        ],
+        "example": "pip install 'jinja2>=3.1.6'   # or: npm install lodash@latest"
+      }
+    },
+    {
+      "rule_id": "VUL004",
+      "source": "dependencies",
+      "title": "Vulnerable open-source dependency (OSV)",
+      "severity": "low",
+      "principal": "semver@6.3.0",
+      "message": "CVE-2026-137201 affects semver@6.3.0: node-semver has Regular Expression Denial of Service (ReDoS) in range parsing",
+      "evidence": [
+        "cve: CVE-2026-137201",
+        "advisory: GHSA-rfgr-cjwv-66j6",
+        "fixed in: 5.7.3, 6.3.2, 7.8.6",
+        "EPSS: 0.003"
+      ],
+      "nist_800_207_tenets": [
+        5
+      ],
+      "nist_800_53": [
+        "RA-5",
+        "SI-2",
+        "SR-3"
+      ],
+      "remediation": "Upgrade to a fixed version listed in the advisory, or remove the dependency.",
+      "references": [
+        "https://osv.dev"
+      ],
+      "nist_csf_2": [
+        "ID.RA-01",
+        "GV.SC-07",
+        "PR.PS-02"
+      ],
+      "nist_800_207a": false,
+      "policy_context": [
+        "EO 14028 Sec. 4 (software supply chain security)"
+      ],
+      "explanation": {
+        "plain": "A third-party software library used by this project has a published security problem.",
+        "impact": "Applications inherit their libraries' weaknesses; outdated libraries are one of the most common ways in.",
+        "steps": [
+          "Upgrade to a 'fixed in' version shown in the evidence.",
+          "Re-run your tests and ztlens deps to confirm.",
+          "Keep a lockfile and enable automated dependency updates."
+        ],
+        "example": "pip install 'jinja2>=3.1.6'   # or: npm install lodash@latest"
+      }
+    },
+    {
+      "rule_id": "VUL004",
+      "source": "dependencies",
+      "title": "Vulnerable open-source dependency (OSV)",
+      "severity": "low",
+      "principal": "semver@7.3.5",
+      "message": "CVE-2026-137201 affects semver@7.3.5: node-semver has Regular Expression Denial of Service (ReDoS) in range parsing",
+      "evidence": [
+        "cve: CVE-2026-137201",
+        "advisory: GHSA-rfgr-cjwv-66j6",
+        "fixed in: 5.7.3, 6.3.2, 7.8.6",
+        "EPSS: 0.003"
+      ],
+      "nist_800_207_tenets": [
+        5
+      ],
+      "nist_800_53": [
+        "RA-5",
+        "SI-2",
+        "SR-3"
+      ],
+      "remediation": "Upgrade to a fixed version listed in the advisory, or remove the dependency.",
+      "references": [
+        "https://osv.dev"
+      ],
+      "nist_csf_2": [
+        "ID.RA-01",
+        "GV.SC-07",
+        "PR.PS-02"
+      ],
+      "nist_800_207a": false,
+      "policy_context": [
+        "EO 14028 Sec. 4 (software supply chain security)"
+      ],
+      "explanation": {
+        "plain": "A third-party software library used by this project has a published security problem.",
+        "impact": "Applications inherit their libraries' weaknesses; outdated libraries are one of the most common ways in.",
+        "steps": [
+          "Upgrade to a 'fixed in' version shown in the evidence.",
+          "Re-run your tests and ztlens deps to confirm.",
+          "Keep a lockfile and enable automated dependency updates."
+        ],
+        "example": "pip install 'jinja2>=3.1.6'   # or: npm install lodash@latest"
+      }
+    },
+    {
+      "rule_id": "VUL004",
+      "source": "dependencies",
+      "title": "Vulnerable open-source dependency (OSV)",
+      "severity": "low",
+      "principal": "semver@7.3.7",
+      "message": "CVE-2026-137201 affects semver@7.3.7: node-semver has Regular Expression Denial of Service (ReDoS) in range parsing",
+      "evidence": [
+        "cve: CVE-2026-137201",
+        "advisory: GHSA-rfgr-cjwv-66j6",
+        "fixed in: 5.7.3, 6.3.2, 7.8.6",
+        "EPSS: 0.003"
+      ],
+      "nist_800_207_tenets": [
+        5
+      ],
+      "nist_800_53": [
+        "RA-5",
+        "SI-2",
+        "SR-3"
+      ],
+      "remediation": "Upgrade to a fixed version listed in the advisory, or remove the dependency.",
+      "references": [
+        "https://osv.dev"
+      ],
+      "nist_csf_2": [
+        "ID.RA-01",
+        "GV.SC-07",
+        "PR.PS-02"
+      ],
+      "nist_800_207a": false,
+      "policy_context": [
+        "EO 14028 Sec. 4 (software supply chain security)"
+      ],
+      "explanation": {
+        "plain": "A third-party software library used by this project has a published security problem.",
+        "impact": "Applications inherit their libraries' weaknesses; outdated libraries are one of the most common ways in.",
+        "steps": [
+          "Upgrade to a 'fixed in' version shown in the evidence.",
+          "Re-run your tests and ztlens deps to confirm.",
+          "Keep a lockfile and enable automated dependency updates."
+        ],
+        "example": "pip install 'jinja2>=3.1.6'   # or: npm install lodash@latest"
+      }
+    },
+    {
+      "rule_id": "VUL004",
+      "source": "dependencies",
+      "title": "Vulnerable open-source dependency (OSV)",
+      "severity": "low",
+      "principal": "semver@7.5.0",
+      "message": "CVE-2026-137201 affects semver@7.5.0: node-semver has Regular Expression Denial of Service (ReDoS) in range parsing",
+      "evidence": [
+        "cve: CVE-2026-137201",
+        "advisory: GHSA-rfgr-cjwv-66j6",
+        "fixed in: 5.7.3, 6.3.2, 7.8.6",
+        "EPSS: 0.003"
       ],
       "nist_800_207_tenets": [
         5
@@ -36424,7 +37054,7 @@
         "cve: CVE-2024-37891",
         "advisory: GHSA-34jh-p97f-mpxf, PYSEC-2026-1995",
         "fixed in: 1.26.19, 2.2.2",
-        "EPSS: 0.010"
+        "EPSS: 0.011"
       ],
       "nist_800_207_tenets": [
         5
@@ -36514,7 +37144,7 @@
         "cve: CVE-2025-50181",
         "advisory: GHSA-pq67-6m6q-mj2v, PYSEC-2026-1999",
         "fixed in: 2.5.0",
-        "EPSS: 0.004"
+        "EPSS: 0.005"
       ],
       "nist_800_207_tenets": [
         5
@@ -36649,7 +37279,7 @@
         "cve: CVE-2025-30359",
         "advisory: GHSA-4v9v-hfq4-rm2v",
         "fixed in: 5.2.1",
-        "EPSS: 0.005"
+        "EPSS: 0.006"
       ],
       "nist_800_207_tenets": [
         5
@@ -37009,7 +37639,7 @@
         "cve: CVE-2023-26115",
         "advisory: GHSA-j8xg-fqg3-53r7",
         "fixed in: 1.2.4",
-        "EPSS: 0.014"
+        "EPSS: 0.017"
       ],
       "nist_800_207_tenets": [
         5
@@ -38044,7 +38674,7 @@
         "cve: CVE-2025-5889",
         "advisory: GHSA-v6h2-p8h4-qcjw",
         "fixed in: 1.1.12, 2.0.2, 3.0.1, 4.0.1",
-        "EPSS: 0.006"
+        "EPSS: 0.008"
       ],
       "nist_800_207_tenets": [
         5
@@ -38089,7 +38719,7 @@
         "cve: CVE-2024-39689",
         "advisory: GHSA-248v-346w-9cwc, PYSEC-2024-230",
         "fixed in: 2024.7.4, bd8153872e9c6fc98f4023df9c2deaffea2fa463",
-        "EPSS: 0.009"
+        "EPSS: 0.010"
       ],
       "nist_800_207_tenets": [
         5
@@ -38398,6 +39028,51 @@
       "source": "dependencies",
       "title": "Vulnerable open-source dependency (OSV)",
       "severity": "info",
+      "principal": "django@2.2.28",
+      "message": "CVE-2026-113593 affects django@2.2.28: Django cache middleware may expose private data due to identical cache keys for empty and missing Vary headers",
+      "evidence": [
+        "cve: CVE-2026-113593",
+        "advisory: GHSA-rpcg-ffqj-qpjw",
+        "fixed in: 5.2.19, 6.0.10, 6.1.3",
+        "EPSS: 0.004"
+      ],
+      "nist_800_207_tenets": [
+        5
+      ],
+      "nist_800_53": [
+        "RA-5",
+        "SI-2",
+        "SR-3"
+      ],
+      "remediation": "Upgrade to a fixed version listed in the advisory, or remove the dependency.",
+      "references": [
+        "https://osv.dev"
+      ],
+      "nist_csf_2": [
+        "ID.RA-01",
+        "GV.SC-07",
+        "PR.PS-02"
+      ],
+      "nist_800_207a": false,
+      "policy_context": [
+        "EO 14028 Sec. 4 (software supply chain security)"
+      ],
+      "explanation": {
+        "plain": "A third-party software library used by this project has a published security problem.",
+        "impact": "Applications inherit their libraries' weaknesses; outdated libraries are one of the most common ways in.",
+        "steps": [
+          "Upgrade to a 'fixed in' version shown in the evidence.",
+          "Re-run your tests and ztlens deps to confirm.",
+          "Keep a lockfile and enable automated dependency updates."
+        ],
+        "example": "pip install 'jinja2>=3.1.6'   # or: npm install lodash@latest"
+      }
+    },
+    {
+      "rule_id": "VUL004",
+      "source": "dependencies",
+      "title": "Vulnerable open-source dependency (OSV)",
+      "severity": "info",
       "principal": "django@4.1.8",
       "message": "CVE-2026-48588 affects django@4.1.8: Django: cache middleware may expose private responses when unrelated request cookies are present",
       "evidence": [
@@ -38540,6 +39215,51 @@
         "advisory: GHSA-h7pc-vwp9-298g",
         "fixed in: 5.2.15, 6.0.6",
         "EPSS: 0.002"
+      ],
+      "nist_800_207_tenets": [
+        5
+      ],
+      "nist_800_53": [
+        "RA-5",
+        "SI-2",
+        "SR-3"
+      ],
+      "remediation": "Upgrade to a fixed version listed in the advisory, or remove the dependency.",
+      "references": [
+        "https://osv.dev"
+      ],
+      "nist_csf_2": [
+        "ID.RA-01",
+        "GV.SC-07",
+        "PR.PS-02"
+      ],
+      "nist_800_207a": false,
+      "policy_context": [
+        "EO 14028 Sec. 4 (software supply chain security)"
+      ],
+      "explanation": {
+        "plain": "A third-party software library used by this project has a published security problem.",
+        "impact": "Applications inherit their libraries' weaknesses; outdated libraries are one of the most common ways in.",
+        "steps": [
+          "Upgrade to a 'fixed in' version shown in the evidence.",
+          "Re-run your tests and ztlens deps to confirm.",
+          "Keep a lockfile and enable automated dependency updates."
+        ],
+        "example": "pip install 'jinja2>=3.1.6'   # or: npm install lodash@latest"
+      }
+    },
+    {
+      "rule_id": "VUL004",
+      "source": "dependencies",
+      "title": "Vulnerable open-source dependency (OSV)",
+      "severity": "info",
+      "principal": "django@4.1.8",
+      "message": "CVE-2026-113593 affects django@4.1.8: Django cache middleware may expose private data due to identical cache keys for empty and missing Vary headers",
+      "evidence": [
+        "cve: CVE-2026-113593",
+        "advisory: GHSA-rpcg-ffqj-qpjw",
+        "fixed in: 5.2.19, 6.0.10, 6.1.3",
+        "EPSS: 0.004"
       ],
       "nist_800_207_tenets": [
         5
@@ -38988,7 +39708,7 @@
         "cve: CVE-2023-42282",
         "advisory: GHSA-78xj-cgh5-2h22",
         "fixed in: 1.1.9, 2.0.1",
-        "EPSS: 0.012"
+        "EPSS: 0.016"
       ],
       "nist_800_207_tenets": [
         5
@@ -40022,23 +40742,23 @@
     "ClusterRoleBinding/kyverno:reports-controller:view references missing ClusterRole/view"
   ],
   "posture": {
-    "score": 77.6,
+    "score": 77.5,
     "score_by_source": {
       "kubernetes": 58.1,
       "github-actions": 80.0,
-      "dependencies": 94.6
+      "dependencies": 94.5
     },
-    "risk_points": 1297.5,
+    "risk_points": 1304.5,
     "subjects": 1754,
     "risk_points_by_source": {
       "github-actions": 211.5,
-      "dependencies": 864.0,
+      "dependencies": 871.0,
       "kubernetes": 222.0
     },
     "risk_points_by_tenet": {
       "1": 115.0,
       "3": 255.5,
-      "5": 1012.0,
+      "5": 1019.0,
       "6": 127.0,
       "7": 70.0
     },
@@ -40060,16 +40780,16 @@
         "risk_points": 47.5
       },
       {
+        "subject": "django@4.1.8",
+        "risk_points": 33.5
+      },
+      {
         "subject": "serviceaccount:default:datadog-operator",
         "risk_points": 32.0
       },
       {
         "subject": "node-forge@1.3.1",
         "risk_points": 32.0
-      },
-      {
-        "subject": "django@4.1.8",
-        "risk_points": 31.0
       },
       {
         "subject": "@xmldom/xmldom@0.8.7",
@@ -40080,8 +40800,8 @@
         "risk_points": 24.5
       },
       {
-        "subject": "mistune@2.0.4",
-        "risk_points": 19.5
+        "subject": "django@2.2.28",
+        "risk_points": 21.0
       }
     ],
     "top_findings": [
@@ -40098,7 +40818,7 @@
     ]
   },
   "demo_sources": {
-    "generated": "2026-12-15 03:08 UTC",
+    "generated": "2026-12-21 16:33 UTC",
     "summary": "Real public inputs only, pinned so anyone can reproduce the result; refreshed weekly. Findings flag configurations worth reviewing, not confirmed exploitable flaws, and older releases have often been fixed upstream since.",
     "inputs": [
       {
