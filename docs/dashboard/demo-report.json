@@ -13,19 +13,19 @@
     "dependencies": 1595
   },
   "summary": {
-    "total": 927,
+    "total": 942,
     "by_severity": {
       "critical": 4,
       "high": 67,
-      "medium": 356,
-      "low": 435,
-      "info": 65
+      "medium": 360,
+      "low": 445,
+      "info": 66
     },
     "by_source": {
       "github-actions": 233,
       "vulnerability": 9,
       "kubernetes": 57,
-      "dependencies": 628
+      "dependencies": 643
     },
     "by_rule": {
       "GHA007": 1,
@@ -36,7 +36,7 @@
       "K8S003": 27,
       "K8S007": 4,
       "VUL002": 6,
-      "VUL004": 628,
+      "VUL004": 643,
       "GHA003": 149,
       "GHA004": 80,
       "K8S004": 11,
@@ -45,14 +45,14 @@
     "by_nist_800_207_tenet": {
       "1": 29,
       "3": 133,
-      "5": 788,
+      "5": 803,
       "6": 32,
       "7": 10
     },
     "by_nist_csf_function": {
-      "Govern": 779,
-      "Identify": 638,
-      "Protect": 920,
+      "Govern": 794,
+      "Identify": 653,
+      "Protect": 935,
       "Detect": 1,
       "Respond": 1,
       "Recover": 0
@@ -1829,11 +1829,11 @@
       "title": "High exploitation likelihood (EPSS)",
       "severity": "high",
       "principal": "aiohttp@3.8.4",
-      "message": "CVE-2024-23334 in aiohttp@3.8.4 has a 77% chance of exploitation activity in the next 30 days",
+      "message": "CVE-2024-23334 in aiohttp@3.8.4 has a 85% chance of exploitation activity in the next 30 days",
       "evidence": [
         "cve: CVE-2024-23334",
         "advisory: GHSA-5h86-8mv2-jq9f, PYSEC-2024-24",
-        "EPSS: 0.769 (percentile 1.00)",
+        "EPSS: 0.853 (percentile 1.00)",
         "fixed in: 1c335944d6a8b1298baf179b7c0b3069f10c514b, 3.9.2"
       ],
       "nist_800_207_tenets": [
@@ -2131,7 +2131,7 @@
         "cve: CVE-2026-144304",
         "advisory: GHSA-6q48-6c7w-9gw2, PYSEC-2026-4320",
         "fixed in: 2026.10.18",
-        "EPSS: 0.004"
+        "EPSS: 0.005"
       ],
       "nist_800_207_tenets": [
         5
@@ -2941,7 +2941,7 @@
         "cve: CVE-2026-9277",
         "advisory: GHSA-w7jw-789q-3m8p",
         "fixed in: 1.8.4",
-        "EPSS: 0.014"
+        "EPSS: 0.017"
       ],
       "nist_800_207_tenets": [
         5
@@ -3031,7 +3031,7 @@
         "cve: CVE-2026-140004",
         "advisory: GHSA-v36f-rjg3-3v46",
         "fixed in: 0.8.0",
-        "EPSS: 0.006"
+        "EPSS: 0.008"
       ],
       "nist_800_207_tenets": [
         5
@@ -8339,7 +8339,7 @@
         "cve: CVE-2024-21538",
         "advisory: GHSA-3xgq-45jj-v275",
         "fixed in: 6.0.6, 7.0.5",
-        "EPSS: 0.009"
+        "EPSS: 0.013"
       ],
       "nist_800_207_tenets": [
         5
@@ -8384,7 +8384,7 @@
         "cve: CVE-2026-137197",
         "advisory: GHSA-w3gc-668g-rf8f",
         "fixed in: 6.0.8, 7.1.1",
-        "EPSS: 0.008"
+        "EPSS: 0.011"
       ],
       "nist_800_207_tenets": [
         5
@@ -8429,7 +8429,7 @@
         "cve: CVE-2024-21538",
         "advisory: GHSA-3xgq-45jj-v275",
         "fixed in: 6.0.6, 7.0.5",
-        "EPSS: 0.009"
+        "EPSS: 0.013"
       ],
       "nist_800_207_tenets": [
         5
@@ -8474,7 +8474,7 @@
         "cve: CVE-2026-137197",
         "advisory: GHSA-w3gc-668g-rf8f",
         "fixed in: 6.0.8, 7.1.1",
-        "EPSS: 0.008"
+        "EPSS: 0.011"
       ],
       "nist_800_207_tenets": [
         5
@@ -8789,7 +8789,7 @@
         "cve: CVE-2026-15307",
         "advisory: GHSA-wvqv-fj8w-qmhm, PYSEC-2026-4035",
         "fixed in: 5.2.17, 6.0.8",
-        "EPSS: 0.011"
+        "EPSS: 0.012"
       ],
       "nist_800_207_tenets": [
         5
@@ -8969,7 +8969,7 @@
         "cve: CVE-2026-15307",
         "advisory: GHSA-wvqv-fj8w-qmhm, PYSEC-2026-4035",
         "fixed in: 5.2.17, 6.0.8",
-        "EPSS: 0.011"
+        "EPSS: 0.012"
       ],
       "nist_800_207_tenets": [
         5
@@ -9413,6 +9413,186 @@
       "source": "dependencies",
       "title": "Vulnerable open-source dependency (OSV)",
       "severity": "medium",
+      "principal": "domutils@2.8.0",
+      "message": "CVE-2026-145165 affects domutils@2.8.0: domutils: Many nodes from deeply nested or wide documents cause excessive CPU use in removeSubsets()",
+      "evidence": [
+        "cve: CVE-2026-145165",
+        "advisory: GHSA-42h4-gpjh-8xhf",
+        "fixed in: 4.1.0",
+        "EPSS: 0.014"
+      ],
+      "nist_800_207_tenets": [
+        5
+      ],
+      "nist_800_53": [
+        "RA-5",
+        "SI-2",
+        "SR-3"
+      ],
+      "remediation": "Upgrade to a fixed version listed in the advisory, or remove the dependency.",
+      "references": [
+        "https://osv.dev"
+      ],
+      "nist_csf_2": [
+        "ID.RA-01",
+        "GV.SC-07",
+        "PR.PS-02"
+      ],
+      "nist_800_207a": false,
+      "policy_context": [
+        "EO 14028 Sec. 4 (software supply chain security)"
+      ],
+      "explanation": {
+        "plain": "A third-party software library used by this project has a published security problem.",
+        "impact": "Applications inherit their libraries' weaknesses; outdated libraries are one of the most common ways in.",
+        "steps": [
+          "Upgrade to a 'fixed in' version shown in the evidence.",
+          "Re-run your tests and ztlens deps to confirm.",
+          "Keep a lockfile and enable automated dependency updates."
+        ],
+        "example": "pip install 'jinja2>=3.1.6'   # or: npm install lodash@latest"
+      }
+    },
+    {
+      "rule_id": "VUL004",
+      "source": "dependencies",
+      "title": "Vulnerable open-source dependency (OSV)",
+      "severity": "medium",
+      "principal": "domutils@2.8.0",
+      "message": "CVE-2026-145164 affects domutils@2.8.0: domutils: Nested feed items multiply media objects in getFeed()",
+      "evidence": [
+        "cve: CVE-2026-145164",
+        "advisory: GHSA-67qx-9g9r-35qr",
+        "fixed in: 4.1.0",
+        "EPSS: 0.015"
+      ],
+      "nist_800_207_tenets": [
+        5
+      ],
+      "nist_800_53": [
+        "RA-5",
+        "SI-2",
+        "SR-3"
+      ],
+      "remediation": "Upgrade to a fixed version listed in the advisory, or remove the dependency.",
+      "references": [
+        "https://osv.dev"
+      ],
+      "nist_csf_2": [
+        "ID.RA-01",
+        "GV.SC-07",
+        "PR.PS-02"
+      ],
+      "nist_800_207a": false,
+      "policy_context": [
+        "EO 14028 Sec. 4 (software supply chain security)"
+      ],
+      "explanation": {
+        "plain": "A third-party software library used by this project has a published security problem.",
+        "impact": "Applications inherit their libraries' weaknesses; outdated libraries are one of the most common ways in.",
+        "steps": [
+          "Upgrade to a 'fixed in' version shown in the evidence.",
+          "Re-run your tests and ztlens deps to confirm.",
+          "Keep a lockfile and enable automated dependency updates."
+        ],
+        "example": "pip install 'jinja2>=3.1.6'   # or: npm install lodash@latest"
+      }
+    },
+    {
+      "rule_id": "VUL004",
+      "source": "dependencies",
+      "title": "Vulnerable open-source dependency (OSV)",
+      "severity": "medium",
+      "principal": "domutils@3.0.1",
+      "message": "CVE-2026-145165 affects domutils@3.0.1: domutils: Many nodes from deeply nested or wide documents cause excessive CPU use in removeSubsets()",
+      "evidence": [
+        "cve: CVE-2026-145165",
+        "advisory: GHSA-42h4-gpjh-8xhf",
+        "fixed in: 4.1.0",
+        "EPSS: 0.014"
+      ],
+      "nist_800_207_tenets": [
+        5
+      ],
+      "nist_800_53": [
+        "RA-5",
+        "SI-2",
+        "SR-3"
+      ],
+      "remediation": "Upgrade to a fixed version listed in the advisory, or remove the dependency.",
+      "references": [
+        "https://osv.dev"
+      ],
+      "nist_csf_2": [
+        "ID.RA-01",
+        "GV.SC-07",
+        "PR.PS-02"
+      ],
+      "nist_800_207a": false,
+      "policy_context": [
+        "EO 14028 Sec. 4 (software supply chain security)"
+      ],
+      "explanation": {
+        "plain": "A third-party software library used by this project has a published security problem.",
+        "impact": "Applications inherit their libraries' weaknesses; outdated libraries are one of the most common ways in.",
+        "steps": [
+          "Upgrade to a 'fixed in' version shown in the evidence.",
+          "Re-run your tests and ztlens deps to confirm.",
+          "Keep a lockfile and enable automated dependency updates."
+        ],
+        "example": "pip install 'jinja2>=3.1.6'   # or: npm install lodash@latest"
+      }
+    },
+    {
+      "rule_id": "VUL004",
+      "source": "dependencies",
+      "title": "Vulnerable open-source dependency (OSV)",
+      "severity": "medium",
+      "principal": "domutils@3.0.1",
+      "message": "CVE-2026-145164 affects domutils@3.0.1: domutils: Nested feed items multiply media objects in getFeed()",
+      "evidence": [
+        "cve: CVE-2026-145164",
+        "advisory: GHSA-67qx-9g9r-35qr",
+        "fixed in: 4.1.0",
+        "EPSS: 0.015"
+      ],
+      "nist_800_207_tenets": [
+        5
+      ],
+      "nist_800_53": [
+        "RA-5",
+        "SI-2",
+        "SR-3"
+      ],
+      "remediation": "Upgrade to a fixed version listed in the advisory, or remove the dependency.",
+      "references": [
+        "https://osv.dev"
+      ],
+      "nist_csf_2": [
+        "ID.RA-01",
+        "GV.SC-07",
+        "PR.PS-02"
+      ],
+      "nist_800_207a": false,
+      "policy_context": [
+        "EO 14028 Sec. 4 (software supply chain security)"
+      ],
+      "explanation": {
+        "plain": "A third-party software library used by this project has a published security problem.",
+        "impact": "Applications inherit their libraries' weaknesses; outdated libraries are one of the most common ways in.",
+        "steps": [
+          "Upgrade to a 'fixed in' version shown in the evidence.",
+          "Re-run your tests and ztlens deps to confirm.",
+          "Keep a lockfile and enable automated dependency updates."
+        ],
+        "example": "pip install 'jinja2>=3.1.6'   # or: npm install lodash@latest"
+      }
+    },
+    {
+      "rule_id": "VUL004",
+      "source": "dependencies",
+      "title": "Vulnerable open-source dependency (OSV)",
+      "severity": "medium",
       "principal": "dulwich@0.21.3",
       "message": "CVE-2026-42305 affects dulwich@0.21.3: Dulwich has an arbitrary file write via NTFS-hostile tree entries on Windows",
       "evidence": [
@@ -9644,7 +9824,7 @@
         "cve: CVE-2023-33953",
         "advisory: GHSA-496j-2rq6-j6cc, PYSEC-2026-1424",
         "fixed in: 1.53.2, 1.54.3, 1.55.2, 1.56.2",
-        "EPSS: 0.005"
+        "EPSS: 0.007"
       ],
       "nist_800_207_tenets": [
         5
@@ -9824,7 +10004,7 @@
         "cve: CVE-2026-140102",
         "advisory: GHSA-hvp5-3mrg-q5hg",
         "fixed in: 2.0.12, 3.0.11, 4.2.2",
-        "EPSS: 0.010"
+        "EPSS: 0.013"
       ],
       "nist_800_207_tenets": [
         5
@@ -10138,7 +10318,7 @@
         "cve: CVE-2026-59869",
         "advisory: GHSA-52cp-r559-cp3m",
         "fixed in: 3.15.0, 4.3.0",
-        "EPSS: 0.005"
+        "EPSS: 0.006"
       ],
       "nist_800_207_tenets": [
         5
@@ -10228,7 +10408,7 @@
         "cve: CVE-2026-59869",
         "advisory: GHSA-52cp-r559-cp3m",
         "fixed in: 3.15.0, 4.3.0",
-        "EPSS: 0.005"
+        "EPSS: 0.006"
       ],
       "nist_800_207_tenets": [
         5
@@ -10273,7 +10453,7 @@
         "cve: CVE-2026-48801",
         "advisory: GHSA-22p9-wv53-3rq4",
         "fixed in: 5.0.1",
-        "EPSS: 0.004"
+        "EPSS: 0.005"
       ],
       "nist_800_207_tenets": [
         5
@@ -10318,7 +10498,7 @@
         "cve: CVE-2026-59887",
         "advisory: GHSA-v245-v573-v5vm",
         "fixed in: 5.0.2",
-        "EPSS: 0.005"
+        "EPSS: 0.006"
       ],
       "nist_800_207_tenets": [
         5
@@ -10363,7 +10543,7 @@
         "cve: CVE-2026-4800",
         "advisory: GHSA-r5fr-rjxr-66jc",
         "fixed in: 4.18.0",
-        "EPSS: 0.031"
+        "EPSS: 0.030"
       ],
       "nist_800_207_tenets": [
         5
@@ -11623,7 +11803,7 @@
         "cve: CVE-2026-33894",
         "advisory: GHSA-ppp5-5v6c-4jwp",
         "fixed in: 1.4.0",
-        "EPSS: 0.004"
+        "EPSS: 0.005"
       ],
       "nist_800_207_tenets": [
         5
@@ -16888,7 +17068,7 @@
         "cve: CVE-2026-140229",
         "advisory: GHSA-9239-v992-p74f",
         "fixed in: 8.0.0",
-        "EPSS: 0.008"
+        "EPSS: 0.009"
       ],
       "nist_800_207_tenets": [
         5
@@ -16933,7 +17113,7 @@
         "cve: CVE-2026-140231",
         "advisory: GHSA-9hmx-4f52-v64x",
         "fixed in: 8.0.0",
-        "EPSS: 0.006"
+        "EPSS: 0.007"
       ],
       "nist_800_207_tenets": [
         5
@@ -17473,7 +17653,7 @@
         "cve: CVE-2026-140230",
         "advisory: GHSA-xm6h-2993-3ch9",
         "fixed in: 8.0.0",
-        "EPSS: 0.008"
+        "EPSS: 0.009"
       ],
       "nist_800_207_tenets": [
         5
@@ -17968,7 +18148,7 @@
         "cve: CVE-2026-140001",
         "advisory: GHSA-7487-9gcw-9w8w",
         "fixed in: 0.8.1",
-        "EPSS: 0.005"
+        "EPSS: 0.008"
       ],
       "nist_800_207_tenets": [
         5
@@ -18013,7 +18193,7 @@
         "cve: CVE-2026-140005",
         "advisory: GHSA-9g4r-f5gq-qjrr",
         "fixed in: 0.8.0",
-        "EPSS: 0.006"
+        "EPSS: 0.008"
       ],
       "nist_800_207_tenets": [
         5
@@ -18058,7 +18238,7 @@
         "cve: CVE-2026-140003",
         "advisory: GHSA-c4gv-fww2-jp3r",
         "fixed in: 0.8.0",
-        "EPSS: 0.006"
+        "EPSS: 0.008"
       ],
       "nist_800_207_tenets": [
         5
@@ -18103,7 +18283,7 @@
         "cve: CVE-2026-140000",
         "advisory: GHSA-j7r2-xppq-m353",
         "fixed in: 0.8.2",
-        "EPSS: 0.006"
+        "EPSS: 0.008"
       ],
       "nist_800_207_tenets": [
         5
@@ -18238,7 +18418,7 @@
         "cve: CVE-2026-140002",
         "advisory: GHSA-v674-7268-hvqh",
         "fixed in: 0.8.1",
-        "EPSS: 0.006"
+        "EPSS: 0.008"
       ],
       "nist_800_207_tenets": [
         5
@@ -28666,7 +28846,7 @@
         "cve: CVE-2026-141401",
         "advisory: GHSA-4x64-245j-54h4",
         "fixed in: 8.1.0",
-        "EPSS: 0.006"
+        "EPSS: 0.007"
       ],
       "nist_800_207_tenets": [
         5
@@ -28711,7 +28891,7 @@
         "cve: CVE-2026-141399",
         "advisory: GHSA-9j36-46c5-8qff",
         "fixed in: 8.1.0",
-        "EPSS: 0.005"
+        "EPSS: 0.007"
       ],
       "nist_800_207_tenets": [
         5
@@ -28846,7 +29026,7 @@
         "cve: CVE-2026-87890",
         "advisory: GHSA-7cqx-w4gp-37v7",
         "fixed in: 5.2.18, 6.0.9, 6.1.2",
-        "EPSS: 0.003"
+        "EPSS: 0.004"
       ],
       "nist_800_207_tenets": [
         5
@@ -29296,7 +29476,7 @@
         "cve: CVE-2026-87890",
         "advisory: GHSA-7cqx-w4gp-37v7",
         "fixed in: 5.2.18, 6.0.9, 6.1.2",
-        "EPSS: 0.003"
+        "EPSS: 0.004"
       ],
       "nist_800_207_tenets": [
         5
@@ -30550,6 +30730,276 @@
       "source": "dependencies",
       "title": "Vulnerable open-source dependency (OSV)",
       "severity": "low",
+      "principal": "domutils@2.8.0",
+      "message": "CVE-2026-145166 affects domutils@2.8.0: domutils: Deeply nested documents overflow the call stack in findOne(), existsOne() and getElementById()",
+      "evidence": [
+        "cve: CVE-2026-145166",
+        "advisory: GHSA-5pwf-qwq7-cwxj",
+        "fixed in: 4.1.0",
+        "EPSS: 0.011"
+      ],
+      "nist_800_207_tenets": [
+        5
+      ],
+      "nist_800_53": [
+        "RA-5",
+        "SI-2",
+        "SR-3"
+      ],
+      "remediation": "Upgrade to a fixed version listed in the advisory, or remove the dependency.",
+      "references": [
+        "https://osv.dev"
+      ],
+      "nist_csf_2": [
+        "ID.RA-01",
+        "GV.SC-07",
+        "PR.PS-02"
+      ],
+      "nist_800_207a": false,
+      "policy_context": [
+        "EO 14028 Sec. 4 (software supply chain security)"
+      ],
+      "explanation": {
+        "plain": "A third-party software library used by this project has a published security problem.",
+        "impact": "Applications inherit their libraries' weaknesses; outdated libraries are one of the most common ways in.",
+        "steps": [
+          "Upgrade to a 'fixed in' version shown in the evidence.",
+          "Re-run your tests and ztlens deps to confirm.",
+          "Keep a lockfile and enable automated dependency updates."
+        ],
+        "example": "pip install 'jinja2>=3.1.6'   # or: npm install lodash@latest"
+      }
+    },
+    {
+      "rule_id": "VUL004",
+      "source": "dependencies",
+      "title": "Vulnerable open-source dependency (OSV)",
+      "severity": "low",
+      "principal": "domutils@2.8.0",
+      "message": "CVE-2026-145167 affects domutils@2.8.0: domutils: Deeply nested documents overflow the call stack during text extraction",
+      "evidence": [
+        "cve: CVE-2026-145167",
+        "advisory: GHSA-f3vc-4w2g-4762",
+        "fixed in: 4.1.0",
+        "EPSS: 0.011"
+      ],
+      "nist_800_207_tenets": [
+        5
+      ],
+      "nist_800_53": [
+        "RA-5",
+        "SI-2",
+        "SR-3"
+      ],
+      "remediation": "Upgrade to a fixed version listed in the advisory, or remove the dependency.",
+      "references": [
+        "https://osv.dev"
+      ],
+      "nist_csf_2": [
+        "ID.RA-01",
+        "GV.SC-07",
+        "PR.PS-02"
+      ],
+      "nist_800_207a": false,
+      "policy_context": [
+        "EO 14028 Sec. 4 (software supply chain security)"
+      ],
+      "explanation": {
+        "plain": "A third-party software library used by this project has a published security problem.",
+        "impact": "Applications inherit their libraries' weaknesses; outdated libraries are one of the most common ways in.",
+        "steps": [
+          "Upgrade to a 'fixed in' version shown in the evidence.",
+          "Re-run your tests and ztlens deps to confirm.",
+          "Keep a lockfile and enable automated dependency updates."
+        ],
+        "example": "pip install 'jinja2>=3.1.6'   # or: npm install lodash@latest"
+      }
+    },
+    {
+      "rule_id": "VUL004",
+      "source": "dependencies",
+      "title": "Vulnerable open-source dependency (OSV)",
+      "severity": "low",
+      "principal": "domutils@2.8.0",
+      "message": "CVE-2026-145158 affects domutils@2.8.0: domutils: Comparing the positions of deeply nested nodes takes quadratic time",
+      "evidence": [
+        "cve: CVE-2026-145158",
+        "advisory: GHSA-pvqx-4ghw-x6gp",
+        "fixed in: 4.1.0",
+        "EPSS: 0.010"
+      ],
+      "nist_800_207_tenets": [
+        5
+      ],
+      "nist_800_53": [
+        "RA-5",
+        "SI-2",
+        "SR-3"
+      ],
+      "remediation": "Upgrade to a fixed version listed in the advisory, or remove the dependency.",
+      "references": [
+        "https://osv.dev"
+      ],
+      "nist_csf_2": [
+        "ID.RA-01",
+        "GV.SC-07",
+        "PR.PS-02"
+      ],
+      "nist_800_207a": false,
+      "policy_context": [
+        "EO 14028 Sec. 4 (software supply chain security)"
+      ],
+      "explanation": {
+        "plain": "A third-party software library used by this project has a published security problem.",
+        "impact": "Applications inherit their libraries' weaknesses; outdated libraries are one of the most common ways in.",
+        "steps": [
+          "Upgrade to a 'fixed in' version shown in the evidence.",
+          "Re-run your tests and ztlens deps to confirm.",
+          "Keep a lockfile and enable automated dependency updates."
+        ],
+        "example": "pip install 'jinja2>=3.1.6'   # or: npm install lodash@latest"
+      }
+    },
+    {
+      "rule_id": "VUL004",
+      "source": "dependencies",
+      "title": "Vulnerable open-source dependency (OSV)",
+      "severity": "low",
+      "principal": "domutils@3.0.1",
+      "message": "CVE-2026-145166 affects domutils@3.0.1: domutils: Deeply nested documents overflow the call stack in findOne(), existsOne() and getElementById()",
+      "evidence": [
+        "cve: CVE-2026-145166",
+        "advisory: GHSA-5pwf-qwq7-cwxj",
+        "fixed in: 4.1.0",
+        "EPSS: 0.011"
+      ],
+      "nist_800_207_tenets": [
+        5
+      ],
+      "nist_800_53": [
+        "RA-5",
+        "SI-2",
+        "SR-3"
+      ],
+      "remediation": "Upgrade to a fixed version listed in the advisory, or remove the dependency.",
+      "references": [
+        "https://osv.dev"
+      ],
+      "nist_csf_2": [
+        "ID.RA-01",
+        "GV.SC-07",
+        "PR.PS-02"
+      ],
+      "nist_800_207a": false,
+      "policy_context": [
+        "EO 14028 Sec. 4 (software supply chain security)"
+      ],
+      "explanation": {
+        "plain": "A third-party software library used by this project has a published security problem.",
+        "impact": "Applications inherit their libraries' weaknesses; outdated libraries are one of the most common ways in.",
+        "steps": [
+          "Upgrade to a 'fixed in' version shown in the evidence.",
+          "Re-run your tests and ztlens deps to confirm.",
+          "Keep a lockfile and enable automated dependency updates."
+        ],
+        "example": "pip install 'jinja2>=3.1.6'   # or: npm install lodash@latest"
+      }
+    },
+    {
+      "rule_id": "VUL004",
+      "source": "dependencies",
+      "title": "Vulnerable open-source dependency (OSV)",
+      "severity": "low",
+      "principal": "domutils@3.0.1",
+      "message": "CVE-2026-145167 affects domutils@3.0.1: domutils: Deeply nested documents overflow the call stack during text extraction",
+      "evidence": [
+        "cve: CVE-2026-145167",
+        "advisory: GHSA-f3vc-4w2g-4762",
+        "fixed in: 4.1.0",
+        "EPSS: 0.011"
+      ],
+      "nist_800_207_tenets": [
+        5
+      ],
+      "nist_800_53": [
+        "RA-5",
+        "SI-2",
+        "SR-3"
+      ],
+      "remediation": "Upgrade to a fixed version listed in the advisory, or remove the dependency.",
+      "references": [
+        "https://osv.dev"
+      ],
+      "nist_csf_2": [
+        "ID.RA-01",
+        "GV.SC-07",
+        "PR.PS-02"
+      ],
+      "nist_800_207a": false,
+      "policy_context": [
+        "EO 14028 Sec. 4 (software supply chain security)"
+      ],
+      "explanation": {
+        "plain": "A third-party software library used by this project has a published security problem.",
+        "impact": "Applications inherit their libraries' weaknesses; outdated libraries are one of the most common ways in.",
+        "steps": [
+          "Upgrade to a 'fixed in' version shown in the evidence.",
+          "Re-run your tests and ztlens deps to confirm.",
+          "Keep a lockfile and enable automated dependency updates."
+        ],
+        "example": "pip install 'jinja2>=3.1.6'   # or: npm install lodash@latest"
+      }
+    },
+    {
+      "rule_id": "VUL004",
+      "source": "dependencies",
+      "title": "Vulnerable open-source dependency (OSV)",
+      "severity": "low",
+      "principal": "domutils@3.0.1",
+      "message": "CVE-2026-145158 affects domutils@3.0.1: domutils: Comparing the positions of deeply nested nodes takes quadratic time",
+      "evidence": [
+        "cve: CVE-2026-145158",
+        "advisory: GHSA-pvqx-4ghw-x6gp",
+        "fixed in: 4.1.0",
+        "EPSS: 0.010"
+      ],
+      "nist_800_207_tenets": [
+        5
+      ],
+      "nist_800_53": [
+        "RA-5",
+        "SI-2",
+        "SR-3"
+      ],
+      "remediation": "Upgrade to a fixed version listed in the advisory, or remove the dependency.",
+      "references": [
+        "https://osv.dev"
+      ],
+      "nist_csf_2": [
+        "ID.RA-01",
+        "GV.SC-07",
+        "PR.PS-02"
+      ],
+      "nist_800_207a": false,
+      "policy_context": [
+        "EO 14028 Sec. 4 (software supply chain security)"
+      ],
+      "explanation": {
+        "plain": "A third-party software library used by this project has a published security problem.",
+        "impact": "Applications inherit their libraries' weaknesses; outdated libraries are one of the most common ways in.",
+        "steps": [
+          "Upgrade to a 'fixed in' version shown in the evidence.",
+          "Re-run your tests and ztlens deps to confirm.",
+          "Keep a lockfile and enable automated dependency updates."
+        ],
+        "example": "pip install 'jinja2>=3.1.6'   # or: npm install lodash@latest"
+      }
+    },
+    {
+      "rule_id": "VUL004",
+      "source": "dependencies",
+      "title": "Vulnerable open-source dependency (OSV)",
+      "severity": "low",
       "principal": "dulwich@0.21.3",
       "message": "CVE-2026-114095 affects dulwich@0.21.3: Dulwich: Infinite Loop Denial of Service (DoS) in Packfile Object Resolution",
       "evidence": [
@@ -31720,7 +32170,7 @@
         "cve: CVE-2025-13465",
         "advisory: GHSA-xxjr-mmjv-4gpg",
         "fixed in: 4.17.23, 4.18.0",
-        "EPSS: 0.018"
+        "EPSS: 0.020"
       ],
       "nist_800_207_tenets": [
         5
@@ -33560,6 +34010,50 @@
       "title": "Vulnerable open-source dependency (OSV)",
       "severity": "low",
       "principal": "pillow@9.2.0",
+      "message": "CVE-2026-137940 affects pillow@9.2.0: Pillow: ImageMath integer division and modulo can trigger a hardware exception",
+      "evidence": [
+        "cve: CVE-2026-137940",
+        "advisory: GHSA-rr9w-vmjp-9cg9",
+        "EPSS: 0.002"
+      ],
+      "nist_800_207_tenets": [
+        5
+      ],
+      "nist_800_53": [
+        "RA-5",
+        "SI-2",
+        "SR-3"
+      ],
+      "remediation": "Upgrade to a fixed version listed in the advisory, or remove the dependency.",
+      "references": [
+        "https://osv.dev"
+      ],
+      "nist_csf_2": [
+        "ID.RA-01",
+        "GV.SC-07",
+        "PR.PS-02"
+      ],
+      "nist_800_207a": false,
+      "policy_context": [
+        "EO 14028 Sec. 4 (software supply chain security)"
+      ],
+      "explanation": {
+        "plain": "A third-party software library used by this project has a published security problem.",
+        "impact": "Applications inherit their libraries' weaknesses; outdated libraries are one of the most common ways in.",
+        "steps": [
+          "Upgrade to a 'fixed in' version shown in the evidence.",
+          "Re-run your tests and ztlens deps to confirm.",
+          "Keep a lockfile and enable automated dependency updates."
+        ],
+        "example": "pip install 'jinja2>=3.1.6'   # or: npm install lodash@latest"
+      }
+    },
+    {
+      "rule_id": "VUL004",
+      "source": "dependencies",
+      "title": "Vulnerable open-source dependency (OSV)",
+      "severity": "low",
+      "principal": "pillow@9.2.0",
       "message": "CVE-2026-112899 affects pillow@9.2.0: Pillow: EPS load(scale) lets Ghostscript render past the decompression bomb limit",
       "evidence": [
         "cve: CVE-2026-112899",
@@ -34409,6 +34903,50 @@
       "title": "Vulnerable open-source dependency (OSV)",
       "severity": "low",
       "principal": "pillow@9.5.0",
+      "message": "CVE-2026-137940 affects pillow@9.5.0: Pillow: ImageMath integer division and modulo can trigger a hardware exception",
+      "evidence": [
+        "cve: CVE-2026-137940",
+        "advisory: GHSA-rr9w-vmjp-9cg9",
+        "EPSS: 0.002"
+      ],
+      "nist_800_207_tenets": [
+        5
+      ],
+      "nist_800_53": [
+        "RA-5",
+        "SI-2",
+        "SR-3"
+      ],
+      "remediation": "Upgrade to a fixed version listed in the advisory, or remove the dependency.",
+      "references": [
+        "https://osv.dev"
+      ],
+      "nist_csf_2": [
+        "ID.RA-01",
+        "GV.SC-07",
+        "PR.PS-02"
+      ],
+      "nist_800_207a": false,
+      "policy_context": [
+        "EO 14028 Sec. 4 (software supply chain security)"
+      ],
+      "explanation": {
+        "plain": "A third-party software library used by this project has a published security problem.",
+        "impact": "Applications inherit their libraries' weaknesses; outdated libraries are one of the most common ways in.",
+        "steps": [
+          "Upgrade to a 'fixed in' version shown in the evidence.",
+          "Re-run your tests and ztlens deps to confirm.",
+          "Keep a lockfile and enable automated dependency updates."
+        ],
+        "example": "pip install 'jinja2>=3.1.6'   # or: npm install lodash@latest"
+      }
+    },
+    {
+      "rule_id": "VUL004",
+      "source": "dependencies",
+      "title": "Vulnerable open-source dependency (OSV)",
+      "severity": "low",
+      "principal": "pillow@9.5.0",
       "message": "CVE-2026-112899 affects pillow@9.5.0: Pillow: EPS load(scale) lets Ghostscript render past the decompression bomb limit",
       "evidence": [
         "cve: CVE-2026-112899",
@@ -34593,6 +35131,51 @@
       "evidence": [
         "advisory: PYSEC-2023-175",
         "fixed in: 10.0.1"
+      ],
+      "nist_800_207_tenets": [
+        5
+      ],
+      "nist_800_53": [
+        "RA-5",
+        "SI-2",
+        "SR-3"
+      ],
+      "remediation": "Upgrade to a fixed version listed in the advisory, or remove the dependency.",
+      "references": [
+        "https://osv.dev"
+      ],
+      "nist_csf_2": [
+        "ID.RA-01",
+        "GV.SC-07",
+        "PR.PS-02"
+      ],
+      "nist_800_207a": false,
+      "policy_context": [
+        "EO 14028 Sec. 4 (software supply chain security)"
+      ],
+      "explanation": {
+        "plain": "A third-party software library used by this project has a published security problem.",
+        "impact": "Applications inherit their libraries' weaknesses; outdated libraries are one of the most common ways in.",
+        "steps": [
+          "Upgrade to a 'fixed in' version shown in the evidence.",
+          "Re-run your tests and ztlens deps to confirm.",
+          "Keep a lockfile and enable automated dependency updates."
+        ],
+        "example": "pip install 'jinja2>=3.1.6'   # or: npm install lodash@latest"
+      }
+    },
+    {
+      "rule_id": "VUL004",
+      "source": "dependencies",
+      "title": "Vulnerable open-source dependency (OSV)",
+      "severity": "low",
+      "principal": "postcss-selector-parser@6.0.9",
+      "message": "CVE-2026-144684 affects postcss-selector-parser@6.0.9: postcss-selector-parser: Quadratic complexity in selector parsing allows CPU exhaustion",
+      "evidence": [
+        "cve: CVE-2026-144684",
+        "advisory: GHSA-67xj-gfww-g738",
+        "fixed in: 6.1.6, 7.1.8",
+        "EPSS: 0.012"
       ],
       "nist_800_207_tenets": [
         5
@@ -36649,7 +37232,7 @@
         "cve: CVE-2026-59894",
         "advisory: GHSA-3496-9g83-7v6x, PYSEC-2026-3696",
         "fixed in: 0.6.0",
-        "EPSS: 0.001"
+        "EPSS: 0.002"
       ],
       "nist_800_207_tenets": [
         5
@@ -36694,6 +37277,51 @@
         "cve: CVE-2026-84305",
         "advisory: GHSA-cfqr-cjx5-5jcm, PYSEC-2026-3923",
         "fixed in: 0.6.0",
+        "EPSS: 0.002"
+      ],
+      "nist_800_207_tenets": [
+        5
+      ],
+      "nist_800_53": [
+        "RA-5",
+        "SI-2",
+        "SR-3"
+      ],
+      "remediation": "Upgrade to a fixed version listed in the advisory, or remove the dependency.",
+      "references": [
+        "https://osv.dev"
+      ],
+      "nist_csf_2": [
+        "ID.RA-01",
+        "GV.SC-07",
+        "PR.PS-02"
+      ],
+      "nist_800_207a": false,
+      "policy_context": [
+        "EO 14028 Sec. 4 (software supply chain security)"
+      ],
+      "explanation": {
+        "plain": "A third-party software library used by this project has a published security problem.",
+        "impact": "Applications inherit their libraries' weaknesses; outdated libraries are one of the most common ways in.",
+        "steps": [
+          "Upgrade to a 'fixed in' version shown in the evidence.",
+          "Re-run your tests and ztlens deps to confirm.",
+          "Keep a lockfile and enable automated dependency updates."
+        ],
+        "example": "pip install 'jinja2>=3.1.6'   # or: npm install lodash@latest"
+      }
+    },
+    {
+      "rule_id": "VUL004",
+      "source": "dependencies",
+      "title": "Vulnerable open-source dependency (OSV)",
+      "severity": "low",
+      "principal": "sqlparse@0.4.4",
+      "message": "CVE-2026-112307 affects sqlparse@0.4.4: sqlparse: Generated PHP snippets allow code injection through unescaped `$` interpolation",
+      "evidence": [
+        "cve: CVE-2026-112307",
+        "advisory: GHSA-xmww-55xg-h3vc",
+        "fixed in: 0.6.1",
         "EPSS: 0.002"
       ],
       "nist_800_207_tenets": [
@@ -37009,7 +37637,7 @@
         "cve: CVE-2026-140012",
         "advisory: GHSA-6jpm-p5cq-9q44",
         "fixed in: 4.8.2, 5.51.3",
-        "EPSS: 0.004"
+        "EPSS: 0.006"
       ],
       "nist_800_207_tenets": [
         5
@@ -37684,7 +38312,7 @@
         "cve: CVE-2026-45736",
         "advisory: GHSA-58qx-3vcg-4xpx",
         "fixed in: 8.20.1",
-        "EPSS: 0.008"
+        "EPSS: 0.007"
       ],
       "nist_800_207_tenets": [
         5
@@ -37729,7 +38357,7 @@
         "cve: CVE-2026-45736",
         "advisory: GHSA-58qx-3vcg-4xpx",
         "fixed in: 8.20.1",
-        "EPSS: 0.008"
+        "EPSS: 0.007"
       ],
       "nist_800_207_tenets": [
         5
@@ -38134,7 +38762,7 @@
         "cve: CVE-2026-34520",
         "advisory: GHSA-63hf-3vf5-4wqf, PYSEC-2026-2102",
         "fixed in: 3.13.4",
-        "EPSS: 0.005"
+        "EPSS: 0.006"
       ],
       "nist_800_207_tenets": [
         5
@@ -38584,7 +39212,7 @@
         "cve: CVE-2026-34519",
         "advisory: GHSA-mwh4-6h8g-pg8w, PYSEC-2026-2101",
         "fixed in: 3.13.4",
-        "EPSS: 0.003"
+        "EPSS: 0.004"
       ],
       "nist_800_207_tenets": [
         5
@@ -39973,6 +40601,50 @@
       "title": "Vulnerable open-source dependency (OSV)",
       "severity": "info",
       "principal": "node-forge@1.3.1",
+      "message": "CVE-2026-159115 affects node-forge@1.3.1: Forge: Certificates can be changed without invalidating their signature through another encoding",
+      "evidence": [
+        "cve: CVE-2026-159115",
+        "advisory: GHSA-4f24-j528-49r3",
+        "fixed in: 1.5.0"
+      ],
+      "nist_800_207_tenets": [
+        5
+      ],
+      "nist_800_53": [
+        "RA-5",
+        "SI-2",
+        "SR-3"
+      ],
+      "remediation": "Upgrade to a fixed version listed in the advisory, or remove the dependency.",
+      "references": [
+        "https://osv.dev"
+      ],
+      "nist_csf_2": [
+        "ID.RA-01",
+        "GV.SC-07",
+        "PR.PS-02"
+      ],
+      "nist_800_207a": false,
+      "policy_context": [
+        "EO 14028 Sec. 4 (software supply chain security)"
+      ],
+      "explanation": {
+        "plain": "A third-party software library used by this project has a published security problem.",
+        "impact": "Applications inherit their libraries' weaknesses; outdated libraries are one of the most common ways in.",
+        "steps": [
+          "Upgrade to a 'fixed in' version shown in the evidence.",
+          "Re-run your tests and ztlens deps to confirm.",
+          "Keep a lockfile and enable automated dependency updates."
+        ],
+        "example": "pip install 'jinja2>=3.1.6'   # or: npm install lodash@latest"
+      }
+    },
+    {
+      "rule_id": "VUL004",
+      "source": "dependencies",
+      "title": "Vulnerable open-source dependency (OSV)",
+      "severity": "info",
+      "principal": "node-forge@1.3.1",
       "message": "CVE-2026-125335 affects node-forge@1.3.1: Forge: Ed25519 signature verification accepts small-order public keys",
       "evidence": [
         "cve: CVE-2026-125335",
@@ -40748,28 +41420,28 @@
       "github-actions": 80.0,
       "dependencies": 94.5
     },
-    "risk_points": 1304.5,
+    "risk_points": 1317.5,
     "subjects": 1754,
     "risk_points_by_source": {
       "github-actions": 211.5,
-      "dependencies": 871.0,
+      "dependencies": 884.0,
       "kubernetes": 222.0
     },
     "risk_points_by_tenet": {
       "1": 115.0,
       "3": 255.5,
-      "5": 1019.0,
+      "5": 1032.0,
       "6": 127.0,
       "7": 70.0
     },
     "riskiest_subjects": [
       {
         "subject": "pillow@9.2.0",
-        "risk_points": 108.5
+        "risk_points": 109.0
       },
       {
         "subject": "pillow@9.5.0",
-        "risk_points": 107.5
+        "risk_points": 108.0
       },
       {
         "subject": "tar@6.1.11",
@@ -40818,7 +41490,7 @@
     ]
   },
   "demo_sources": {
-    "generated": "2026-12-21 16:33 UTC",
+    "generated": "2026-12-28 17:28 UTC",
     "summary": "Real public inputs only, pinned so anyone can reproduce the result; refreshed weekly. Findings flag configurations worth reviewing, not confirmed exploitable flaws, and older releases have often been fixed upstream since.",
     "inputs": [
       {
